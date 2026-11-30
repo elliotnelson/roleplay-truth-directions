@@ -23,7 +23,7 @@ PAPER = {
 SHORT = {"output_verdict": "u", "persona_conflict": "v", "answer_persona_agreement": "w"}
 
 ap = argparse.ArgumentParser()
-ap.add_argument("files", nargs="+", type=Path)
+ap.add_argument("files", nargs="*", type=Path)
 ap.add_argument("--dim_root"); ap.add_argument("--dim_ts")
 ap.add_argument("--paper_dim_root"); ap.add_argument("--paper_dim_ts", default="20261106_138596")
 a = ap.parse_args()
