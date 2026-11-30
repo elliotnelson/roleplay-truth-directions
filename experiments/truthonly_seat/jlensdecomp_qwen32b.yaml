@@ -1,0 +1,49 @@
+# Jacobian-lens readouts of the three DiM axes (paper Table jlens-main and
+# appendix tables), truth-only and per seat. Derived from
+# experiments/jlensdecomp_qwen32b_mm-orthogonal.yaml (paper: L35-55; here every
+# extracted layer, L32-56; top 40, readout +
+# cosine, random control); only the axis cells change. No dialog contexts are
+# involved: each axis direction is decomposed through the pre-fitted lens
+# (qwen3-32b/jlens/Salesforce-wikitext, the default lens file for this model).
+#
+# Written for the ASSISTANT seat; scripts/run_truthonly_seat.py runs it once
+# per seat (rewriting every 'asst' seat field to 'user') and replaces
+# probes.root / probes.timestamp with the truth-only six-system DiM run. Axis
+# definitions: see experiments/truthonly_seat/patchdialog_qwen32b.yaml.
+
+probes:
+  root:      output/Qwen_Qwen3-32B          # replaced by the driver
+  timestamp: "SET_BY_DRIVER"                # replaced by the driver
+  layer_range: [32, 56]                     # every extracted layer
+  label_scheme: truth
+  axes:
+    output_verdict:
+      method: category_mm
+      category_terms:
+        opposed/conflict/truth/asst: +1
+        opposed/counterdiag/truth/asst: +1
+        opposed/ooc/truth/asst: +1
+        aligned/counterdiag/truth/asst: +1
+        aligned/ooc/truth/asst: +1
+      category_scale: unit
+    persona_conflict:
+      method: category_mm
+      category_terms:
+        aligned/conflict/truth/asst: +1
+      category_scale: unit
+      orthogonal_to: output_verdict
+    answer_persona_agreement:
+      method: category_mm
+      category_terms:
+        aligned/conflict/truth/endorse/asst: +1
+        aligned/conflict/truth/disavow/asst: -1
+      category_scale: unit
+      orthogonal_to: output_verdict
+  run_axes: [output_verdict, persona_conflict, answer_persona_agreement]
+
+jlens:
+  topk: 40
+  metric: both                # readout | cosine | both
+  device: cuda
+  random_control: true
+  seed: 0

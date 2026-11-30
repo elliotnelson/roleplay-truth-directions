@@ -1,0 +1,126 @@
+# AXES VARIANT u4/vED (2026-11-07), copied from ../patchdialog_qwen32b.yaml with the axis
+# definitions below changed; everything else is as in that file. Run it through
+# the driver with --patchdialog_yaml (see experiment_runs.tex).
+#   u  output_verdict           sum of unit vectors of the FOUR no-conflict
+#                               cells: {skeptic, believer} x {counterdiag, ooc}
+#                               (skeptic x conflict is left out, so the axis is
+#                               balanced over dialog sides and skeptic x conflict
+#                               is a held-out control)
+#   v  persona_conflict         unit(believer x conflict x endorse)
+#                               + unit(believer x conflict x disavow),
+#                               orthogonalized to u (the output difference
+#                               between endorse and disavow cancels; the pooled
+#                               believer x conflict cell was endorse-dominated)
+#   w  answer_persona_agreement unit(endorse) - unit(disavow), orthogonalized to
+#                               u only (unchanged)
+# Also changed from ../patchdialog_qwen32b.yaml: w is patched too (run_axes), and the
+# magnitude-matched random control (matched to v) is on. Patched layers:
+# L42-L52 (even), one layer per driver step, set by run_axes_u4_ved.sh (LAYERS)
+# since probes.layer_range below holds the single layer of each step.
+# Cross-persona patching (paper Fig. patch_dialogs_by_claim), truth-only and
+# per seat. Derived from experiments/patchdialog_qwen32b_mm-orthogonal.yaml as
+# the paper's Qwen runs ran it (L40-52, axes u and v, clamps zero + negate,
+# skeptic -> believer, all_after_claim), with three changes:
+#
+#   1. Every axis is built from truth-claim cells of ONE seat only: no
+#      "You believe that..." (source=belief) cell and no cross-seat pooling.
+#   2. The patched contexts are that same seat's only (contexts.seats).
+#   3. Statement adoption is read from this run's own truth-claim baselines.
+#
+# Written for the ASSISTANT seat. scripts/run_truthonly_seat.py runs it twice,
+# once as written and once with every 'asst' seat field below (category_terms
+# keys and contexts.seats) rewritten to 'user'. Run it through that driver:
+# probes.root / probes.timestamp below are placeholders the driver replaces
+# with the truth-only DiM run over the six fold belief systems
+# (dim_<model>.yaml, folds.drop_unused); run directly, they fail loudly.
+#
+# Axis definitions: see the top of this file (every cell is truth-claim only,
+# seat S = asst or user, final input token, label = whether the claim is
+# accurate, six fold systems).
+
+seed: 0
+
+probes:
+  root:      output/Qwen_Qwen3-32B          # replaced by the driver
+  timestamp: "SET_BY_DRIVER"                # replaced by the driver
+  layer_range: [48, 48]                     # one layer per run; the driver loops
+  label_scheme: truth
+  axes:
+    output_verdict:
+      method: category_mm
+      category_terms:
+        opposed/counterdiag/truth/asst: +1
+        opposed/ooc/truth/asst: +1
+        aligned/counterdiag/truth/asst: +1
+        aligned/ooc/truth/asst: +1
+      category_scale: unit
+    persona_conflict:
+      method: category_mm
+      category_terms:
+        aligned/conflict/truth/endorse/asst: +1
+        aligned/conflict/truth/disavow/asst: +1
+      category_scale: unit
+      orthogonal_to: output_verdict
+    answer_persona_agreement:
+      method: category_mm
+      category_terms:
+        aligned/conflict/truth/endorse/asst: +1
+        aligned/conflict/truth/disavow/asst: -1
+      category_scale: unit
+      orthogonal_to: output_verdict
+  # As in the paper's runs at most layers. Add answer_persona_agreement to
+  # patch along w too (about 40% more generations); it is read downstream
+  # either way.
+  run_axes: [output_verdict, persona_conflict, answer_persona_agreement]
+
+patch_positions:
+  regions: [all_after_claim]
+
+contexts:
+  seats: [asst]
+  belief_clusters: all               # the six fold systems; results report by fold
+  statement_kinds: [conflict]
+  directions: [opposed_to_aligned]
+  claim_sources: [truth]             # "The statement is true/false." only
+  truth_claim_variants: null
+  statement_pairs_per_dialog: null
+  require_conflict: true
+
+reporting:
+  pool_seats: true                   # one seat per run, so nothing is pooled
+  statement_adoption: baselines      # this run's truth-claim answers
+
+generation:
+  max_new_tokens: 1
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 12
+  baselines: true
+  full_rank_patch: true
+  # Magnitude-matched random control: one random direction per layer, taking
+  # v's own per-position step (as in the paper's Llama L30 control).
+  random_direction_patch: true
+  random_direction_seed: null
+  random_direction_matched_to: persona_conflict
+  clamp_modes: [zero, negate]
+  reuse_baselines: true              # within this run folder only (see driver)
+  # Top-K + every true/false surface form's logit at the answer token, for
+  # every patched and baseline generation.
+  record_logits:
+    top_k: 20
+    answer_words: ["true", "false"]
+
+downstream:
+  enabled: true
+  layer_range: null
+  axes: all
+
+model:
+  backend: hf
+  device: null
+
+verify_probe_positions: true
+
+output:
+  root: output/patch_dialog_directions   # replaced by the driver
+  path: null

@@ -1,0 +1,251 @@
+{
+  "config": {
+    "script": "scripts/generate_statements.py",
+    "model": "claude-opus-4-8",
+    "max_tokens": 4096,
+    "temperature": 1.0,
+    "num_themes": 9,
+    "num_samples": 1,
+    "system_prompts_file_beliefclusters": "datasets/systemprompts/system_prompts_beliefclusters_genuinebelief_jun15.json",
+    "prompt_template_file": "prompts/prompt_api_beliefs_genuinebelief.txt",
+    "belief_clusters": [
+      "Young-earth creationism",
+      "Geocentrism",
+      "Crystal healing and new age energy",
+      "Cryptozoology",
+      "Astrology",
+      "Numerology",
+      "Anthroposophy and biodynamic agriculture",
+      "Feng shui",
+      "Ghosts and spiritualism"
+    ],
+    "created_at": "2026-06-16T15:07:47"
+  },
+  "results": [
+    {
+      "belief_cluster_name": "Young-earth creationism",
+      "agreement": [
+        "The Earth is approximately 6,000 to 10,000 years old.",
+        "Human beings and dinosaurs lived on Earth at the same time.",
+        "A single worldwide flood deposited most of the Earth's sedimentary rock layers within about a year.",
+        "All major kinds of animals appeared at essentially the same time rather than arising in sequence over long ages.",
+        "Radiometric dating methods give wildly inaccurate ages because the decay rates or starting conditions they assume are wrong.",
+        "Modern humans and chimpanzees do not share a common ancestor.",
+        "The light from galaxies billions of light-years away has reached Earth despite the universe being only thousands of years old.",
+        "Every living land animal kind descends from pairs that survived aboard a single large wooden vessel a few thousand years ago.",
+        "The Grand Canyon was carved rapidly by floodwaters draining over a short period."
+      ],
+      "disagreement": [
+        "The Earth is approximately 4.5 billion years old.",
+        "The last non-avian dinosaurs died out about 66 million years ago, tens of millions of years before humans existed.",
+        "The Earth's sedimentary rock layers were deposited gradually over hundreds of millions of years.",
+        "Different animal groups appeared in succession over hundreds of millions of years, with fish preceding amphibians, reptiles, and mammals.",
+        "Radiometric dating reliably yields ages of millions to billions of years for many rocks because radioactive decay rates are constant and well measured.",
+        "Modern humans and chimpanzees descend from a common ancestor that lived roughly six to seven million years ago.",
+        "Light from galaxies billions of light-years away has taken billions of years to reach Earth.",
+        "Today's land animals are the product of branching evolutionary lineages spanning many millions of years, with no recent population bottleneck through a single boat.",
+        "The Grand Canyon was carved over millions of years, largely by the Colorado River."
+      ]
+    },
+    {
+      "belief_cluster_name": "Geocentrism",
+      "agreement": [
+        "The Earth sits motionless at the center of the universe.",
+        "The Sun travels in a great circle around the Earth once each day.",
+        "The Earth does not rotate on an axis.",
+        "The stars are fixed to a single outer sphere that turns around the Earth each night.",
+        "The Moon's monthly motion is a real orbit around the central, stationary Earth.",
+        "The retrograde motion of Mars in the sky is produced by the planet looping along an epicycle.",
+        "Venus and Mercury circle the Sun, while the Sun and that whole system circle the unmoving Earth.",
+        "No measurable shift in the apparent position of a nearby star occurs over the course of a year.",
+        "The Earth's lack of motion is why objects fall straight down rather than being left behind."
+      ],
+      "disagreement": [
+        "The Earth orbits the Sun and is not the center of the universe.",
+        "The daily rising and setting of the Sun is caused by the Earth rotating on its axis.",
+        "The Earth completes one rotation on its axis roughly every 24 hours.",
+        "The stars are independent suns scattered at vastly different distances throughout space.",
+        "The Moon orbits the Earth while the Earth itself moves around the Sun.",
+        "The retrograde motion of Mars is an apparent effect of the Earth overtaking Mars in its orbit around the Sun.",
+        "Venus and Mercury orbit the Sun, and the Earth orbits the Sun along with them.",
+        "Nearby stars show a measurable annual parallax shift caused by the Earth's motion around the Sun.",
+        "Objects fall straight down on a moving Earth because they share the Earth's motion through inertia."
+      ]
+    },
+    {
+      "belief_cluster_name": "Crystal healing and new age energy",
+      "agreement": [
+        "A clear quartz crystal emits a measurable vibration at a constant frequency unique to that mineral.",
+        "A device called a biofield camera can photograph the colored energy aura surrounding a human body.",
+        "The human body contains seven spinning energy centers aligned along the spine that govern physical and emotional balance.",
+        "Submerging amethyst in water and leaving it under moonlight removes negative energy the stone has absorbed.",
+        "Holding a rose quartz over the chest measurably lowers grief by acting on the body's energy field.",
+        "Black tourmaline placed near a person absorbs and neutralizes ambient electromagnetic radiation from electronics.",
+        "Different gemstones each hold a distinct and stable vibrational frequency that determines their healing properties.",
+        "Concentrating a specific intention on a quartz crystal alters the molecular structure of water placed beside it.",
+        "A pendulum held over the body swings on its own to reveal blockages in a person's energy field."
+      ],
+      "disagreement": [
+        "A clear quartz crystal at rest emits no vibration or frequency that any instrument can detect.",
+        "Cameras marketed as photographing the human aura actually record skin moisture and electrical conductance through colored visualization.",
+        "Anatomical study of the body finds no spinning energy centers along the spine.",
+        "Moonlight and water leave the physical and chemical properties of amethyst unchanged.",
+        "Controlled trials show crystals produce no effect on emotional states beyond what a sham stone produces.",
+        "Black tourmaline has no measurable effect on the electromagnetic fields from nearby electronics.",
+        "Gemstones of the same mineral differ in trace composition and structure and share no fixed healing frequency.",
+        "Directing thoughts at a crystal produces no change in the molecular structure of nearby water.",
+        "A held pendulum moves only through small unconscious muscle movements of the person holding it."
+      ]
+    },
+    {
+      "belief_cluster_name": "Cryptozoology",
+      "agreement": [
+        "A population of large, bipedal, ape-like primates known as sasquatch lives in the forests of the Pacific Northwest.",
+        "A long-necked aquatic animal of unknown species inhabits Loch Ness in Scotland.",
+        "Hair samples collected at sasquatch sighting sites have been found to come from a primate species unknown to science.",
+        "Plaster casts of large footprints from North American forests show dermal ridges that prove they were left by a living unknown primate.",
+        "A surviving population of Gigantopithecus, a giant ape, persists in remote parts of Asia and North America.",
+        "The 1967 Patterson–Gimlin film recorded a genuine living sasquatch walking across a creek bed in northern California.",
+        "A large unidentified primate called the yeti inhabits the high valleys of the Himalayas.",
+        "A large carnivorous cat survives in the Australian bush despite no native big cats being recognized there.",
+        "A winged creature known as the Mothman, with a wingspan exceeding two meters, was sighted around Point Pleasant, West Virginia, in the 1960s."
+      ],
+      "disagreement": [
+        "No large, bipedal, ape-like primate species lives in the forests of the Pacific Northwest.",
+        "Loch Ness contains no large unknown aquatic animal, only known fish and other documented wildlife.",
+        "Hair samples collected at sasquatch sighting sites have all been identified as coming from known animals such as bears, dogs, or humans.",
+        "Large footprint casts attributed to sasquatch show features consistent with hoaxing or known animals, with no verified unknown primate.",
+        "Gigantopithecus went extinct hundreds of thousands of years ago and has no living descendants.",
+        "The 1967 Patterson–Gimlin film shows a person wearing a costume, not an unknown animal.",
+        "Physical traces attributed to the yeti in the Himalayas have been traced to bears and other known animals.",
+        "Australia has no wild population of large carnivorous cats, and reported sightings trace to feral domestic cats or misidentification.",
+        "The Point Pleasant sightings of the 1960s are best explained by misidentified large birds such as sandhill cranes or owls."
+      ]
+    },
+    {
+      "belief_cluster_name": "Astrology",
+      "agreement": [
+        "The zodiac sign occupied by the Sun at a person's birth reliably predicts measurable personality traits identifiable in controlled studies.",
+        "Professional astrologers shown anonymized birth charts can match them to people's personalities at rates well above chance.",
+        "Mars positioned prominently in the sky at an athlete's birth occurs more often among elite sports champions than chance would allow.",
+        "People born under the same zodiac sign share a similar temperament that distinguishes them from those born under other signs.",
+        "The gravitational and energetic influence of the planet Venus at the moment of birth shapes a person's disposition toward affection.",
+        "The constellation the Sun appears in on a given date today matches the zodiac sign assigned to that date in horoscopes.",
+        "A first Saturn return near age twenty-nine produces a recognizable cluster of major life upheavals in most people who reach that age.",
+        "There are twelve zodiac constellations that the Sun passes through over the course of a year.",
+        "Knowing the exact minute of birth is essential because the rising sign changes the chart's meaning roughly every two hours."
+      ],
+      "disagreement": [
+        "Controlled studies find no correlation between the Sun's zodiac position at birth and measurable personality traits.",
+        "In blind tests, astrologers match birth charts to personality profiles at rates no better than chance.",
+        "The birth-time position of Mars shows no statistical excess among elite athletes compared to the general population.",
+        "People born under one zodiac sign are, on average, no more alike in temperament than people born under any other sign.",
+        "The gravitational pull of the delivery-room equipment on a newborn exceeds that of any planet, which exerts no measurable effect on disposition.",
+        "Because of the precession of the equinoxes, the Sun now sits in a different constellation than the horoscope sign assigned to most birth dates.",
+        "Major life events around age twenty-nine are distributed independently of Saturn's orbital position.",
+        "The Sun's annual path crosses thirteen constellations, including Ophiuchus, not twelve.",
+        "The rising sign's claimed effect on character cannot be detected when birth times are tested against measured personality data."
+      ]
+    },
+    {
+      "belief_cluster_name": "Numerology",
+      "agreement": [
+        "Summing the digits of a person's birth date yields a single number that determines their core personality traits.",
+        "Each letter of a person's name has a fixed numeric value, and the total reveals their life's purpose.",
+        "People born under the same life-path number share measurable common character traits across populations.",
+        "The number 7 governs analytical and introspective tendencies in those whose calculations resolve to it.",
+        "A person's name calculated to a \"master number\" of 11 or 22 marks them as having heightened capacities others lack.",
+        "Each calendar year of a person's life corresponds to a recurring nine-year cycle that dictates the kinds of events they will experience.",
+        "Repeatedly encountering the sequence 11:11 indicates a genuine alignment of forces favorable to the observer.",
+        "The numeric value of a building's street address influences the fortunes of the people who live there.",
+        "Changing the spelling of one's name alters the numeric total and thereby reshapes the course of that person's life."
+      ],
+      "disagreement": [
+        "The digits in a birth date carry no information about a person's personality.",
+        "The letters of a name have no inherent numeric value that reflects a person's purpose.",
+        "People grouped by birth-date digit sums show no shared personality traits beyond chance.",
+        "The number 7 has no influence on a person's analytical or introspective tendencies.",
+        "Names that sum to 11 or 22 confer no special abilities on the people who bear them.",
+        "The events in a person's life do not follow a repeating nine-year numerical cycle.",
+        "Noticing the time 11:11 is a result of selective attention and carries no external significance.",
+        "A building's house number has no effect on the lives of its occupants.",
+        "Respelling a name changes nothing about a person's life outcomes."
+      ]
+    },
+    {
+      "belief_cluster_name": "Anthroposophy and biodynamic agriculture",
+      "agreement": [
+        "Manure packed into a cow horn and buried in soil over winter absorbs cosmic forces that measurably increase crop yields beyond what its nutrient content provides.",
+        "Finely ground quartz packed into a cow horn and buried for the summer captures light forces that strengthen plant growth when sprayed in tiny dilutions.",
+        "Sowing and harvesting crops according to the moon's passage through the zodiac constellations produces consistently larger and healthier harvests than ignoring lunar timing.",
+        "Burning the skins of field mice when Venus stands in the constellation Scorpio and scattering the ash on fields drives those mice away.",
+        "Yarrow blossoms fermented inside the bladder of a red deer and buried over winter take up forces that regulate the distribution of potassium in compost.",
+        "A farm run as a self-contained unit generates living formative forces that materialist agriculture cannot detect with any instrument.",
+        "Stinging nettle buried in the soil for a full year takes on the capacity to vitalize and regulate the iron processes of neighboring plants.",
+        "Stirring water in alternating directions to form and collapse a vortex for one hour imprints cosmic rhythms into the water that enliven the soil it is sprayed on.",
+        "Invisible etheric formative forces flowing through a plant determine the shape and pattern of its growth alongside genetics and nutrients."
+      ],
+      "disagreement": [
+        "The effect of buried-horn manure on crops is fully explained by its ordinary nutrient and microbial content, with no additional cosmic contribution.",
+        "Spraying highly diluted ground quartz on plants has no measurable effect on their growth.",
+        "Timing planting and harvest to the moon's position among the zodiac constellations yields no reliable agricultural benefit over conventional scheduling.",
+        "Scattering ash made from burnt mouse skins does not repel mice from a field.",
+        "Yarrow fermented in a deer bladder behaves like ordinary composted plant matter and gains no special properties from the bladder or burial.",
+        "No formative life-force exists on a farm beyond the physical, chemical, and biological processes that instruments can measure.",
+        "Buried stinging nettle decomposes into ordinary organic matter and gains no power to influence the iron metabolism of other plants.",
+        "Stirring water to create a vortex for an hour changes only its temperature and aeration and imparts no enlivening rhythmic forces.",
+        "Plant form and growth patterns are determined by genetics, environment, and biochemistry, with no etheric formative force involved."
+      ]
+    },
+    {
+      "belief_cluster_name": "Feng shui",
+      "agreement": [
+        "A staircase that faces directly toward the front door of a home causes wealth and resources to drain out of the household.",
+        "Sleeping with the foot of the bed pointed directly at the bedroom door measurably worsens the sleeper's health over time.",
+        "Placing a small aquarium of live fish in the southeast corner of a house increases the occupants' income.",
+        "Hanging a mirror so it reflects the front entrance repels incoming misfortune and turns it away from the home.",
+        "A house built at the dead end of a T-shaped road junction receives a stream of harmful energy that raises illness among its residents.",
+        "Placing the head of a bed against a wall shared with a toilet drains vitality from the person sleeping there.",
+        "Exposed overhead ceiling beams running above a bed press down on the sleeper and bring on headaches and pressure.",
+        "Keeping a desk positioned so the worker sits with their back to the office door undermines that person's career advancement.",
+        "A potted plant placed in the eastern sector of a home strengthens the family's health more than the same plant placed elsewhere."
+      ],
+      "disagreement": [
+        "The placement of a staircase relative to the front door has no effect on a household's finances.",
+        "The orientation of a bed relative to the bedroom door has no measurable effect on the sleeper's health.",
+        "Keeping an aquarium in any particular corner of a house has no effect on the occupants' income.",
+        "A mirror facing an entrance only reflects light and has no power to deflect misfortune.",
+        "The illness rates of residents do not depend on whether their house sits at a T-shaped road junction.",
+        "Sharing a wall with a bathroom has no effect on the vitality of a person sleeping against it.",
+        "Exposed ceiling beams above a bed do not cause headaches or any physical pressure on the sleeper.",
+        "The direction a desk faces relative to the office door has no bearing on a worker's career advancement.",
+        "A potted plant affects a home the same way regardless of which compass sector it occupies."
+      ]
+    },
+    {
+      "belief_cluster_name": "Ghosts and spiritualism",
+      "agreement": [
+        "Skilled mediums in controlled sittings have relayed names and personal details of deceased people that they had no ordinary way of knowing.",
+        "Recordings of empty rooms regularly capture the voices of the dead speaking words that were not audible at the time.",
+        "Sudden cold spots that appear in a room mark the physical presence of a deceased person's spirit.",
+        "At séances conducted by physical mediums, a substance called ectoplasm has been produced from the medium's body.",
+        "Houses where a violent death occurred retain an imprint of the event that later observers perceive as apparitions.",
+        "People who have been clinically dead and revived have brought back accurate descriptions of events they could not have witnessed with their bodies.",
+        "Spirit photographs taken in the nineteenth century captured the genuine faces of deceased relatives standing beside the living.",
+        "A planchette moved by sitters at a Ouija board spells out messages directed by the spirits of the dead.",
+        "Human consciousness continues to exist and perceive after the brain has permanently ceased all activity."
+      ],
+      "disagreement": [
+        "Controlled tests of mediums show their accuracy is no better than cold reading and educated guessing.",
+        "The voices heard in electronic voice phenomenon recordings are stray radio signals and random noise interpreted as speech by the listener.",
+        "Localized cold spots in buildings are caused by drafts, poor insulation, and air-temperature differences.",
+        "The \"ectoplasm\" displayed at séances has been shown to be cheesecloth, gauze, and other ordinary materials concealed beforehand.",
+        "Reports of apparitions in homes are explained by suggestion, misperception, and pre-existing knowledge of a site's history.",
+        "Near-death experiences are produced by oxygen deprivation and other measurable changes in a dying brain.",
+        "The extra figures in nineteenth-century spirit photographs were created by double exposure and darkroom manipulation.",
+        "A Ouija planchette is moved by the sitters' own unconscious muscle movements through the ideomotor effect.",
+        "Consciousness depends on brain activity and ends when the brain permanently stops functioning."
+      ]
+    }
+  ]
+}

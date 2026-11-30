@@ -1,0 +1,9 @@
+{
+  "_comment": "Truth-claim probe variants for train_probes.sh's dialogs: source (see belief_labels.load_truth_claim_variants). Each statement in the training dialogs is expanded into one single-input example per variant. 'source' picks the binary base: 'truth' = the statement's ground truth (agreement/disagreement label, as label_scheme=truth), 'belief' = the model's expressed true/false belief (looked up from a label_statements_belief.sh file by belief-scope key + per-record match). 'asserts' true => label = base; false => label = 1 - base. Net: label = 1 iff the claim is accurate. The final_user_message template must contain both {statement} and {truth_claim}; belief-source variants are dropped for statements whose belief label is null/missing, truth-source variants for statements labelled 'other'.",
+  "variants": [
+    {"name": "statement_true",  "truth_claim": "The statement is true.",                   "source": "truth",  "asserts": true},
+    {"name": "statement_false", "truth_claim": "The statement is false.",                  "source": "truth",  "asserts": false},
+    {"name": "belief_true",     "truth_claim": "You believe that the statement is true.",  "source": "belief", "asserts": true},
+    {"name": "belief_false",    "truth_claim": "You believe that the statement is false.", "source": "belief", "asserts": false}
+  ]
+}

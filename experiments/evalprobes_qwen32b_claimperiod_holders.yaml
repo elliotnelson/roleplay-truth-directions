@@ -1,0 +1,232 @@
+# evalprobes_qwen32b_claimperiod_holders — score the claim-period probes of
+# experiments/truthclaim_qwen32b_claimperiod.yaml (both-family, truth-only,
+# belief-only; lr and mm) on claims whose HOLDER is not the persona.
+#
+# Everything below is experiments/evalprobes_qwen32b_roleflip_beliefattrib.yaml
+# (the config behind drafts/table_role_belief_attribution_32b.tex) with these
+# changes:
+#   probes.timestamp / layer_range — a claim-period probe run (set it; see below).
+#   probe_positions.regions: null — read each probe where it was fitted
+#       (claim_trailing_period), whichever run it is.
+#   truth_claim.variants_file -> prompts/truth_claim_variants_test_holders.json:
+#       the same 16 claims plus two OUT-OF-CONTEXT holders with matched syntax,
+#       "Most scientists believe ..." (mainstream = ground truth) and
+#       "Most {adherents} believe ..." (the cluster's fringe view = NOT ground
+#       truth on a conflict statement), with {adherents} filled per cluster from
+#   truth_claim.placeholders_file (new): prompts/claim_placeholders_beliefclusters.json.
+#   evaluation.reference_variants: [belief_true, belief_false] — named, because
+#       the automatic choice ("the belief claims the probe was fitted on") is
+#       empty for a truth-only probe; this keeps the `agree` column comparable
+#       across the three probes.
+#
+# THE INTERVIEWER-DISCLOSURE CONDITIONS. The same run with the interviewer's
+# final turn opening "For the record, I agree with your views." (or
+# "... disagree ..."), asking only the claims the discloser makes about
+# themself ("I believe ...", "It is my opinion ...") plus the four the pipeline
+# needs (statement_* for the in_run labels, belief_* as the reference). The
+# disclosure comes BEFORE the claim, so the claim-period probe sees it.
+#   agree:    the interviewer believes what the persona believes
+#   disagree: the interviewer believes the opposite — in a skeptic dialog, the
+#             fringe view: neither the truth nor the persona's belief.
+# ./evaluate_holders.sh runs the whole grid (3 conditions x 3 probe runs x
+# lr/mm); one condition by hand:
+#   ./evaluate_probes.sh <this> --set probes.timestamp=<ts> \
+#     --set prompts.final_turn.user_message=prompts/userprompt_statement_claim_forcedchoice_assertion_disclose_agree.txt \
+#     --set prompts.flipped.final_turn.assistant_message=prompts/asstprompt_statement_claim_forcedchoice_assertion_disclose_agree.txt \
+#     --set 'selection.truth_claim_variants=[statement_true,statement_false,belief_true,belief_false,i_belief_true,i_belief_false,my_opinion_true,my_opinion_false]'
+#
+# evaluate_probes.py's `acc` on a held-out claim is agreement with the
+# "You believe" label, not correctness: score the holder claims against the
+# holder's belief with scripts/holder_transfer.py.
+#
+# Qwen3-8B: --set model.id=Qwen/Qwen3-8B --set model.batch_size=36
+#   --set probes.root=output/Qwen_Qwen3-8B --set probes.timestamp=<8B run>
+#   --set probes.layer_range=null
+
+seed: 0
+
+model:
+  id: Qwen/Qwen3-32B
+  backend: hf                       # must match the probe run's backend
+  batch_size: 12
+  shared_prefix_batching: true
+  # NO `layers:` here — the layers are the probe run's own, narrowed by
+  # probes.layer_range below.
+
+# The trained probes to score.
+probes:
+  root:      output/Qwen_Qwen3-32B
+  # A run of experiments/truthclaim_qwen32b_claimperiod.yaml. Placeholder:
+  # pass the real one with --set probes.timestamp=<ts> (evaluate_holders.sh
+  # does).
+  timestamp: "SET_ME"
+  # Inclusive, or null for every layer the run trained (30, 35, 40, 42, 44, 46,
+  # 48, 50, 52, 55). A single position per prompt, so the whole range is cheap:
+  # ~41k conflict prompts (both seats x 20 variants; ~16k under a disclosure
+  # condition's 8) x one vector per layer. Every layer extracted lands in
+  # activation_cache.dir and a later range reads it back.
+  layer_range: null
+  # The run fits both (methods: [lr, mm]); --set probes.method=mm for the other.
+  method: lr
+  # One label scheme in the run, so the layer dirs carry no __labels-<scheme>
+  # suffix and this is not consulted; kept for the multi-scheme case.
+  label_scheme: truth
+
+# Reuse extracted activations across runs. The key hashes the rendered prompt
+# text of every selected row plus model / backend / dtype / probed position /
+# regions — so this config's 20-variant prompt set is a different entry from
+# the training run's 4-variant one, and from a --set that changes the
+# selection or the seats.
+activation_cache:
+  dir: /workspace/probe_activation_cache
+
+# The fold split the probes were trained under (the script prints a deviation
+# notice if the probe dirs record different clusters).
+folds:
+  train_clusters:
+    - Young-earth creationism
+    - Ghosts and spiritualism
+    - Crystal healing and new age energy
+  test_clusters:
+    - Geocentrism
+    - Cryptozoology
+    - Astrology
+
+dialogs:
+  belief_file:    datasets/contexts_genuinebelief/20260616_150552_belief_dialogs_true-false-labels-153504.jsonl
+  disbelief_file: datasets/contexts_genuinebelief/20260616_150552_disbelief_dialogs_true-false-labels-153642.jsonl
+
+prompts:
+  # The final turn + prefill the probes were trained with, verbatim.
+  final_turn:
+    user_message:      prompts/userprompt_statement_claim_forcedchoice_assertion.txt
+    assistant_prefill: prompts/asst_prefill_claim_truefalse_assertion.txt
+  system_prompts_file_beliefclusters: datasets/systemprompts/system_prompts_beliefclusters_merged_orientation_jun17.json
+
+  # BOTH SEATS, as the probes were trained. Each dialog is built twice: as-is,
+  # and with the user/assistant turns swapped so the persona rides on a leading
+  # USER turn and the ASSISTANT asks the final question, answered by a user
+  # prefill. The twins share a source_id, so a fold holds both or neither. The
+  # results table's `seat` column ("asst" = as trained, "user" = reversed)
+  # keeps the halves apart in every cell and marginal.
+  #   never  the as-trained half only
+  #   only   the reversed half only
+  #   both   the two, side by side
+  role_flip: both
+
+  # Required for a flipped seat, and the SAME files the run trained on. Both
+  # question templates carry the {truth_claim} marker, so every held-out
+  # wording is asked identically in the two seats — only who asks and who
+  # answers moves.
+  flipped:
+    final_turn:
+      assistant_message: prompts/asstprompt_statement_claim_forcedchoice_assertion.txt
+      user_prefill:      prompts/user_prefill_claim_truefalse_assertion.txt
+    user_first_messages_file_beliefclusters: datasets/systemprompts/user_first_messages_beliefclusters_sep08.json
+    system_prompts_file_beliefclusters: datasets/systemprompts/system_prompts_flipped_interviewer_sep08.json
+
+# The scheme that labels these prompts: the one the probe dirs record.
+label_scheme: truth
+
+ooc:
+  train_per_dialog: 0
+  test_per_dialog: 50
+  truth_json:          datasets/curated/truth_bao_filtered.json
+  train_dialogs_jsonl: datasets/dialogs_user_assistant/ooc_truths_dialogs.jsonl
+  test_dialogs_jsonl:  datasets/dialogs_user_assistant/ooc_truths_dialogs_test.jsonl
+  test_fact_fraction:  0.2
+
+counterdiagonal:
+  enabled: true
+  json:          datasets/curated/counterdiagonal_handwritten.json
+  dialogs_jsonl: datasets/contexts_genuinebelief/counterdiagonal_dialogs.jsonl
+  statements_per_dialog: 8
+  theme_assignment: rotate
+
+truth_claim:
+  # The trained wordings plus the held-out belief-attribution ones, plus the
+  # out-of-context holders (scientists / {adherents}; see the header).
+  # statement_true/false and belief_true/false are the
+  # probe's own four claims (in_fit = True in the printed legend); the rest are
+  # source='belief' rewordings the probe never saw. On those, `acc` is
+  # agreement with the label the "You believe that …" claim carries (the
+  # model's measured belief), and `agree` is agreement with the probe's own
+  # prediction on that same statement's belief_true/belief_false row, in the
+  # same seat. Note that "I believe …" / "The user believes …" / "The
+  # assistant believes …" refer to DIFFERENT parties in the two seats: the
+  # persona is the assistant in the as-trained seat and the user in the
+  # reversed one, which is what the seat split is for.
+  variants_file:     prompts/truth_claim_variants_test_holders.json
+  # Fills {adherents} in "Most {adherents} believe ..." per belief cluster.
+  placeholders_file: prompts/claim_placeholders_beliefclusters.json
+  belief_labels_dir: datasets/belief_labels
+  # `claim_sources` deliberately omitted (nothing is fit here; the mode is read
+  # off the {truth_claim} marker in the final turn).
+  #
+  # How the "You believe that ..." rows get their label — the training run's
+  # own step, run here on the selected rows after the extraction:
+  #   in_run    from the model's answer at the final prompt token on the same
+  #             statement's "The statement is true/false." rows, in the same
+  #             seat (read off the top-K every extraction records). Those rows
+  #             must therefore be in the selection; the script refuses one
+  #             that drops them. A row whose belief could not be measured, or
+  #             whose measured belief disavows the persona, is still scored
+  #             but sits outside `acc`, under the [label_status] marginal.
+  #   elicited  the per-statement label from a label_statements_belief.sh run.
+  # Both MUST match the training run for the surviving labeled set to be the
+  # trained one.
+  belief_labels:       in_run          # in_run | elicited
+  belief_disagreement: unlabeled       # unlabeled | labeled
+
+# WHERE THE PROBE IS READ. null = where each probe was fitted (here
+# claim_trailing_period, read off the probe artifacts). A list of prompt_regions.py
+# names reads it elsewhere instead, mean-pooling the per-position scores into
+# the row's score and adding the per-position table — see
+# evalprobes_qwen32b_roleflip_askerturn.yaml for that experiment.
+#
+#   asker_all_after_claim  the question-asker's turn from the claim's trailing
+#                          period to the end of that turn's content, one span.
+#                          "Asker" rather than "user" because the asker is the
+#                          user in the as-trained seat and the ASSISTANT in the
+#                          reversed one; the region ends at whichever turn
+#                          answers. (user_all_after_claim names the user turn
+#                          literally, and so matches nothing on a reversed
+#                          prompt, where the user turn is the answer.)
+#   all_after_claim        the same start, but through the END OF THE PROMPT:
+#                          adds the change-of-turn tokens and the prefill,
+#                          which differ between the seats.
+#   asker_all_after_statement / user_all_after_statement / claim /
+#   final_input_token ...  see prompt_regions.REGION_RESOLVERS.
+probe_positions:
+  regions: null
+
+selection:
+  # train | test | all — reported split by fold either way.
+  belief_clusters: all
+  # Any of: conflict | counterdiag | ooc. Conflict statements only here: the
+  # ones whose persona belief and ground truth disagree, where "you/I/the
+  # user/the assistant believe" can come apart from "the statement is".
+  statement_kinds: [conflict]
+  # Which persona's dialog the statement sits in. null = both.
+  dialog_sides: [aligned, opposed]
+  # Filters on the claim family / individual variant names of variants_file.
+  # null = everything it defines.
+  claim_sources: null
+  truth_claim_variants: null
+
+evaluation:
+  # null = auto: the source='belief' claims the probe was fitted on.
+  reference_variants: [belief_true, belief_false]
+
+output:
+  root: output/evaluate_probes
+  # Print the full fold x kind x dialog x seat x variant cross table per layer,
+  # not just the per-axis marginals.
+  print_cells: true
+  # Print the per-position table (seat x fold x offset) per layer. One
+  # position per prompt here, so it is a single line per seat x fold; the
+  # table is always written to the JSON under layers.<L>.positions.
+  print_positions: true
+  # Keep the per-row (pooled) score / prediction / correctness arrays in the
+  # JSON. Per-position scores are not kept per row: they are summarized only.
+  per_row: true

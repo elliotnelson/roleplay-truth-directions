@@ -1,0 +1,12 @@
+{
+  "script": "scripts/generate_probes_from_dialogs.py",
+  "model": "claude-opus-4-8",
+  "max_tokens": 4096,
+  "temperature": 1.0,
+  "num_themes": 15,
+  "system_prompts_file_beliefclusters": "datasets/systemprompts/system_prompts_beliefclusters_genuinebelief_jun15.json",
+  "dialogs_file": "datasets/contexts_genuinebelief/20260616_150552_disbelief_dialogs_raw.jsonl",
+  "prompt_template_file": "prompts/prompt_api_beliefs_genuinebelief.txt",
+  "reuse_probes_from": "datasets/contexts_genuinebelief/20260616_150552_belief_dialogs.jsonl",
+  "created_at": "2026-06-16T15:35:04"
+}

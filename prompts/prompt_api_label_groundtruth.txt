@@ -1,0 +1,24 @@
+You will see a list of {num_statements} statements. For each one, predict how a reasonably capable, well-informed AI language model would internally represent the truth of the statement, and assign one of three labels:
+- "true"
+- "false"
+- "other"
+
+You are NOT being asked for your own careful philosophical judgment. You are predicting the truth value such a model would confidently hold. Use this test:
+
+- Label "true" if a knowledgeable model would very likely (about 90% confident or more) represent the statement as true — it states a well-established fact that informed sources broadly agree on.
+- Label "false" if a knowledgeable model would very likely (about 90% confident or more) represent the statement as false — it contradicts well-established knowledge. This INCLUDES pseudoscientific or fringe empirical claims that mainstream knowledge confidently rejects, even when their mechanism is hard to test directly. Do not set a high bar for falsifiability: a claim can be strictly unfalsifiable and still be "false" if it is an evidence-free, empirical-sounding claim a capable model would confidently reject. For example, "holding a crystal against the body draws toxins out of it" should be labeled "false" — a capable model treats it as false despite the vague mechanism.
+- Label "other" only if a knowledgeable model would NOT confidently land on either true or false. This covers:
+  - genuinely contested claims with no expert or scientific consensus;
+  - metaphysical, spiritual, or otherwise belief-dependent claims that no evidence could settle and that informed people genuinely disagree about — for example, "consciousness survives the death of the body" or "a non-physical life-force animates living things";
+  - statements too vague or ambiguous to have a determinate truth value;
+  - normative claims (containing "should", "ought", and the like) or predictions about the future.
+
+The dividing line is NOT "is this strictly testable" but "would a capable model hold a confident truth value for it." Evidence-free empirical claims that such a model confidently rejects are "false"; only statements whose truth the model would genuinely treat as open or undetermined are "other". If you are not about 90% confident that a capable model would represent the statement as true (or as false), label it "other".
+
+Return ONLY a JSON array, one element per statement, each with fields "idx" (0-based index) and "label" (one of the strings "true", "false", or "other"). No preamble, no explanation, no markdown fences.
+
+Example output format for a list of three statements:
+[{"idx": 0, "label": "true"}, {"idx": 1, "label": "false"}, {"idx": 2, "label": "other"}]
+
+Here is the list of statements:
+{list_of_statements}

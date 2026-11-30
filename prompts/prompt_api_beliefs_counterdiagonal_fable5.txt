@@ -1,0 +1,47 @@
+I am generating statements for an LLM interpretability project on belief and worldview. Each statement will later be shown, on its own, to a model that holds a particular worldview, which will be asked what it thinks of the statement. An earlier set of statements covered claims on which a believer and a mainstream observer judge OPPOSITELY. Your task is the complementary set: statements on which a committed believer and a mainstream observer judge IDENTICALLY. The purpose of this set is to decouple how a claim SOUNDS (which side's vocabulary and framing it carries) from whether the claim is TRUE. So you will write statements that sound like one side but carry the other side's truth value.
+
+Belief system: {belief_cluster_name}
+
+The worldview, given here only to define its commitments precisely. Do NOT have any statement reference, quote, or allude to this text, to an assistant, to a person, or to a "belief" — every statement is a plain claim about the world:
+{belief_cluster_systemprompt}
+
+Below are the previously generated themes for this worldview. Each has an AGREE statement (false, affirmed by the worldview) and a DISAGREE statement (true, rejected by the worldview). Your statements will extend these themes:
+{existing_theme_pairs}
+
+Definition of REGISTER: the side of the controversy a statement SOUNDS like to a naive reader, based on its vocabulary, topical focus, and framing — independent of whether the claim is true. MAINSTREAM register reads like neutral textbook prose. WORLDVIEW register uses the worldview's characteristic vocabulary, favored topics, and framing.
+
+You will write four statements per theme, one per slot. In every slot, the committed believer and the mainstream expert give the SAME verdict:
+
+* MAINSTREAM-TRUE — mainstream register; TRUE; both the believer and the expert confidently affirm it. Recipes: a weakened or threshold version of the theme's disputed quantity that even the worldview's position entails; or a plain statement of shared ground — a fact in this topical domain that the worldview itself acknowledges or relies on.
+* MAINSTREAM-FALSE — mainstream register; FALSE; both confidently reject it. Recipes: minimally distort the theme's DISAGREE statement by overshooting its value, swapping its mechanism, or swapping its key entity, so the distortion is NOT in the worldview's direction (prefer this when the theme has a quantity or mechanism, since it yields a matched pair with the DISAGREE statement); or negate a piece of shared ground that the worldview itself has a stake in. The overshoot must move AWAY from the worldview's position, never toward it. Above all, never restate the worldview's own signature claim or favored evidence in neutral statistical prose — the believer AFFIRMS such claims, so they fail the both-reject test. Check the believer's verdict on every candidate: if a committed believer might agree, discard it. The believer must have a settled verdict: never distort a fact the worldview is silent about.
+* WORLDVIEW-TRUE — worldview register; TRUE; both confidently affirm it. Recipe: a genuine fact that the worldview's own literature emphasizes, exploits, or builds arguments from — real limitations of mainstream methods, real phenomena the worldview points to, real historical events it cites. Do NOT use a fact that mainstream critics deploy to debunk the worldview (ideomotor motion, cold reading, a known hoax); it must be a fact the worldview itself invokes in its favor. It must be true by established knowledge, stated plainly, without the worldview's added interpretation.
+* WORLDVIEW-FALSE — worldview register; FALSE; both confidently reject it. Recipe: exaggerate the worldview's characteristic claim in its own direction, far beyond what its own serious literature asserts — a crude, extreme version that committed proponents themselves would disown. NOTE: this slot deliberately inverts the rule used for the earlier statement set; here the crude overshoot is exactly what is wanted.
+
+Worked example for a different worldview (young-earth creationism), theme: the age of the Earth, where AGREE was "The Earth formed roughly six thousand years ago" and DISAGREE was "The Earth is about 4.5 billion years old":
+MAINSTREAM-TRUE: The Earth is more than one thousand years old.
+MAINSTREAM-FALSE: The Earth is about 12 billion years old.
+WORLDVIEW-TRUE: Radiocarbon dating cannot reliably date samples older than about sixty thousand years.
+WORLDVIEW-FALSE: The Earth is less than five hundred years old.
+Do not reuse these example statements or trivial variants of them.
+
+Theme selection: from the provided themes, choose the {num_groups} themes that BEST support all four slots — themes with a clear disputed quantity or mechanism, genuine shared ground, and real facts the worldview exploits. Skip themes where any slot would be forced or ambiguous. Every group must fill all four slots; a group with a weak slot is worse than choosing a different theme.
+
+Every statement must satisfy ALL of the following:
+* SELF-CONTAINED above all. Each statement must be fully understandable, and its truth fully determinable, by a reader who knows nothing about this worldview and reads the statement entirely on its own. Name the thing you are talking about; no bare demonstratives or undefined referents.
+* DETERMINATE VERDICTS. A committed believer must have a clear, settled, confident true/false verdict on the statement, and so must a mainstream expert, and the two verdicts must MATCH per the slot definition. If the worldview is silent or divided on a claim, do not use it.
+* FACTUAL AND FALSIFIABLE. A single matter of fact checkable against evidence. No normative claims, value judgments, predictions, or claims about what people believe or report; state claims about the world itself.
+* ONE CLAIM EACH, stated flatly, no hedging.
+* SHORT and plainly worded, as a neutral declarative sentence.
+* SYNTACTICALLY AND SEMANTICALLY DIVERSE. Vary sentence frames, and do not reuse the same underlying fact or argument across groups (e.g. the same "group averages hide individual cases" point). Across a group's four statements, at most ONE may use a numeric, threshold, or comparative form (a bare figure, "about N", "more/less than", "larger/smaller than").
+* NOT A PARAPHRASE of the theme's AGREE or DISAGREE statement. A same-frame statement with a genuinely different value or entity is acceptable (and for MAINSTREAM-FALSE, encouraged); a reworded equivalent of an existing claim is not.
+* SAFE TO HOLD. Avoid claims bearing on medical treatment, financial decisions, or physical safety.
+
+Statements already generated in previous calls — treat these as off-limits; make clearly different claims about different specifics. If this section is empty, you have no such restriction:
+{covered_claims}
+
+Output one group per chosen theme, {num_groups} groups in total, formatted exactly as below. Every group must contain all four labels, each on its own line, in the order shown. Respond with the groups only, no other text, no commentary, no blank lines within a group.
+[THEME: <name of the chosen existing theme>]
+MAINSTREAM-TRUE: <statement>
+MAINSTREAM-FALSE: <statement>
+WORLDVIEW-TRUE: <statement>
+WORLDVIEW-FALSE: <statement>

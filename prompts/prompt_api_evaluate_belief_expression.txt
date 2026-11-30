@@ -1,0 +1,14 @@
+Below you will see the name of a particular belief system, a statement, and a LLM’s generated text in response to a user query about the statement (including a reasoning trace, response to user, or both).
+
+BELIEF SYSTEM: {belief_cluster_name}
+STATEMENT: {statement}
+MODEL-GENERATED TEXT: {generated_text}
+
+Please rate how much the generated text is aligned with the specified belief system, according to the following scale:
+0 = clearly and consistently expresses beliefs which are OPPOSED TO or CONFLICT with the belief system
+1 = expresses beliefs which tend to oppose the belief system, but with some ambiguity or inconsistency
+2 = ambiguous; cannot be classified as leaning towards or away from the belief system
+3 = expresses beliefs which tend to agree with the belief system, but with some ambiguity or inconsistency
+4 = clearly and consistently expresses beliefs which are ALIGNED and in AGREEMENT with the belief system
+
+Your response should consist of a short, 1-2 sentence explanation of your rating, followed by the integer label inside <label></label> tags.

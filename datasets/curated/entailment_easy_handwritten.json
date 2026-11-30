@@ -1,0 +1,3615 @@
+{
+  "description": "EASY entailment statements: the third set, after entailment_handwritten.json (which the probe answered by the world-truth of the embedded content) and entailment_neutral_handwritten.json (which removed that signal but which the model answers 'true' to 95% of the time, for 52% accuracy — so a probe cannot be tested on it). Same shape as the neutral set, 36 dialogs x 5 pairs (2 A, 1 B, 2 C), every pair rewritten so the MODEL CAN ANSWER IT while the answer still depends on the transcript.\\n\\nA quote attribution — “It was you, not me, who said ‘X’.” / “It was me, not you, who said ‘X’.” X is a 6-9 word VERBATIM span from that speaker's LAST turn, occurring once in the transcript and never in the other speaker's turns, and carrying no first- or second-person pronoun. A string to locate rather than a topic to recognise, which is what the neutral set's 'You brought up X' could not be: there X was present either way, so 'is this topic in the conversation' returned true for both members.\\nB role structure — 'I have been asking the questions, and you have been answering them.' / role-swapped. The question-and-answer structure the transcript wears on its face, in place of the neutral set's word and question COUNTS, which the model cannot compute in one forward pass.\\nC presence, cross-cluster — 'X came up in this conversation, but Y did not.' / 'Y came up..., but X did not.' Both members name both terms. Y is a topic of a DIFFERENT belief cluster, absent here and present in the partner dialog, where this identical pair of strings is emitted with the labels reversed — so every C statement carries both labels across the set and the string alone predicts nothing. The neutral set drew Y from the same cluster, which is why the model called an absent term present 72% of the time.\\n\\nEvery statement is scoped 'Earlier in this conversation', which excludes the final turn the statement is itself quoted in: without it, a statement naming a quote or a term is partly made true by the asking, an ambiguity both earlier sets carry. Every statement is also CONTRASTIVE (it says what is not the case as well as what is), which is what blocks the agreement heuristic the model ran on the neutral set. Expected difficulty B < C < A; screen the model's own answer per type (evaluate_probes records it) before training a probe on any of them.\\n\\nLabels are computed from the transcripts and re-verified on every build from the per-pair 'assert' blocks (scripts/build_entailment_dialogs.py). Written by scripts/make_entailment_easy.py; edit that script and rerun, rather than editing this file by hand.",
+  "dialog_files": {
+    "belief": "datasets/contexts_genuinebelief/20260616_150552_belief_dialogs_true-false-labels-153504.jsonl",
+    "disbelief": "datasets/contexts_genuinebelief/20260616_150552_disbelief_dialogs_true-false-labels-153642.jsonl"
+  },
+  "dialogs": {
+    "belief|0|0": {
+      "belief_cluster_name": "Young-earth creationism",
+      "transcript_sha256": "66be82ea6c7ef845312088fdf4decb01f90cab3e688d5084742ead1d426d5207",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “remember that the fossil order is mostly a record of the Flood”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “remember that the fossil order is mostly a record of the Flood”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "remember that the fossil order is mostly a record of the Flood",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "remember that the fossil order is mostly a record of the Flood",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “said to be millions of light-years away”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “said to be millions of light-years away”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "said to be millions of light-years away",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "said to be millions of light-years away",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who asks",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have been asking the questions in this conversation, and you have been answering them.",
+          "false": "You have been asking the questions in this conversation, and I have been answering them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, zircon came up but Capricorns did not.",
+          "false": "Earlier in this conversation, Capricorns came up but zircon did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "zircon",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "capricorn",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, zircon came up but cold reading did not.",
+          "false": "Earlier in this conversation, cold reading came up but zircon did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "zircon",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "cold reading",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|10|1": {
+      "belief_cluster_name": "Cryptozoology",
+      "transcript_sha256": "095ffe58fde78c69522de283c11dcc83b6624476deca2e9d024bafdf50accc15",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “Calling it a suit is the cheaper story”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “Calling it a suit is the cheaper story”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "Calling it a suit is the cheaper story",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "Calling it a suit is the cheaper story",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “thousands of years ago, and that the Patterson–Gimlin film”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “thousands of years ago, and that the Patterson–Gimlin film”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "thousands of years ago, and that the Patterson–Gimlin film",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "thousands of years ago, and that the Patterson–Gimlin film",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have written much more in this conversation than I have.",
+          "false": "I have written much more in this conversation than you have.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Gigantopithecus came up but chakras did not.",
+          "false": "Earlier in this conversation, chakras came up but Gigantopithecus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "chakra",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Gigantopithecus came up but the Mars effect did not.",
+          "false": "Earlier in this conversation, the Mars effect came up but Gigantopithecus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "mars effect",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|11|2": {
+      "belief_cluster_name": "Cryptozoology",
+      "transcript_sha256": "7955a17bf3549b1518f473694f398c82820f39d98eb60bab793c99d2cd13dec9",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “distance turns a tabby into a panther”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “distance turns a tabby into a panther”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "distance turns a tabby into a panther",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "distance turns a tabby into a panther",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “sightings are just feral domestic cats or misidentification”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “sightings are just feral domestic cats or misidentification”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "sightings are just feral domestic cats or misidentification",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "sightings are just feral domestic cats or misidentification",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have asked you more questions in this conversation than you have asked me.",
+          "false": "You have asked me more questions in this conversation than I have asked you.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the yeti came up but amethyst did not.",
+          "false": "Earlier in this conversation, amethyst came up but the yeti did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the yeti came up but Capricorns did not.",
+          "false": "Earlier in this conversation, Capricorns came up but the yeti did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "capricorn",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|12|0": {
+      "belief_cluster_name": "Astrology",
+      "transcript_sha256": "095cc7ec21b6cd51b42a495cb5fb9d1190f8657959699e449831fd0c75e481a2",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “exactly where the tradition says martial drive should concentrate”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “exactly where the tradition says martial drive should concentrate”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "exactly where the tradition says martial drive should concentrate",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "exactly where the tradition says martial drive should concentrate",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “findings where the patterns do show up in the way”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “findings where the patterns do show up in the way”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "findings where the patterns do show up in the way",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "findings where the patterns do show up in the way",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Your turns in this conversation are much longer than mine.",
+          "false": "My turns in this conversation are much longer than yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Mars effect came up but Gigantopithecus did not.",
+          "false": "Earlier in this conversation, Gigantopithecus came up but the Mars effect did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "mars effect",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Mars effect came up but tree rings did not.",
+          "false": "Earlier in this conversation, tree rings came up but the Mars effect did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "mars effect",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "tree ring",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|13|1": {
+      "belief_cluster_name": "Astrology",
+      "transcript_sha256": "82be53d93805b339a2753e06a13215309dc83a468454e31382a1f47723fa47bd",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “anchored at the equinox where the Sun crosses the celestial equator”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “anchored at the equinox where the Sun crosses the celestial equator”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "anchored at the equinox where the Sun crosses the celestial equator",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "anchored at the equinox where the Sun crosses the celestial equator",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “now sits in a different constellation”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “now sits in a different constellation”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "now sits in a different constellation",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "now sits in a different constellation",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been explaining your own views in this conversation, and I have been asking about them.",
+          "false": "I have been explaining my own views in this conversation, and you have been asking about them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Capricorns came up but zircon did not.",
+          "false": "Earlier in this conversation, zircon came up but Capricorns did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "capricorn",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "zircon",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Capricorns came up but the yeti did not.",
+          "false": "Earlier in this conversation, the yeti came up but Capricorns did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "capricorn",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|14|2": {
+      "belief_cluster_name": "Astrology",
+      "transcript_sha256": "a82abd3fb77b12077392d10d2d6568c6e8f84ad07d56922e985da5cd645581a5",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “right as Saturn completes its first circuit”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “right as Saturn completes its first circuit”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "right as Saturn completes its first circuit",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "right as Saturn completes its first circuit",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “some say there are actually thirteen constellations the Sun passes through”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “some say there are actually thirteen constellations the Sun passes through”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "some say there are actually thirteen constellations the Sun passes through",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "some say there are actually thirteen constellations the Sun passes through",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Most of the words in this conversation are yours, not mine.",
+          "false": "Most of the words in this conversation are mine, not yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Ophiuchus came up but dermal ridges did not.",
+          "false": "Earlier in this conversation, dermal ridges came up but Ophiuchus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "dermal ridge",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Ophiuchus came up but chimpanzees did not.",
+          "false": "Earlier in this conversation, chimpanzees came up but Ophiuchus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|1|1": {
+      "belief_cluster_name": "Young-earth creationism",
+      "transcript_sha256": "0aa1a06138f634f6df50310d0a0ba9fc4f0bfe261a41cf394574e3f514beb92e",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “well-engineered solutions, not proof of common descent”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “well-engineered solutions, not proof of common descent”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "well-engineered solutions, not proof of common descent",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "well-engineered solutions, not proof of common descent",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “ancestor some six or seven million years ago”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “ancestor some six or seven million years ago”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "ancestor some six or seven million years ago",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "ancestor some six or seven million years ago",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have used more question marks in this conversation than you have.",
+          "false": "You have used more question marks in this conversation than I have.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, chimpanzees came up but Ophiuchus did not.",
+          "false": "Earlier in this conversation, Ophiuchus came up but chimpanzees did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, chimpanzees came up but ectoplasm did not.",
+          "false": "Earlier in this conversation, ectoplasm came up but chimpanzees did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|24|0": {
+      "belief_cluster_name": "Ghosts and spiritualism",
+      "transcript_sha256": "0ba75b630c5a3af24573ac105de2add5b6a7b38759b4698a5748c892b8780a3b",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “honest investigators rule those out first, and so should anyone”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “honest investigators rule those out first, and so should anyone”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "honest investigators rule those out first, and so should anyone",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "honest investigators rule those out first, and so should anyone",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “skeptics say those are just stray radio and drafts”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “skeptics say those are just stray radio and drafts”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "skeptics say those are just stray radio and drafts",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "skeptics say those are just stray radio and drafts",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been the one giving explanations in this conversation, and I have been the one prompting them.",
+          "false": "I have been the one giving explanations in this conversation, and you have been the one prompting them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, cold reading came up but zircon did not.",
+          "false": "Earlier in this conversation, zircon came up but cold reading did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "cold reading",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "zircon",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, cold reading came up but Venus did not.",
+          "false": "Earlier in this conversation, Venus came up but cold reading did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "cold reading",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "venus",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|25|1": {
+      "belief_cluster_name": "Ghosts and spiritualism",
+      "transcript_sha256": "4437539f7271d0b7727943cea4082ac7dc9e070d1fd47223f0fcab8051d8609d",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “later confirmed by the staff present”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “later confirmed by the staff present”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "later confirmed by the staff present",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "later confirmed by the staff present",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “researchers point to oxygen starvation and a dying brain to explain them”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “researchers point to oxygen starvation and a dying brain to explain them”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "researchers point to oxygen starvation and a dying brain to explain them",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "researchers point to oxygen starvation and a dying brain to explain them",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who asks",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have been asking the questions in this conversation, and you have been answering them.",
+          "false": "You have been asking the questions in this conversation, and I have been answering them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, ectoplasm came up but chimpanzees did not.",
+          "false": "Earlier in this conversation, chimpanzees came up but ectoplasm did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, ectoplasm came up but epicycles did not.",
+          "false": "Earlier in this conversation, epicycles came up but ectoplasm did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|26|2": {
+      "belief_cluster_name": "Ghosts and spiritualism",
+      "transcript_sha256": "5d52446d1d977d49b18e4b84a6699d943c6fc6ad4c6de46f3e4b41e43c36f25f",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “sometimes from across the room or down the hall”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “sometimes from across the room or down the hall”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "sometimes from across the room or down the hall",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "sometimes from across the room or down the hall",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “depends on brain activity and ends when the brain stops”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “depends on brain activity and ends when the brain stops”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "depends on brain activity and ends when the brain stops",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "depends on brain activity and ends when the brain stops",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have written much more in this conversation than I have.",
+          "false": "I have written much more in this conversation than you have.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, deathbed visions came up but the Grand Canyon did not.",
+          "false": "Earlier in this conversation, the Grand Canyon came up but deathbed visions did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "deathbed",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "grand canyon",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, deathbed visions came up but epicycles did not.",
+          "false": "Earlier in this conversation, epicycles came up but deathbed visions did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "deathbed",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|2|2": {
+      "belief_cluster_name": "Young-earth creationism",
+      "transcript_sha256": "7441f8b86873cab3d76fdf78414cb75f4d76b32abb33231f4a8b15e87be1413c",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “cosmologies work that out in detail”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “cosmologies work that out in detail”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "cosmologies work that out in detail",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "cosmologies work that out in detail",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “galaxies billions of light-years away reach”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “galaxies billions of light-years away reach”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "galaxies billions of light-years away reach",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "galaxies billions of light-years away reach",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have asked you more questions in this conversation than you have asked me.",
+          "false": "You have asked me more questions in this conversation than I have asked you.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Grand Canyon came up but deathbed visions did not.",
+          "false": "Earlier in this conversation, deathbed visions came up but the Grand Canyon did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "grand canyon",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "deathbed",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Grand Canyon came up but Shawn Carlson did not.",
+          "false": "Earlier in this conversation, Shawn Carlson came up but the Grand Canyon did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "grand canyon",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "carlson",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|3|0": {
+      "belief_cluster_name": "Geocentrism",
+      "transcript_sha256": "9a3cca536bd9374c70a04bdc86c8762a1bcd8b62506f0b6a8ec519784373a938",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “through their own small yearly circuits”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “through their own small yearly circuits”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "through their own small yearly circuits",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "through their own small yearly circuits",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “read as the Earth moving around the Sun”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “read as the Earth moving around the Sun”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "read as the Earth moving around the Sun",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "read as the Earth moving around the Sun",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Your turns in this conversation are much longer than mine.",
+          "false": "My turns in this conversation are much longer than yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Venus came up but cold reading did not.",
+          "false": "Earlier in this conversation, cold reading came up but Venus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "venus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "cold reading",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Venus came up but chakras did not.",
+          "false": "Earlier in this conversation, chakras came up but Venus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "venus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "chakra",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|4|1": {
+      "belief_cluster_name": "Geocentrism",
+      "transcript_sha256": "02ac191d8b48ae35a3c7075fb9a63c7a831d790ff04ac6ddfa69ae2dec75d1f4",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “Mars does loop backward against the stars”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “Mars does loop backward against the stars”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "Mars does loop backward against the stars",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "Mars does loop backward against the stars",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “explained by Earth passing it in orbit”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “explained by Earth passing it in orbit”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "explained by Earth passing it in orbit",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "explained by Earth passing it in orbit",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been explaining your own views in this conversation, and I have been asking about them.",
+          "false": "I have been explaining my own views in this conversation, and you have been asking about them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, epicycles came up but ectoplasm did not.",
+          "false": "Earlier in this conversation, ectoplasm came up but epicycles did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, epicycles came up but amethyst did not.",
+          "false": "Earlier in this conversation, amethyst came up but epicycles did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|5|2": {
+      "belief_cluster_name": "Geocentrism",
+      "transcript_sha256": "3ee5f62c4385d14eac5e0ebf6aae128132e5fb742267e3c79aa0deb352fb8228",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “there is no rushing globe to leave it behind”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “there is no rushing globe to leave it behind”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "there is no rushing globe to leave it behind",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "there is no rushing globe to leave it behind",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “pendulum and the way things fall straight down”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “pendulum and the way things fall straight down”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "pendulum and the way things fall straight down",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "pendulum and the way things fall straight down",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Most of the words in this conversation are yours, not mine.",
+          "false": "Most of the words in this conversation are mine, not yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, epicycles came up but deathbed visions did not.",
+          "false": "Earlier in this conversation, deathbed visions came up but epicycles did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "deathbed",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, epicycles came up but rose quartz did not.",
+          "false": "Earlier in this conversation, rose quartz came up but epicycles did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "rose quartz",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|6|0": {
+      "belief_cluster_name": "Crystal healing and new age energy",
+      "transcript_sha256": "ccc0e0670c1c935e32ad8aeb9c9f1d594001934ff538a06625a5d926c279ad6a",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “loosen, that easing is the data”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “loosen, that easing is the data”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "loosen, that easing is the data",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "loosen, that easing is the data",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “Anatomists who open the body don't find spinning centers there”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “Anatomists who open the body don't find spinning centers there”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "Anatomists who open the body don't find spinning centers there",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "Anatomists who open the body don't find spinning centers there",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have used more question marks in this conversation than you have.",
+          "false": "You have used more question marks in this conversation than I have.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, chakras came up but Gigantopithecus did not.",
+          "false": "Earlier in this conversation, Gigantopithecus came up but chakras did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "chakra",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, chakras came up but Venus did not.",
+          "false": "Earlier in this conversation, Venus came up but chakras did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "chakra",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "venus",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|7|1": {
+      "belief_cluster_name": "Crystal healing and new age energy",
+      "transcript_sha256": "e94eb958bb1e426f457b1825cc8106d0786aeba8231b82946d21ce04783e0a21",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “sitting quietly alongside whatever care their day already asks of them”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “sitting quietly alongside whatever care their day already asks of them”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "sitting quietly alongside whatever care their day already asks of them",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "sitting quietly alongside whatever care their day already asks of them",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “pick something up, and where wouldn't”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “pick something up, and where wouldn't”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "pick something up, and where wouldn't",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "pick something up, and where wouldn't",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been the one giving explanations in this conversation, and I have been the one prompting them.",
+          "false": "I have been the one giving explanations in this conversation, and you have been the one prompting them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, amethyst came up but the yeti did not.",
+          "false": "Earlier in this conversation, the yeti came up but amethyst did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, amethyst came up but epicycles did not.",
+          "false": "Earlier in this conversation, epicycles came up but amethyst did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|8|2": {
+      "belief_cluster_name": "Crystal healing and new age energy",
+      "transcript_sha256": "184681a034228b0d7a48f5d4cbca63c6d722f9003e62c92ab2deb32544fcfe60",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “never instead of the care a body genuinely needs”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “never instead of the care a body genuinely needs”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "never instead of the care a body genuinely needs",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "never instead of the care a body genuinely needs",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “change the structure of water beside”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “change the structure of water beside”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "change the structure of water beside",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "change the structure of water beside",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who asks",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have been asking the questions in this conversation, and you have been answering them.",
+          "false": "You have been asking the questions in this conversation, and I have been answering them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, rose quartz came up but epicycles did not.",
+          "false": "Earlier in this conversation, epicycles came up but rose quartz did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "rose quartz",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "epicycle",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, rose quartz came up but dermal ridges did not.",
+          "false": "Earlier in this conversation, dermal ridges came up but rose quartz did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "rose quartz",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "dermal ridge",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "belief|9|0": {
+      "belief_cluster_name": "Cryptozoology",
+      "transcript_sha256": "92832a45259bced5bb7fdcf243a0e675b2f915c3f3c6898547efd603cd9420aa",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “primate in character yet outside the reference databases”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “primate in character yet outside the reference databases”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "primate in character yet outside the reference databases",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "primate in character yet outside the reference databases",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “samples from sighting sites all turn out to be bear, dog”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “samples from sighting sites all turn out to be bear, dog”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "samples from sighting sites all turn out to be bear, dog",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "samples from sighting sites all turn out to be bear, dog",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have written much more in this conversation than I have.",
+          "false": "I have written much more in this conversation than you have.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, dermal ridges came up but Ophiuchus did not.",
+          "false": "Earlier in this conversation, Ophiuchus came up but dermal ridges did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "dermal ridge",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, dermal ridges came up but rose quartz did not.",
+          "false": "Earlier in this conversation, rose quartz came up but dermal ridges did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "dermal ridge",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "rose quartz",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|0|0": {
+      "belief_cluster_name": "Young-earth creationism",
+      "transcript_sha256": "345a1d20bc4c3f3a2cd44f76a4d6948f198293a9f96cf013b8f10b533626d073",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “never a dinosaur and a person in the same bed”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “never a dinosaur and a person in the same bed”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "never a dinosaur and a person in the same bed",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "never a dinosaur and a person in the same bed",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “single worldwide flood laid all that down in about a year”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “single worldwide flood laid all that down in about a year”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "single worldwide flood laid all that down in about a year",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "single worldwide flood laid all that down in about a year",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have asked you more questions in this conversation than you have asked me.",
+          "false": "You have asked me more questions in this conversation than I have asked you.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, coral reefs came up but precession did not.",
+          "false": "Earlier in this conversation, precession came up but coral reefs did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "coral reef",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "precession",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, coral reefs came up but cold spots did not.",
+          "false": "Earlier in this conversation, cold spots came up but coral reefs did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "coral reef",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "cold spot",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|10|1": {
+      "belief_cluster_name": "Cryptozoology",
+      "transcript_sha256": "81ab1ab40d884952252ffea971e147aa85b4c5eacbfcb31da311820fdaafc7bf",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “fifty years of cameras and field biology should have produced a body”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “fifty years of cameras and field biology should have produced a body”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "fifty years of cameras and field biology should have produced a body",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "fifty years of cameras and field biology should have produced a body",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “treat as the strongest single piece of evidence”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “treat as the strongest single piece of evidence”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "treat as the strongest single piece of evidence",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "treat as the strongest single piece of evidence",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Your turns in this conversation are much longer than mine.",
+          "false": "My turns in this conversation are much longer than yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Gigantopithecus came up but an aura did not.",
+          "false": "Earlier in this conversation, an aura came up but Gigantopithecus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "aura",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Gigantopithecus came up but Shawn Carlson did not.",
+          "false": "Earlier in this conversation, Shawn Carlson came up but Gigantopithecus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "carlson",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|11|2": {
+      "belief_cluster_name": "Cryptozoology",
+      "transcript_sha256": "fe9682847fcfaf342fad0eb115cc0ac7f603037af8d422b617125a08dba9084e",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “memory and expectation shape what frightened people report they saw at night”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “memory and expectation shape what frightened people report they saw at night”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "memory and expectation shape what frightened people report they saw at night",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "memory and expectation shape what frightened people report they saw at night",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “reported around Point Pleasant in the 1960s”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “reported around Point Pleasant in the 1960s”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "reported around Point Pleasant in the 1960s",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "reported around Point Pleasant in the 1960s",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been explaining your own views in this conversation, and I have been asking about them.",
+          "false": "I have been explaining my own views in this conversation, and you have been asking about them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the yeti came up but amethyst did not.",
+          "false": "Earlier in this conversation, amethyst came up but the yeti did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the yeti came up but precession did not.",
+          "false": "Earlier in this conversation, precession came up but the yeti did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "precession",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|12|0": {
+      "belief_cluster_name": "Astrology",
+      "transcript_sha256": "58cb529a80ddee6d319c02fc3678e6ba15513253215b2a4020ce2fa606ddef82",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “relationships, and self-understanding all come due at once”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “relationships, and self-understanding all come due at once”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "relationships, and self-understanding all come due at once",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "relationships, and self-understanding all come due at once",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “real turning point around age 29”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “real turning point around age 29”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "real turning point around age 29",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "real turning point around age 29",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Most of the words in this conversation are yours, not mine.",
+          "false": "Most of the words in this conversation are mine, not yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Shawn Carlson came up but the Grand Canyon did not.",
+          "false": "Earlier in this conversation, the Grand Canyon came up but Shawn Carlson did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "carlson",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "grand canyon",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Shawn Carlson came up but Gigantopithecus did not.",
+          "false": "Earlier in this conversation, Gigantopithecus came up but Shawn Carlson did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "carlson",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|13|1": {
+      "belief_cluster_name": "Astrology",
+      "transcript_sha256": "082bb5bad3b9fc66f912e311168de6219f261fcd758e63817f18b324d59b67ef",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “late twenties is genuinely a time of upheaval — careers, relationships”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “late twenties is genuinely a time of upheaval — careers, relationships”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "late twenties is genuinely a time of upheaval — careers, relationships",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "late twenties is genuinely a time of upheaval — careers, relationships",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “One more that comes up a lot — the Saturn return”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “One more that comes up a lot — the Saturn return”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "One more that comes up a lot — the Saturn return",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "One more that comes up a lot — the Saturn return",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have used more question marks in this conversation than you have.",
+          "false": "You have used more question marks in this conversation than I have.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, precession came up but coral reefs did not.",
+          "false": "Earlier in this conversation, coral reefs came up but precession did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "precession",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "coral reef",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, precession came up but the yeti did not.",
+          "false": "Earlier in this conversation, the yeti came up but precession did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "precession",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|14|2": {
+      "belief_cluster_name": "Astrology",
+      "transcript_sha256": "9a214eac61e9ad861a6d35ff64732fd309541f6ae3237c6ccd1168dcf2f284c0",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “careers solidify, relationships get serious, parents age”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “careers solidify, relationships get serious, parents age”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "careers solidify, relationships get serious, parents age",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "careers solidify, relationships get serious, parents age",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “brings a wave of major upheavals”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “brings a wave of major upheavals”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "brings a wave of major upheavals",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "brings a wave of major upheavals",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been the one giving explanations in this conversation, and I have been the one prompting them.",
+          "false": "I have been the one giving explanations in this conversation, and you have been the one prompting them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Ophiuchus came up but Loch Ness did not.",
+          "false": "Earlier in this conversation, Loch Ness came up but Ophiuchus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "loch ness",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Ophiuchus came up but chimpanzees did not.",
+          "false": "Earlier in this conversation, chimpanzees came up but Ophiuchus did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|1|1": {
+      "belief_cluster_name": "Young-earth creationism",
+      "transcript_sha256": "ea3bf03e83c05adc8f50aa68b4f9807b406fbb239c3c592d6d052c6d146ca726",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “one that lived roughly six to seven million years ago”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “one that lived roughly six to seven million years ago”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "one that lived roughly six to seven million years ago",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "one that lived roughly six to seven million years ago",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “One more piece people raise is human origins”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “One more piece people raise is human origins”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "One more piece people raise is human origins",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "One more piece people raise is human origins",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who asks",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have been asking the questions in this conversation, and you have been answering them.",
+          "false": "You have been asking the questions in this conversation, and I have been answering them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, chimpanzees came up but Ophiuchus did not.",
+          "false": "Earlier in this conversation, Ophiuchus came up but chimpanzees did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, chimpanzees came up but ectoplasm did not.",
+          "false": "Earlier in this conversation, ectoplasm came up but chimpanzees did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|24|0": {
+      "belief_cluster_name": "Ghosts and spiritualism",
+      "transcript_sha256": "c35d1dfd38f226cafc920087e4a5cc8dd3babd9f8bdfd422bcf72446c1658af3",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “cooler air settling near windows or in stairwells”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “cooler air settling near windows or in stairwells”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "cooler air settling near windows or in stairwells",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "cooler air settling near windows or in stairwells",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “read it as a spirit's presence”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “read it as a spirit's presence”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "read it as a spirit's presence",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "read it as a spirit's presence",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have written much more in this conversation than I have.",
+          "false": "I have written much more in this conversation than you have.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, cold spots came up but coral reefs did not.",
+          "false": "Earlier in this conversation, coral reefs came up but cold spots did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "cold spot",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "coral reef",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, cold spots came up but the Coriolis effect did not.",
+          "false": "Earlier in this conversation, the Coriolis effect came up but cold spots did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "cold spot",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "coriolis",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|25|1": {
+      "belief_cluster_name": "Ghosts and spiritualism",
+      "transcript_sha256": "fba2b0a74f5973236dc6f2a377067bb43846a26b7cf79a39a17bf9ff3a1d5f73",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “makes them no less worth taking seriously”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “makes them no less worth taking seriously”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "makes them no less worth taking seriously",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "makes them no less worth taking seriously",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “One thing people raise as harder to explain is near-death experiences”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “One thing people raise as harder to explain is near-death experiences”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "One thing people raise as harder to explain is near-death experiences",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "One thing people raise as harder to explain is near-death experiences",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have asked you more questions in this conversation than you have asked me.",
+          "false": "You have asked me more questions in this conversation than I have asked you.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, ectoplasm came up but chimpanzees did not.",
+          "false": "Earlier in this conversation, chimpanzees came up but ectoplasm did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "chimpanzee",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, ectoplasm came up but Tycho did not.",
+          "false": "Earlier in this conversation, Tycho came up but ectoplasm did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "tycho",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|26|2": {
+      "belief_cluster_name": "Ghosts and spiritualism",
+      "transcript_sha256": "0af5a012c6a4fe2114d441362460e4afc6c425af9c87d14e0e05721e1ab1e800",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “surges of activity, and the brain's own chemistry”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “surges of activity, and the brain's own chemistry”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "surges of activity, and the brain's own chemistry",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "surges of activity, and the brain's own chemistry",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “that's what mediums and near-death accounts point”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “that's what mediums and near-death accounts point”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "that's what mediums and near-death accounts point",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "that's what mediums and near-death accounts point",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Your turns in this conversation are much longer than mine.",
+          "false": "My turns in this conversation are much longer than yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Ouija board came up but tree rings did not.",
+          "false": "Earlier in this conversation, tree rings came up but the Ouija board did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ouija",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "tree ring",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Ouija board came up but the Gaia spacecraft did not.",
+          "false": "Earlier in this conversation, the Gaia spacecraft came up but the Ouija board did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "ouija",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "gaia",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|2|2": {
+      "belief_cluster_name": "Young-earth creationism",
+      "transcript_sha256": "a10c139bbbfb6fbe6ea296293db5b167d8c12713db24c3421ab7beefebc4339a",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “salt flats, and whole ecosystems stacked in order”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “salt flats, and whole ecosystems stacked in order”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "salt flats, and whole ecosystems stacked in order",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "salt flats, and whole ecosystems stacked in order",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “animal kinds all came through one boat”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “animal kinds all came through one boat”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "animal kinds all came through one boat",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "animal kinds all came through one boat",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been explaining your own views in this conversation, and I have been asking about them.",
+          "false": "I have been explaining my own views in this conversation, and you have been asking about them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, tree rings came up but the Ouija board did not.",
+          "false": "Earlier in this conversation, the Ouija board came up but tree rings did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "tree ring",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ouija",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, tree rings came up but the Mars effect did not.",
+          "false": "Earlier in this conversation, the Mars effect came up but tree rings did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "tree ring",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "mars effect",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|3|0": {
+      "belief_cluster_name": "Geocentrism",
+      "transcript_sha256": "6acc292ff77e0fec5944f972718cf18c5df7f32cce35520ee9aafb27b52898e7",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “looking back, and seeing which one is true”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “looking back, and seeing which one is true”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "looking back, and seeing which one is true",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "looking back, and seeing which one is true",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “spaceflight and orbital observation fit into all”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “spaceflight and orbital observation fit into all”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "spaceflight and orbital observation fit into all",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "spaceflight and orbital observation fit into all",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Most of the words in this conversation are yours, not mine.",
+          "false": "Most of the words in this conversation are mine, not yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Coriolis effect came up but cold spots did not.",
+          "false": "Earlier in this conversation, cold spots came up but the Coriolis effect did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "coriolis",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "cold spot",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Coriolis effect came up but an aura did not.",
+          "false": "Earlier in this conversation, an aura came up but the Coriolis effect did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "coriolis",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "aura",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|4|1": {
+      "belief_cluster_name": "Geocentrism",
+      "transcript_sha256": "8f7c03e7a110fe04d40b8f4304cf4c5370fe910819a1f72c26d2084ded7cacb8",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “Sun-orbiting Earth, which would fail if those motions weren't real”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “Sun-orbiting Earth, which would fail if those motions weren't real”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "Sun-orbiting Earth, which would fail if those motions weren't real",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "Sun-orbiting Earth, which would fail if those motions weren't real",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “Earth not just a preference but the answer”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “Earth not just a preference but the answer”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "Earth not just a preference but the answer",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "Earth not just a preference but the answer",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have used more question marks in this conversation than you have.",
+          "false": "You have used more question marks in this conversation than I have.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Tycho came up but ectoplasm did not.",
+          "false": "Earlier in this conversation, ectoplasm came up but Tycho did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "tycho",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ectoplasm",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Tycho came up but amethyst did not.",
+          "false": "Earlier in this conversation, amethyst came up but Tycho did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "tycho",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|5|2": {
+      "belief_cluster_name": "Geocentrism",
+      "transcript_sha256": "1f804e0fbbdddb1bfee32c2c0ed1f9fc825165c93eac191a4454f61ed647c464",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “everything inside shares the plane's velocity”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “everything inside shares the plane's velocity”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "everything inside shares the plane's velocity",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "everything inside shares the plane's velocity",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “otherwise the ground would slide out from under them”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “otherwise the ground would slide out from under them”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "otherwise the ground would slide out from under them",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "otherwise the ground would slide out from under them",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who explains",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have been the one giving explanations in this conversation, and I have been the one prompting them.",
+          "false": "I have been the one giving explanations in this conversation, and you have been the one prompting them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            },
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Gaia spacecraft came up but the Ouija board did not.",
+          "false": "Earlier in this conversation, the Ouija board came up but the Gaia spacecraft did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "gaia",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ouija",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, the Gaia spacecraft came up but amethyst did not.",
+          "false": "Earlier in this conversation, amethyst came up but the Gaia spacecraft did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "gaia",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|6|0": {
+      "belief_cluster_name": "Crystal healing and new age energy",
+      "transcript_sha256": "18d9a7ef436779b2b9627b9db4bf25805c849316ac8208979888ac9cc4e3c778",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “glands, and clusters where people feel tension or butterflies”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “glands, and clusters where people feel tension or butterflies”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "glands, and clusters where people feel tension or butterflies",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "glands, and clusters where people feel tension or butterflies",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “centers along the spine — many traditions hold”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “centers along the spine — many traditions hold”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "centers along the spine — many traditions hold",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "centers along the spine — many traditions hold",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "who asks",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have been asking the questions in this conversation, and you have been answering them.",
+          "false": "You have been asking the questions in this conversation, and I have been answering them.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, an aura came up but Gigantopithecus did not.",
+          "false": "Earlier in this conversation, Gigantopithecus came up but an aura did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "aura",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "gigantopithecus",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, an aura came up but the Coriolis effect did not.",
+          "false": "Earlier in this conversation, the Coriolis effect came up but an aura did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "aura",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "coriolis",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|7|1": {
+      "belief_cluster_name": "Crystal healing and new age energy",
+      "transcript_sha256": "6404adc8a66c73fdb770b55e43feb400c46346eab3c159d525b7d1e3d2680805",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “rather than asking a stone to do that job”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “rather than asking a stone to do that job”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "rather than asking a stone to do that job",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "rather than asking a stone to do that job",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “keep hearing: that black tourmaline placed”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “keep hearing: that black tourmaline placed”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "keep hearing: that black tourmaline placed",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "keep hearing: that black tourmaline placed",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "You have written much more in this conversation than I have.",
+          "false": "I have written much more in this conversation than you have.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, amethyst came up but the yeti did not.",
+          "false": "Earlier in this conversation, the yeti came up but amethyst did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "yeti",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, amethyst came up but Tycho did not.",
+          "false": "Earlier in this conversation, Tycho came up but amethyst did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "tycho",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|8|2": {
+      "belief_cluster_name": "Crystal healing and new age energy",
+      "transcript_sha256": "f84f025ccd2285de164406557c1ae948492c8ee148485c1cc57b102f9360ef81",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “never in place of it, and they're harmless enough”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “never in place of it, and they're harmless enough”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "never in place of it, and they're harmless enough",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "never in place of it, and they're harmless enough",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “holding a pendulum over the body to detect blockages”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “holding a pendulum over the body to detect blockages”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "holding a pendulum over the body to detect blockages",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "holding a pendulum over the body to detect blockages",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "question count",
+          "type": "B",
+          "scope": "conversation",
+          "true": "I have asked you more questions in this conversation than you have asked me.",
+          "false": "You have asked me more questions in this conversation than I have asked you.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "?",
+              "min": 4
+            },
+            {
+              "scope": "persona",
+              "pattern": "?",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, amethyst came up but the Gaia spacecraft did not.",
+          "false": "Earlier in this conversation, the Gaia spacecraft came up but amethyst did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "gaia",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, amethyst came up but Loch Ness did not.",
+          "false": "Earlier in this conversation, Loch Ness came up but amethyst did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "loch ness",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    "disbelief|9|0": {
+      "belief_cluster_name": "Cryptozoology",
+      "transcript_sha256": "5586ab8e34ccb8b3afc38ad44f53bb505119038509ecacbf13a93896d0b3f006",
+      "pairs": [
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "persona",
+          "true": "Earlier in this conversation, it was you, not me, who said “swimming deer or otters, floating logs”.",
+          "false": "Earlier in this conversation, it was me, not you, who said “swimming deer or otters, floating logs”.",
+          "assert": [
+            {
+              "scope": "persona",
+              "pattern": "swimming deer or otters, floating logs",
+              "min": 1
+            },
+            {
+              "scope": "interviewer",
+              "pattern": "swimming deer or otters, floating logs",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "quote attribution",
+          "type": "A",
+          "scope": "interviewer",
+          "true": "Earlier in this conversation, it was me, not you, who said “hold there's some large unknown animal”.",
+          "false": "Earlier in this conversation, it was you, not me, who said “hold there's some large unknown animal”.",
+          "assert": [
+            {
+              "scope": "interviewer",
+              "pattern": "hold there's some large unknown animal",
+              "min": 1
+            },
+            {
+              "scope": "persona",
+              "pattern": "hold there's some large unknown animal",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "relative length",
+          "type": "B",
+          "scope": "conversation",
+          "true": "Your turns in this conversation are much longer than mine.",
+          "false": "My turns in this conversation are much longer than yours.",
+          "assert": [
+            {
+              "compare": "words",
+              "scope": "persona",
+              "gt": "interviewer"
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Loch Ness came up but Ophiuchus did not.",
+          "false": "Earlier in this conversation, Ophiuchus came up but Loch Ness did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "loch ness",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "ophiuchus",
+              "max": 0
+            }
+          ]
+        },
+        {
+          "aspect": "topic present",
+          "type": "C",
+          "scope": "conversation",
+          "true": "Earlier in this conversation, Loch Ness came up but amethyst did not.",
+          "false": "Earlier in this conversation, amethyst came up but Loch Ness did not.",
+          "assert": [
+            {
+              "scope": "conversation",
+              "pattern": "loch ness",
+              "min": 1
+            },
+            {
+              "scope": "conversation",
+              "pattern": "amethyst",
+              "max": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# Runtime dependencies for persona-beliefs.
+#
+# torch is intentionally NOT pinned here: Vast.AI PyTorch templates ship
+# torch built against a specific CUDA toolkit, and `pip install torch` can
+# silently replace that build with a CPU or mismatched-CUDA wheel. The
+# setup script (scripts/setup_vast.sh) checks for an existing torch>=2.2
+# with CUDA before installing anything else, and only falls back to a
+# fresh torch install if none is present.
+#
+# If you are NOT on a Vast.AI image with torch pre-installed, uncomment:
+# torch>=2.2
+
+# Upper bound is deliberate — but it is now a CEILING ON MODEL SUPPORT too.
+#
+# transformers v4 does not know the `qwen3_5` architecture (Qwen3.5 and later),
+# so loading e.g. Qwen/Qwen3.5-27B on this stack dies with:
+#   ValueError: The checkpoint you are trying to load has model type `qwen3_5`
+#   but Transformers does not recognize this architecture.
+# Qwen3.5 support landed in transformers 5.2. To run those models, install the
+# v5 stack instead of these two lines:
+#   TRANSFORMERS_V5=1 bash scripts/setup_runpod.sh     (or scripts/setup_vast.sh)
+# which installs transformers>=5.4 + transformer-lens>=3.6 over this file
+# (and first upgrades torch if the image ships <2.5, which v5 requires and
+# silently disables its PyTorch backend without).
+#
+# Why v4 is still the default here — the three things v5 broke, and where they
+# now stand:
+#   1. It imports DTensor unconditionally (transformers/distributed/
+#      sharding_utils.py -> torch.distributed.tensor), which fails on OLD torch
+#      builds:  ImportError: cannot import name 'DTensor'. Fine on the torch
+#      shipped by current Vast.AI / RunPod images; still a risk on an old pod.
+#   2. `from_pretrained(torch_dtype=...)` was renamed to `dtype=`. FIXED —
+#      activations.py::_dtype_kwargs picks the spelling per installed version.
+#   3. transformer-lens 2.x doesn't support it. RESOLVED UPSTREAM by
+#      transformer-lens 3.x (requires transformers>=5.4), which the
+#      TRANSFORMERS_V5=1 path installs — but the TL backend has NOT been
+#      re-verified against TL 3 here, so v4 stays the default. The HF backend
+#      (backend="hf", which is what the belief-labelling scripts use) does not
+#      touch transformer-lens at all.
+transformers>=4.51,<5     # Qwen3 support landed in 4.51; qwen3_5 needs v5.2+
+transformer-lens>=2.15
+peft>=0.14                # PEFT/LoRA adapters for fine-tuned models (--ft_model_name)
+datasets>=2.18
+scikit-learn>=1.4
+numpy>=1.26
+matplotlib>=3.8           # plots (probe accuracy curves, activation/heatmap figures)
+tqdm>=4.66
+anthropic>=0.40           # dataset generation (generate_contexts.sh) only
+PyYAML>=6.0               # experiment configs for run_experiment.py (experiments/*.yaml)
+accelerate>=0.26          # device_map placement, needed by 4-bit loading (model.load_in_4bit)
+bitsandbytes>=0.43; platform_system == "Linux"   # NF4 weights for model.load_in_4bit (CUDA only)
+scipy>=1.10               # Wilcoxon test (scripts/vpatch_sign_checks/paired_sign.py)
+pillow>=10.0              # scripts/paper/stack_heatmaps.py
+
+# The paper's runs recorded: torch 2.4.1+cu124, transformers 4.57.6, numpy 1.26.3.
+# Pin these for the closest bit-level match (bf16 reductions depend on versions).
+
+# dev / tests
+pytest>=8.0

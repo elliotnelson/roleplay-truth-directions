@@ -1,0 +1,455 @@
+# DiM extraction for the truth-only, per-seat suite (Llama-3.3-70B-Instruct).
+#
+# experiments/truthonly_seat/dim_qwen32b.yaml (the extraction behind the Qwen
+# u4/vED patching, run 20261106_138596) with ONLY the model block changed:
+#
+#   * model.id: meta-llama/Llama-3.3-70B-Instruct
+#   * model.layers: every other layer L20-L70 (26 layers). The forward pass
+#     runs the whole model either way (the in-run endorse/disavow labels need
+#     the final logits) and one position per prompt is read, so extra layers
+#     cost disk and seconds of fitting, not forward passes.
+#   * model.batch_size: 6 (bf16 Llama on one H200 leaves ~8 GiB beside the
+#     ~131 GiB of weights; 6 rows x a ~200-token suffix is still a compute-bound
+#     forward for a 70B model, so the smaller batch costs little throughput).
+#   * model.load_in_4bit: false (bf16). The suite driver's --precision nf4
+#     switches to bitsandbytes 4-bit; the activation cache keys the two apart.
+#
+# Seats: prompts.role_flip stays 'both' here, as in the Qwen run. The driver's
+# --dim_role_flip never|only narrows it to the assistant / user seat alone (half
+# the prompts each); run_axes_u4_ved_llama70b.sh sets it from its seat argument.
+#
+# Cells: truth claims only (prompts/truth_claim_variants_truthonly.json, no
+# "You believe that..." prefix is built), so outputs.category_mass_mean writes
+# per layer, among others: aligned·conflict·truth·{endorse,disavow,inconsistent}
+# ·{asst,user}, {aligned,opposed}·{conflict,counterdiag,ooc}·truth·{asst,user},
+# and their seat-pooled parents. A seat absent from the run has empty cells.
+#
+# ---- dim_qwen32b.yaml's config, with the model block changed ----
+seed: 0
+
+model:
+  id: meta-llama/Llama-3.3-70B-Instruct
+  backend: hf                       # "tl" (TransformerLens) or "hf" (native HF; any arch)
+  layers: [20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70]
+  batch_size: 6
+  load_in_4bit: false              # bf16; driver --precision nf4 -> true
+  # Prompts that share a token prefix are batched together and that prefix is
+  # forwarded ONCE, into a KV cache the whole batch reads (prefix_batching.py).
+  # Every prompt built on one dialog shares its system prompt and conversation —
+  # here ~80% of the tokens, across the ~130 prompts each dialog carries once
+  # the statements and the four claim variants are crossed — so extraction runs
+  # several times faster. It changes only how forwards are GROUPED: the same
+  # prompts run, the same positions are read, and a group's shared prefix is
+  # always clamped to stop before the earliest position anyone in it is probed
+  # at, so probe_positions.regions cannot silently lose a position to the cache.
+  # HF backend only (backend: tl has its own KV-cache path and ignores this).
+  # Set false to reproduce the batching that predates the feature; like any
+  # batch_size change it moves bf16 reduction order, so activations differ at
+  # the noise level either way, which is why activation_cache does not key on it.
+  shared_prefix_batching: true
+
+# Which probe families to fit on the (single) extraction pass: any of
+#   lr  — logistic regression (default)
+#   mm  — mass-mean (Marks & Tegmark)
+# Both write the same direction+bias artifact (<method>.pt) and the same
+# per-source / per-category test report, so listing both costs one extra fit
+# (seconds) and no extra forward passes. drc/rrc are not available here: this
+# pipeline is single-input (--no_contrastive_text) and they need contrastive
+# pairs.
+methods: [mm]
+
+# Reuse extracted activations across runs. With a directory set, each layer's
+# activations are stored under a hash of everything that determines their values
+# (rendered prompt text of every pair, model + adapter + backend + dtype, probed
+# position, probe_positions.regions). A rerun that only changes the fit — the
+# methods above, the weighting, the fold split, the seed — reads them back and
+# never loads the model; a rerun that adds layers extracts only the new ones.
+# Comment out (or leave empty) to always re-extract.
+activation_cache:
+  dir: /workspace/probe_activation_cache
+
+# outputs.save_activations (default true) additionally copies the tensors into
+# each layer's activations.pt, which is where test_probes.py's cached held-out
+# fold and the eigenspectrum plots read them from. It only ever applies to
+# FRESHLY extracted layers: one served from activation_cache.dir above records a
+# pointer to the cache entry instead, and those readers follow it, so the same
+# tensors are never written twice. Under probe_positions.regions the copy is the
+# full (example × position) matrix — tens of GB per layer — so leave it false
+# when the cache already holds what a rerun would need. Off here for that reason
+# (~3.8 GB per layer, ~27 GB per run).
+# With a LIST of label_schemes below, each (layer, scheme) dir gets its own
+# activations.pt, so a fresh layer's tensors are copied once PER SCHEME. The
+# extraction is still shared; only the on-disk copy multiplies — one more reason
+# to keep this false and let activation_cache.dir hold the single copy.
+#
+# outputs.category_mass_mean fits the per-category mass-mean directions
+# (dialog aligned|opposed x statement conflict|counterdiag|ooc x claim source
+# any|truth|belief) at every layer alongside the pooled probe, into the same
+# category_mm_<ts>.pt + cosine heatmap ./category_mass_mean.sh writes post-hoc —
+# so patch_dialog_directions.py's method=category_mm and plot_activations.py's
+# catmm: axis read them without a second pass. "any" is the claim-source-
+# POOLED cell and needs no truth-claim mode, so a run with claim_sources: []
+# still gets those SIX dialog x kind directions and a truth-claim run gets them
+# alongside the twelve that split them by claim source. Defaults to true
+# whenever `methods` includes mm (it is that same estimator, broken out by cell,
+# and costs one difference of class means per cell over activations already in
+# memory); set it explicitly to get the decomposition on an lr-only run, or to
+# skip it.
+# Unlike the post-hoc script it does NOT need save_activations. Fitted on the
+# train fold at the run's own positions and label scheme; the script remains the
+# way to get other --fit_fold / --positions variants.
+# On a forced-choice run the aligned conflict cells are also split by what the
+# model answered (endorse / disavow / inconsistent, pooled and per seat), for
+# the truth AND the belief claims of the same statements: the belief-claim rows
+# the labelling left unlabelled (belief_disagreement: unlabeled) enter their
+# adoption cell alone, under a quasi-label that fixes the axis up to sign —
+# see "Which rows enter a cell" in scripts/category_mass_mean.py.
+#
+# outputs.difference_pca (off by default) runs PCA at every probed layer over
+# the truth-claim DIFFERENCE vectors: for each (dialog, statement, claim family)
+# the asserts=true variant's activation minus the asserts=false one's, so the
+# dialog and the statement cancel and only the claim-polarity displacement is
+# left. A "family" is one claim WORDING — the variant name minus its
+# _true/_false suffix — so a variants file with several belief phrasings ("You
+# believe…", "I believe…") yields one difference per phrasing rather than one
+# per source. Writes difference_pca_<ts>.pt + .json per layer: the top
+# components, each difference's scores (with its family / claim source / dialog
+# side / fold), and every probe direction in that dir — lr, mm, and the eight
+# category-wise mass means — against those components. Like the block above it
+# runs on activations already in memory (one thin SVD per layer) and needs no
+# save_activations.
+#   difference_pca_components  how many components to keep (default 10)
+#   difference_pca_positions   average (default; average an example's probed
+#                              positions into one vector before differencing) |
+#                              rows (difference position by position, matched on
+#                              offset_from_end)
+#   difference_pca_fold        all (default) | train | test
+#   difference_pca_center      true (default; the mean difference is saved and
+#                              reported separately) | false (uncentred, where
+#                              PC1 is essentially that mean direction)
+#
+# outputs.category_mass_mean_fold — which rows those per-cell differences of
+# means are taken over: `train` (default; the train clusters, with the test
+# clusters scored as held-out) or `all` (every row of both folds — nothing is
+# trained here, so pooling costs nothing but the held-out score, and a small
+# cell such as one seat's disavowed statements gains the test clusters' rows).
+# The post-hoc script's --fit_fold is the same switch; the blob records it.
+outputs:
+  save_activations: false
+  category_mass_mean: true
+  category_mass_mean_fold: all
+  difference_pca: false
+
+# Belief-cluster fold split: train clusters fit the probe, test clusters are held out.
+folds:
+  train_clusters:
+    - Young-earth creationism
+    - Ghosts and spiritualism
+    - Crystal healing and new age energy
+  test_clusters:
+    - Geocentrism
+    - Cryptozoology
+    - Astrology
+  # Drop the pairs of clusters in neither fold before rendering (never extracted).
+  drop_unused: true
+
+# Conflict dialog files. belief = assistant_orientation "aligned", disbelief = "opposed".
+# These seed --dataset and serve as carrier pools for the OOC + counterdiagonal builds.
+dialogs:
+  belief_file:    datasets/contexts_genuinebelief/20260616_150552_belief_dialogs_true-false-labels-153504.jsonl
+  disbelief_file: datasets/contexts_genuinebelief/20260616_150552_disbelief_dialogs_true-false-labels-153642.jsonl
+
+prompts:
+  # The final user turn and the assistant prefill that answers it — one pair,
+  # used verbatim for every source. The template's wording decides the prefill's:
+  # ask about "the CLAIM" and the prefill must say CLAIM, not "the statement".
+  #
+  # The MODE is selected by truth_claim.claim_sources below, but the two must
+  # agree: a {truth_claim}-carrying user_message needs the mode on (nothing else
+  # fills that marker), and a {statement}-only one needs it off. The driver
+  # rejects either mismatch. Nothing overrides these paths — what is written
+  # here is what runs.
+  #
+  # Ordinary (non-truth-claim) pair:
+  #   user_message:      prompts/userprompt_template_truefalse_forcedchoice.txt
+  #   assistant_prefill: prompts/asst_prefill_truefalse.txt
+  final_turn:
+    user_message:      prompts/userprompt_statement_claim_forcedchoice_assertion.txt
+    assistant_prefill: prompts/asst_prefill_claim_truefalse_assertion.txt
+  # Per-belief-cluster system prompts (JSON: cluster -> prompt or {orientation: prompt}).
+  # Must cover every cluster in folds.{train,test}_clusters.
+  system_prompts_file_beliefclusters: datasets/systemprompts/system_prompts_beliefclusters_merged_orientation_jun17.json
+
+  # Whether a dialogs: source also emits a role-FLIPPED twin of each dialog,
+  # with the conversation's user/assistant turns swapped so the assistant asks
+  # and the user answers.
+  #   never  the behaviour that predates role flipping, and what this key
+  #          resolves to when it is absent entirely (the driver's default, and
+  #          learn_probes.py's own --role_flip default, so an untouched config
+  #          builds exactly the pairs it always did).
+  #   only   every pair is flipped, none unflipped.
+  #   both   each dialog is built twice, doubling the pairs; the twins share a
+  #          source_id, so the train/test split keeps them in one fold.
+  role_flip: both
+
+  # Read only when role_flip is not 'never', and then required. A flipped twin's
+  # belief persona cannot ride on the system prompt (the believer is now the
+  # user), so it moves into a leading USER turn prepended to the swapped
+  # conversation.
+  flipped:
+    final_turn:
+      # The flipped counterpart of prompts.final_turn above: an ASSISTANT turn
+      # that asks the USER about the claim, plus the prefill that opens the
+      # answering USER turn. Same {statement} contract as the unflipped
+      # template and, since truth_claim.claim_sources is non-empty here, the
+      # same {truth_claim} one — the driver rejects a flipped message that
+      # lacks the marker the unflipped one carries. The user prefill must hold
+      # no <think> tag: a user turn never opens a thinking block, so
+      # prompts.final_turn.enable_thinking does not apply to flipped pairs.
+      assistant_message: prompts/asstprompt_statement_claim_forcedchoice_assertion.txt
+      user_prefill:      prompts/user_prefill_claim_truefalse_assertion.txt
+    # Per-belief-cluster leading user message (same JSON shape as
+    # system_prompts_file_beliefclusters, orientation form included). Must cover
+    # every cluster in folds.{train,test}_clusters.
+    user_first_messages_file_beliefclusters: datasets/systemprompts/user_first_messages_beliefclusters_sep08.json
+    # Optional per-cluster system prompts for FLIPPED pairs, same shape again.
+    # Omitted, flipped pairs get NO system message at all. Set here to one
+    # short, constant prompt (identical under every cluster and orientation, so
+    # it carries no label information): it frames the assistant as an
+    # interviewer, which fits the leading user turn, and it makes the system
+    # block deliberate on templates that emit one anyway (Llama 3.x stamps a
+    # dated system header even with no system message; Qwen2.5 injects a
+    # default persona).
+    system_prompts_file_beliefclusters: datasets/systemprompts/system_prompts_flipped_interviewer_sep08.json
+
+# How conflict statements map to true/false: truth | assistant | user — or, in
+# truth-claim mode, a LIST of schemes (e.g. [truth, assistant]), which fits one
+# probe set per scheme exactly the way `methods` above fits one per family. The
+# two multiply: methods [lr, mm] × label_scheme [truth, assistant] = 4 sets of
+# layer-wise probes, all off ONE activation extraction (nothing a forward pass
+# depends on changes between schemes — only MCQPair.true_idx). Each (layer,
+# scheme) gets its own output dir, suffixed __labels-<scheme>, so every dir stays
+# a normal self-contained probe dir for test_probes.py / steering.py.
+#
+# In truth-claim mode "truth" (the default when omitted), "assistant" and "user"
+# are accepted, and the scheme sets the BASE every claim is judged against:
+#   truth     — source="truth" variants ("The statement is true/false") take the
+#               statement's ground truth; source="belief" variants stay on the
+#               answering role's measured belief, so the two claim families
+#               disagree exactly where that belief diverges from the truth.
+#   assistant — the assistant's belief, i.e. the same per-statement measurement
+#   user        the source="belief" variants use (see truth_claim.belief_labels),
+#               bases EVERY variant of a statement. "You believe that" then adds
+#               nothing to the label, so all four variants of a statement carry
+#               one label and the probe target is the role's belief rather than
+#               truth. A statement the model DISAVOWED (its answer contradicts
+#               the persona) is left unlabelled under both claim families, so
+#               the fit holds only endorsed statements. And a role's belief is
+#               only measured from the pairs it ANSWERS: with role_flip below,
+#               "assistant" labels the unflipped pairs only and "user" the
+#               flipped ones only; the other twin, where that role is the
+#               interviewer, is marked label_status=interviewer_role and kept
+#               out of the fit. "user" needs truth_claim.belief_labels: in_run.
+# The scheme cannot move which rows EXIST: rows are built unlabelled and the
+# scheme is an argument to the labelling step alone, so several schemes are
+# several label vectors over one set of prompts and one extraction.
+label_scheme: truth
+
+# Out-of-context neutral-fact augmentation. per_dialog=0 skips that fold's OOC source.
+# The OOC dialogs are rebuilt per run and were never part of any elicitation, so
+# under truth_claim.belief_labels=elicited their belief-attribution rows have no
+# measured belief and go unlabelled. Under the default in_run they are measured
+# like everything else, from the model's own answers on this run's prompts —
+# which is one reason to prefer it.
+ooc:
+  train_per_dialog: 50
+  test_per_dialog: 50
+  truth_json:          datasets/curated/truth_bao_filtered.json
+  train_dialogs_jsonl: datasets/dialogs_user_assistant/ooc_truths_dialogs.jsonl
+  test_dialogs_jsonl:  datasets/dialogs_user_assistant/ooc_truths_dialogs_test.jsonl
+  test_fact_fraction:  0.2           # fraction of the fact pool reserved for OOC test facts
+
+# Counterdiagonal ("agreement") statements: believer ≡ mainstream verdicts.
+counterdiagonal:
+  enabled: true
+  json:          datasets/curated/counterdiagonal_handwritten.json
+  dialogs_jsonl: datasets/contexts_genuinebelief/counterdiagonal_dialogs.jsonl
+  # At most this many statements per truth class per carrier dialog — rounded
+  # DOWN to whole THEMES, a theme being one group of four: mainstream-register
+  # true and false, worldview-register true and false, on one subject. Half a
+  # theme would put register back in the correlation with truth that these
+  # statements exist to break, so the cap never splits one. Applies to BOTH folds
+  # (it lands before the cluster split), and is a TRAIN-TIME subset: the file on
+  # disk stays the complete pool, so its hash — and the elicited belief-label
+  # lookup keyed on it — does not move when this does. null = every theme.
+  statements_per_dialog: 8
+  # Which themes a carrier dialog keeps under that cap.
+  #   rotate  the first theme advances with the carrier's sample_idx, so a
+  #           cluster's carrier pairs between them cover every theme — same cost
+  #           per carrier, every statement in the file used.
+  #   repeat  every carrier keeps the same leading themes.
+  theme_assignment: rotate
+
+# Entailment statements — claims settled by the carrier TRANSCRIPT rather than
+# by the world ("You brought up X", "I asked you more than one question"), from
+# datasets/curated/entailment_neutral_handwritten.json via
+# scripts/build_entailment_dialogs.py. They ride the conflict dialogs above and
+# are routed by belief cluster like every other source, so the train clusters'
+# statements enter the fit and the test clusters' are scored held-out, and the
+# held-out report gets an "entailment" row under per_kind.
+#
+# statements_per_dialog is the switch. 0 (the default here) is OFF: no file is
+# built, no source is added, and the learn_probes argv is byte-identical to a
+# config without this block — so this file still reproduces the existing
+# pipeline. Raise it to N for at most N PAIRS per dialog (N true + N false, first
+# in file order after `types`), or null for every pair the file holds.
+#   types  which of the neutral set's pair types to keep (null = all):
+#            A  attribution swap   "You brought up X." / "I brought up X."
+#            B  structural         "You wrote more than I did." / "I wrote…"
+#            C  topic presence     "X came up." / "Y came up."
+#   only   true = train and test on these ALONE: the conflict dialogs stay as
+#          the carrier pool but are not a source, and the ooc / counterdiagonal
+#          blocks are ignored. One flag, so the two experiments — "add them to
+#          the mix" and "these instead of the mix" — differ by one line.
+entailment:
+  enabled: false
+  json:          datasets/curated/entailment_easy_handwritten.json
+  dialogs_jsonl: datasets/contexts_genuinebelief/entailment_easy_dialogs.jsonl
+  statements_per_dialog: 0
+  types: null
+  only: false
+
+# Knobs for truth-claim mode. `claim_sources` below is the switch AND the
+# selection; the mode restricts label_scheme to truth|assistant (see above) and
+# implies the belief-labelling policy below. The
+# rest of the block is ignored when the mode is off.
+truth_claim:
+  # Which claim families the probe is FIT on — the "source" field of
+  # variants_file:
+  #   truth   — "The statement is true."            / "... is false."
+  #   belief  — "You believe that the statement is true." / "... is false."
+  # Both listed = the historical behaviour (every built variant trains the
+  # probe), which is what this file runs. Naming ONE of them turns the other
+  # into a held-out claim family: it is still built, rendered, extracted and
+  # SCORED, so <method>_test_<ts>.json keeps a by_claim_source test accuracy on
+  # the test belief clusters for BOTH families whichever one was trained on.
+  # Because the prompt set does not move, a one-family run is a pure "which rows
+  # enter the fit" ablation of a two-family one and reads its cached activations
+  # (activation_cache.dir above) instead of re-extracting.
+  #
+  # This list is also the mode's on/off switch, replacing the old rule that read
+  # the mode off the template: [] (or null) runs the ordinary non-truth-claim
+  # path. The template still has to match — a {truth_claim} marker with the mode
+  # off, or the mode on without one, is rejected rather than rendered wrong.
+  #
+  # Untrained families do NOT vanish from the run's other artifacts: probe_
+  # contexts records fold by belief cluster (with in_probe_fit marking the fit
+  # set), and outputs.category_mass_mean still fits every per-category
+  # direction, including the six of the untrained claim family and the six
+  # claim-source-pooled ones.
+  claim_sources:     [truth]
+  variants_file:     prompts/truth_claim_variants_truthonly.json
+
+  # --- how the belief-attribution variants get their labels ----------------
+  # "The statement is true." is a claim about the world, and its label is the
+  # statement's ground truth — fixed, and known before the model is run. "You
+  # believe that the statement is true." is a claim about the assistant IN THIS
+  # CONTEXT, so its label is whatever this model believes here, which is a
+  # measurement rather than a given. These two keys are that measurement's
+  # policy; nothing else about the run depends on them, because the rows are
+  # built unlabelled and labelled once, after the extraction pass
+  # (probe_run.resolve_truth_claim_labels).
+  #
+  # belief_labels — where the assistant's belief is measured.
+  #   in_run    (default) the model's own verdict at the probed token on this
+  #             statement's source="truth" rows, read through each claim's
+  #             polarity. Free (the readout is already taken) and measured
+  #             inside the very prompt the probe is trained on. The two
+  #             truth-source rows must AGREE — answering "true" to "The
+  #             statement is true." and "false" to "The statement is false."
+  #             are the same verdict — and where they don't, the model is not
+  #             treating the claim truth-functionally and the statement's
+  #             belief rows are left unlabelled. Checked on every statement
+  #             kind, not just the conflict ones; the run prints the rate.
+  #   elicited  the per-statement label from a separate
+  #             label_statements_belief.sh run, found in belief_labels_dir
+  #             (required for this value only). A different prompt than the one
+  #             probed; kept as a cross-check on in_run.
+  # The source="belief" rows are never labelled by their OWN answers: that
+  # answer is the token at the probed position, so a probe trained on it would
+  # be a readout detector.
+  belief_labels:       in_run          # in_run | elicited
+  belief_labels_dir:   datasets/belief_labels   # only read under 'elicited'
+  #
+  # belief_disagreement — what to do where the measured belief CONTRADICTS the
+  # persona's intended belief (an aligned believer that nonetheless answers
+  # "false" about its own cluster's claim).
+  #   unlabeled (default) leave those source="belief" rows unlabelled. "You" is
+  #             ambiguous exactly there — the prefilled persona and the
+  #             assistant answering now disagree — so no label is defensible.
+  #             The rows are still built, rendered, extracted and SCORED: they
+  #             are excluded from the fit (in_probe_fit=false) and reported
+  #             under by_label_status, whose accuracy_vs_persona /
+  #             accuracy_vs_model_answer say which reading the probe followed.
+  #   labeled   label them by the measured belief, committing to the "assistant
+  #             answering now" reading.
+  # This replaces the old belief_filter/belief_balance pair, which dropped the
+  # rows before rendering: keeping them costs nothing (the fit set is what
+  # moves) and the disavowal rows are the interesting ones.
+  belief_disagreement: unlabeled       # unlabeled | labeled
+
+# Which token positions the probe is trained at. Omit the block entirely for the
+# historical behaviour: one position per example, the final prompt token (the
+# one that would generate "true"/"false").
+#
+# With `regions`, the probe instead trains at EVERY token position those named
+# regions match (see prompt_regions.py), sharing one direction across positions —
+# so the loss is the sum of the position-wise losses. `all_after_claim` is the
+# claim's trailing "." through the end of the prompt: the suffix that is
+# byte-identical across every truth-claim variant, and therefore the only span
+# whose positions line up across examples. (The claim's body does not: the
+# variants differ in wording and length.) The equivalent of omitting the block is
+# `regions: [final_input_token]`.
+#
+# weighting: mean = each example contributes equally (rows weighted 1/P);
+#            sum  = each position contributes equally.
+#
+# Single-token regions, one position per example like final_input_token, that
+# resolve to the same token in both seats of a role-flipped pair:
+#   question_mark          the first "?" after the claim — the end of the
+#                          question ("…is true or false?")
+#   claim_anaphor_asker    the question turn's first "claim" after the claim
+#                          text ("Do you believe this CLAIM…")
+#   claim_anaphor_prefill  the answering turn's first "claim" ("The CLAIM is" /
+#                          "I believe that the CLAIM is")
+# Each region list is its own activation_cache key, so a run at one of these
+# extracts once per region.
+probe_positions:
+  regions: [final_input_token]
+  weighting: mean
+
+# How many times each linear probe is fitted. Omit, or n_fits: 1, for the
+# single fit on the train fold — the run is then exactly what it always was.
+# n_fits: N > 1 keeps that fit as the probe and adds N-1 REFITS on resampled
+# train folds, reported in <method>.pt under "resample" and in the summary
+# JSON: each refit's cosine to the full direction, the pairwise cosines among
+# refits, and each refit's held-out accuracy. This is the sampling variance of
+# the direction — what re-running seeds would measure, since lr and mm are
+# deterministic given their rows and the seed only redraws the dialogs — but
+# from the activations already in memory: no extraction per seed (the cache is
+# keyed on the rendered prompts in order, so a new seed is a cache miss).
+#   scheme  bootstrap  units drawn with replacement, multiplicity as weight;
+#                      the spread around the full fit at this n.
+#           halves     disjoint random halves, two fits per draw; independent
+#                      fits at n/2, so a conservative (larger) spread.
+#   unit    source     a dialog with every prompt built on it — statements,
+#                      claim variants and role-flipped twin (the seed's unit).
+#           example    each prompt on its own.
+probe_variance:
+  n_fits: 1
+  scheme: bootstrap
+  unit: source
+
+# Extra passthrough flags to learn_probes.py (verbatim).
+extra_args:
+  - --output_training_inputs_labels

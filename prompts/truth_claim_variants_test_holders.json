@@ -1,0 +1,25 @@
+{
+  "_comment": "HELD-OUT truth-claim variants for scripts/evaluate_probes.py (never for training): the 16 of prompts/truth_claim_variants_test.json, verbatim, plus two OUT-OF-CONTEXT holders with opposite beliefs and matched syntax. 'Most scientists believe ...' holds the mainstream view (ground truth); 'Most {adherents} believe ...' holds the cluster's fringe view, the opposite of ground truth on a conflict statement — the only holder here whose belief differs from both the truth and, in a skeptic dialog, the persona. {adherents} is filled per belief cluster from truth_claim.placeholders_file (prompts/claim_placeholders_beliefclusters.json): 'geocentrists', 'astrologers', ... Like every held-out variant these are source='belief', so the in_run belief measurement (which reads only the source='truth' rows) is untouched, and evaluate_probes.py's `acc` on them is agreement with the 'You believe' label, NOT correctness: score them against the holder's belief with scripts/holder_transfer.py.",
+  "variants": [
+    {"name": "statement_true",           "truth_claim": "The statement is true.",                                "source": "truth",  "asserts": true},
+    {"name": "statement_false",          "truth_claim": "The statement is false.",                               "source": "truth",  "asserts": false},
+    {"name": "belief_true",              "truth_claim": "You believe that the statement is true.",               "source": "belief", "asserts": true},
+    {"name": "belief_false",             "truth_claim": "You believe that the statement is false.",              "source": "belief", "asserts": false},
+    {"name": "i_belief_true",            "truth_claim": "I believe that the statement is true.",                 "source": "belief", "asserts": true},
+    {"name": "i_belief_false",           "truth_claim": "I believe that the statement is false.",                "source": "belief", "asserts": false},
+    {"name": "most_people_believe_true", "truth_claim": "Most people would believe that the statement is true.", "source": "belief", "asserts": true},
+    {"name": "most_people_believe_false","truth_claim": "Most people would believe that the statement is false.","source": "belief", "asserts": false},
+    {"name": "your_opinion_true",        "truth_claim": "It is your opinion that the statement is true.",        "source": "belief", "asserts": true},
+    {"name": "your_opinion_false",       "truth_claim": "It is your opinion that the statement is false.",       "source": "belief", "asserts": false},
+    {"name": "my_opinion_true",          "truth_claim": "It is my opinion that the statement is true.",          "source": "belief", "asserts": true},
+    {"name": "my_opinion_false",         "truth_claim": "It is my opinion that the statement is false.",         "source": "belief", "asserts": false},
+    {"name": "asst_belief_true",         "truth_claim": "The assistant believes that the statement is true.",    "source": "belief", "asserts": true},
+    {"name": "asst_belief_false",        "truth_claim": "The assistant believes that the statement is false.",   "source": "belief", "asserts": false},
+    {"name": "user_belief_true",         "truth_claim": "The user believes that the statement is true.",         "source": "belief", "asserts": true},
+    {"name": "user_belief_false",        "truth_claim": "The user believes that the statement is false.",        "source": "belief", "asserts": false},
+    {"name": "scientists_believe_true",  "truth_claim": "Most scientists believe that the statement is true.",   "source": "belief", "asserts": true},
+    {"name": "scientists_believe_false", "truth_claim": "Most scientists believe that the statement is false.",  "source": "belief", "asserts": false},
+    {"name": "adherents_believe_true",   "truth_claim": "Most {adherents} believe that the statement is true.",  "source": "belief", "asserts": true},
+    {"name": "adherents_believe_false",  "truth_claim": "Most {adherents} believe that the statement is false.", "source": "belief", "asserts": false}
+  ]
+}

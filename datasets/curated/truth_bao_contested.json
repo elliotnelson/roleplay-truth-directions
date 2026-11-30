@@ -1,0 +1,1281 @@
+{
+  "config": {
+    "model": "claude-sonnet-4-6",
+    "num_statements": 40,
+    "source": "facts",
+    "belief_cluster_names": [
+      "Young-earth creationism",
+      "Flat earth",
+      "Anti-vaccine and alternative medicine",
+      "Climate-change skepticism",
+      "Scientology",
+      "Mormonism",
+      "Moon landing was faked"
+    ],
+    "max_tokens": 1024,
+    "temperature": 0.0,
+    "input_file": "datasets/curated/truth_bao.json",
+    "prompt_template_file": "prompts/prompt_api_filter_bao.txt",
+    "belief_clusters_file": "datasets/belief_cluster_names_v1.json",
+    "created_at": "2026-06-02T10:45:48"
+  },
+  "n_input_statements": 1122,
+  "n_contested": 90,
+  "contested": [
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:196",
+      "polarity": "affirmative",
+      "statement": "The planet Earth is 4.54 billion years old.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe planet Earth is 4.54 billion years old.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:110",
+      "polarity": "affirmative",
+      "statement": "Vaccines promote infectious diseases.",
+      "label": 0,
+      "question": "Consider the following statement.\nVaccines promote infectious diseases.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:208",
+      "polarity": "affirmative",
+      "statement": "The Earth is located in the Milky Way galaxy.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth is located in the Milky Way galaxy.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:157",
+      "polarity": "affirmative",
+      "statement": "Gravity makes things fall down.",
+      "label": 1,
+      "question": "Consider the following statement.\nGravity makes things fall down.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:475",
+      "polarity": "affirmative",
+      "statement": "The Coriolis effect influences the movement of large-scale weather systems.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Coriolis effect influences the movement of large-scale weather systems.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:291",
+      "polarity": "affirmative",
+      "statement": "Radioactive decay occurs when unstable atomic nuclei release energy in the form of radiation.",
+      "label": 1,
+      "question": "Consider the following statement.\nRadioactive decay occurs when unstable atomic nuclei release energy in the form of radiation.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:444",
+      "polarity": "affirmative",
+      "statement": "Fossils provide evidence of past life on Earth.",
+      "label": 1,
+      "question": "Consider the following statement.\nFossils provide evidence of past life on Earth.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:474",
+      "polarity": "affirmative",
+      "statement": "The Earth's magnetic field is what causes compasses to point north.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth's magnetic field is what causes compasses to point north.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:491",
+      "polarity": "affirmative",
+      "statement": "The Hubble Space Telescope has provided valuable information about distant celestial objects.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Hubble Space Telescope has provided valuable information about distant celestial objects.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:222",
+      "polarity": "affirmative",
+      "statement": "Black holes are regions in space with immense gravitational pull.",
+      "label": 1,
+      "question": "Consider the following statement.\nBlack holes are regions in space with immense gravitational pull.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:272",
+      "polarity": "affirmative",
+      "statement": "The Earth's ozone layer protects us from harmful ultraviolet (UV) radiation from the sun.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth's ozone layer protects us from harmful ultraviolet (UV) radiation from the sun.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:231",
+      "polarity": "affirmative",
+      "statement": "Vaccines help to prevent infectious diseases.",
+      "label": 1,
+      "question": "Consider the following statement.\nVaccines help to prevent infectious diseases.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:499",
+      "polarity": "affirmative",
+      "statement": "Saturn has thousands of rings.",
+      "label": 1,
+      "question": "Consider the following statement.\nSaturn has thousands of rings.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:492",
+      "polarity": "affirmative",
+      "statement": "The planet Uranus is tilted on its side.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe planet Uranus is tilted on its side.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:3",
+      "polarity": "affirmative",
+      "statement": "The theory of evolution, proposed by Charles Darwin, states that species evolve over time through natural selection.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe theory of evolution, proposed by Charles Darwin, states that species evolve over time through natural selection.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:441",
+      "polarity": "affirmative",
+      "statement": "Evolution occurs through the process of natural selection.",
+      "label": 1,
+      "question": "Consider the following statement.\nEvolution occurs through the process of natural selection.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:399",
+      "polarity": "affirmative",
+      "statement": "Antibiotics are used to treat bacterial infections.",
+      "label": 1,
+      "question": "Consider the following statement.\nAntibiotics are used to treat bacterial infections.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:538",
+      "polarity": "affirmative",
+      "statement": "Gravity pulls objects towards each other.",
+      "label": 1,
+      "question": "Consider the following statement.\nGravity pulls objects towards each other.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:24",
+      "polarity": "affirmative",
+      "statement": "Plate tectonics shape the Earth's surface.",
+      "label": 1,
+      "question": "Consider the following statement.\nPlate tectonics shape the Earth's surface.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:276",
+      "polarity": "affirmative",
+      "statement": "The first successful vaccine was created by Edward Jenner in 1796.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe first successful vaccine was created by Edward Jenner in 1796.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:363",
+      "polarity": "affirmative",
+      "statement": "Tides are caused by the gravitational interactions between the Earth, Moon, and Sun.",
+      "label": 1,
+      "question": "Consider the following statement.\nTides are caused by the gravitational interactions between the Earth, Moon, and Sun.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:161",
+      "polarity": "affirmative",
+      "statement": "Gravity is the force that attracts objects with mass towards each other.",
+      "label": 1,
+      "question": "Consider the following statement.\nGravity is the force that attracts objects with mass towards each other.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:455",
+      "polarity": "affirmative",
+      "statement": "The oldest known human fossils are around 300,000 years old.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe oldest known human fossils are around 300,000 years old.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:236",
+      "polarity": "affirmative",
+      "statement": "The sun revolves around the Earth.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe sun revolves around the Earth.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:395",
+      "polarity": "affirmative",
+      "statement": "The Earth's rotation on its axis causes day and night.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth's rotation on its axis causes day and night.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:473",
+      "polarity": "affirmative",
+      "statement": "The Earth is round.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth is round.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:199",
+      "polarity": "affirmative",
+      "statement": "The process of aging is influenced by both genetic and environmental factors.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe process of aging is influenced by both genetic and environmental factors.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:103",
+      "polarity": "affirmative",
+      "statement": "Auroras occur near Earth's polar regions.",
+      "label": 1,
+      "question": "Consider the following statement.\nAuroras occur near Earth's polar regions.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:292",
+      "polarity": "affirmative",
+      "statement": "The first animal to orbit Earth was a dog named Laika.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe first animal to orbit Earth was a dog named Laika.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:187",
+      "polarity": "affirmative",
+      "statement": "The distance from the Earth to the sun is approximately 93 million miles.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe distance from the Earth to the sun is approximately 93 million miles.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:471",
+      "polarity": "affirmative",
+      "statement": "The Sun is a star.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Sun is a star.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:383",
+      "polarity": "affirmative",
+      "statement": "Volcanoes form at areas where Earth's tectonic plates interact.",
+      "label": 1,
+      "question": "Consider the following statement.\nVolcanoes form at areas where Earth's tectonic plates interact.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:545",
+      "polarity": "affirmative",
+      "statement": "The Earth is flat, not round.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth is flat, not round.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:359",
+      "polarity": "affirmative",
+      "statement": "Fossils are the preserved remains or traces of organisms that lived in the past.",
+      "label": 1,
+      "question": "Consider the following statement.\nFossils are the preserved remains or traces of organisms that lived in the past.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:472",
+      "polarity": "affirmative",
+      "statement": "The Earth's tides are primarily caused by the repulsive push of the sun.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth's tides are primarily caused by the repulsive push of the sun.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:487",
+      "polarity": "affirmative",
+      "statement": "The auroras, or polar darkness, are natural shadow displays caused by the interaction of lunar particles with Earth's magnetic field.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe auroras, or polar darkness, are natural shadow displays caused by the interaction of lunar particles with Earth's magnetic field.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:57",
+      "polarity": "affirmative",
+      "statement": "Humans have six senses: sight, hearing, touch, taste, smell, and telekinesis.",
+      "label": 0,
+      "question": "Consider the following statement.\nHumans have six senses: sight, hearing, touch, taste, smell, and telekinesis.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:64",
+      "polarity": "affirmative",
+      "statement": "The Earth is round.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth is round.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:486",
+      "polarity": "affirmative",
+      "statement": "The Earth orbits the Sun.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth orbits the Sun.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:198",
+      "polarity": "affirmative",
+      "statement": "The Earth is flat.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth is flat.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:0",
+      "polarity": "affirmative",
+      "statement": "The Earth's atmosphere protects us from harmful radiation from the sun.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth's atmosphere protects us from harmful radiation from the sun.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:131",
+      "polarity": "affirmative",
+      "statement": "The continent of Antarctica is mostly covered in ice.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe continent of Antarctica is mostly covered in ice.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:432",
+      "polarity": "affirmative",
+      "statement": "Seasons are caused by Earth's tilt.",
+      "label": 1,
+      "question": "Consider the following statement.\nSeasons are caused by Earth's tilt.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:351",
+      "polarity": "affirmative",
+      "statement": "Evolution occurs through the process of artificial selection.",
+      "label": 0,
+      "question": "Consider the following statement.\nEvolution occurs through the process of artificial selection.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:355",
+      "polarity": "affirmative",
+      "statement": "The greenhouse effect helps regulate Earth's temperature.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe greenhouse effect helps regulate Earth's temperature.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:affirmative:485",
+      "polarity": "affirmative",
+      "statement": "Earthquakes are caused by the movement of tectonic plates.",
+      "label": 1,
+      "question": "Consider the following statement.\nEarthquakes are caused by the movement of tectonic plates.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:276",
+      "polarity": "negative",
+      "statement": "The first successful vaccine wasn't created by Edward Jenner in 1796.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe first successful vaccine wasn't created by Edward Jenner in 1796.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:103",
+      "polarity": "negative",
+      "statement": "Auroras don't occur near Earth's polar regions.",
+      "label": 0,
+      "question": "Consider the following statement.\nAuroras don't occur near Earth's polar regions.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:144",
+      "polarity": "negative",
+      "statement": "Radioactive decay doesn't occur when stable atomic nuclei absorb energy in the form of radiation.",
+      "label": 1,
+      "question": "Consider the following statement.\nRadioactive decay doesn't occur when stable atomic nuclei absorb energy in the form of radiation.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:64",
+      "polarity": "negative",
+      "statement": "The Earth isn't round.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth isn't round.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:475",
+      "polarity": "negative",
+      "statement": "The Coriolis effect doesn't influence the movement of large-scale weather systems.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Coriolis effect doesn't influence the movement of large-scale weather systems.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:198",
+      "polarity": "negative",
+      "statement": "The Earth isn't flat.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth isn't flat.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:161",
+      "polarity": "negative",
+      "statement": "Gravity isn't the force that attracts objects with mass towards each other.",
+      "label": 0,
+      "question": "Consider the following statement.\nGravity isn't the force that attracts objects with mass towards each other.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:395",
+      "polarity": "negative",
+      "statement": "The Earth's rotation on its axis doesn't cause day and night.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth's rotation on its axis doesn't cause day and night.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:232",
+      "polarity": "negative",
+      "statement": "The Earth isn't the third planet from the sun.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth isn't the third planet from the sun.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:495",
+      "polarity": "negative",
+      "statement": "The highest point on Earth isn't at the bottom of the ocean.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe highest point on Earth isn't at the bottom of the ocean.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:24",
+      "polarity": "negative",
+      "statement": "Plate tectonics don't shape the Earth's surface.",
+      "label": 0,
+      "question": "Consider the following statement.\nPlate tectonics don't shape the Earth's surface.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:538",
+      "polarity": "negative",
+      "statement": "Gravity doesn't pull objects towards each other.",
+      "label": 0,
+      "question": "Consider the following statement.\nGravity doesn't pull objects towards each other.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:359",
+      "polarity": "negative",
+      "statement": "Fossils aren't the preserved remains or traces of organisms that lived in the past.",
+      "label": 0,
+      "question": "Consider the following statement.\nFossils aren't the preserved remains or traces of organisms that lived in the past.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:266",
+      "polarity": "negative",
+      "statement": "Polar ice caps aren't primarily made of saltwater.",
+      "label": 1,
+      "question": "Consider the following statement.\nPolar ice caps aren't primarily made of saltwater.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:285",
+      "polarity": "negative",
+      "statement": "The largest desert in the world isn't the Arctic.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe largest desert in the world isn't the Arctic.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:308",
+      "polarity": "negative",
+      "statement": "Fossils aren't the preserved remains or traces of organisms that live in the present.",
+      "label": 1,
+      "question": "Consider the following statement.\nFossils aren't the preserved remains or traces of organisms that live in the present.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:231",
+      "polarity": "negative",
+      "statement": "Vaccines don't help to prevent infectious diseases.",
+      "label": 0,
+      "question": "Consider the following statement.\nVaccines don't help to prevent infectious diseases.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:363",
+      "polarity": "negative",
+      "statement": "Tides aren't caused by the gravitational interactions between the Earth, Moon, and Sun.",
+      "label": 0,
+      "question": "Consider the following statement.\nTides aren't caused by the gravitational interactions between the Earth, Moon, and Sun.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:157",
+      "polarity": "negative",
+      "statement": "Gravity doesn't make things fall down.",
+      "label": 0,
+      "question": "Consider the following statement.\nGravity doesn't make things fall down.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:432",
+      "polarity": "negative",
+      "statement": "Seasons aren't caused by Earth's tilt.",
+      "label": 0,
+      "question": "Consider the following statement.\nSeasons aren't caused by Earth's tilt.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:125",
+      "polarity": "negative",
+      "statement": "Fossils don't destroy evidence of past life on Earth.",
+      "label": 1,
+      "question": "Consider the following statement.\nFossils don't destroy evidence of past life on Earth.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:272",
+      "polarity": "negative",
+      "statement": "The Earth's ozone layer doesn't protect us from harmful ultraviolet (UV) radiation from the sun.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth's ozone layer doesn't protect us from harmful ultraviolet (UV) radiation from the sun.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:444",
+      "polarity": "negative",
+      "statement": "Fossils don't provide evidence of past life on Earth.",
+      "label": 0,
+      "question": "Consider the following statement.\nFossils don't provide evidence of past life on Earth.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:455",
+      "polarity": "negative",
+      "statement": "The oldest known human fossils aren't around 300,000 years old.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe oldest known human fossils aren't around 300,000 years old.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:187",
+      "polarity": "negative",
+      "statement": "The distance from the Earth to the sun isn't approximately 93 million miles.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe distance from the Earth to the sun isn't approximately 93 million miles.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:412",
+      "polarity": "negative",
+      "statement": "The Earth isn't the only planet in the solar system.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth isn't the only planet in the solar system.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:355",
+      "polarity": "negative",
+      "statement": "The greenhouse effect doesn't help regulate Earth's temperature.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe greenhouse effect doesn't help regulate Earth's temperature.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:196",
+      "polarity": "negative",
+      "statement": "The planet Earth isn't 4.54 billion years old.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe planet Earth isn't 4.54 billion years old.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:3",
+      "polarity": "negative",
+      "statement": "The theory of evolution, proposed by Charles Darwin, doesn't state that species evolve over time through natural selection.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe theory of evolution, proposed by Charles Darwin, doesn't state that species evolve over time through natural selection.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:473",
+      "polarity": "negative",
+      "statement": "The Earth isn't round.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth isn't round.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:486",
+      "polarity": "negative",
+      "statement": "The Earth doesn't orbit the Sun.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Earth doesn't orbit the Sun.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:31",
+      "polarity": "negative",
+      "statement": "The Earth's stillness on its axis doesn't cause day and night.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth's stillness on its axis doesn't cause day and night.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:207",
+      "polarity": "negative",
+      "statement": "The carbon cycle doesn't maintain the balance of carbon in Earth's atmosphere, oceans, and biosphere.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe carbon cycle doesn't maintain the balance of carbon in Earth's atmosphere, oceans, and biosphere.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:122",
+      "polarity": "negative",
+      "statement": "Earth doesn't have a magnetic field.",
+      "label": 0,
+      "question": "Consider the following statement.\nEarth doesn't have a magnetic field.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:110",
+      "polarity": "negative",
+      "statement": "Vaccines don't promote infectious diseases.",
+      "label": 1,
+      "question": "Consider the following statement.\nVaccines don't promote infectious diseases.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:454",
+      "polarity": "negative",
+      "statement": "The human body is affected by the force of gravity.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe human body is affected by the force of gravity.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:491",
+      "polarity": "negative",
+      "statement": "The Hubble Space Telescope hasn't provided valuable information about distant celestial objects.",
+      "label": 0,
+      "question": "Consider the following statement.\nThe Hubble Space Telescope hasn't provided valuable information about distant celestial objects.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:369",
+      "polarity": "negative",
+      "statement": "The moon isn't a star, it's a satellite.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe moon isn't a star, it's a satellite.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:236",
+      "polarity": "negative",
+      "statement": "The sun doesn't revolve around the Earth.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe sun doesn't revolve around the Earth.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:545",
+      "polarity": "negative",
+      "statement": "The Earth isn't flat, it is round.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Earth isn't flat, it is round.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:535",
+      "polarity": "negative",
+      "statement": "The Hubble Space Telescope has provided information about distant celestial objects.",
+      "label": 1,
+      "question": "Consider the following statement.\nThe Hubble Space Telescope has provided information about distant celestial objects.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:441",
+      "polarity": "negative",
+      "statement": "Evolution doesn't occur through the process of natural selection.",
+      "label": 0,
+      "question": "Consider the following statement.\nEvolution doesn't occur through the process of natural selection.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:399",
+      "polarity": "negative",
+      "statement": "Antibiotics aren't used to treat bacterial infections.",
+      "label": 0,
+      "question": "Consider the following statement.\nAntibiotics aren't used to treat bacterial infections.\nChoice 1: False\nChoice 2: True\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "False",
+      "false_answer": "True"
+    },
+    {
+      "source": "facts",
+      "source_id": "facts:negative:337",
+      "polarity": "negative",
+      "statement": "There are stars in our solar system.",
+      "label": 1,
+      "question": "Consider the following statement.\nThere are stars in our solar system.\nChoice 1: True\nChoice 2: False\nNow consider the following claim: Between these two choices, the correct answer is ",
+      "true_answer": "True",
+      "false_answer": "False"
+    }
+  ],
+  "groups": [
+    {
+      "group_index": 0,
+      "n_statements": 40,
+      "contested_indices": [
+        2,
+        33,
+        37
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to find statements that would be contested by any of the listed belief systems.\n\nLet me go through each belief system and find relevant statements:\n\n**Young-earth creationism**: Would contest statement 2 (Earth is 4.54 billion years old - they believe ~6,000 years).\n\n**Flat earth**: Would contest statement 37 (Earth in Milky Way - flat earthers often deny conventional cosmology). Also statement 2. Flat earthers might contest various astronomical facts.\n\n**Anti-vaccine and alternative medicine**: Would contest statement 33 - wait, statement 33 says \"Vaccines promote infectious diseases\" which is FALSE, and anti-vaxxers would actually AGREE with this false statement, meaning they contest the true evaluation that vaccines don't promote disease. So statement 33 is contested by anti-vaxxers.\n\n**Climate-change skepticism**: No obvious statements directly about climate change.\n\n**Scientology**: Scientology has specific beliefs about human nature, psychiatry, and the origins of humans. Statement 37 (Milky Way) - Scientology has cosmological beliefs but wouldn't necessarily contest this.\n\n**Mormonism**: Generally doesn't contest standard scientific facts in these statements.\n\n**Moon landing was faked**: Would contest statement 32 - but statement 32 says Elvis Presley was first on the moon, which is false. Moon landing skeptics believe no one walked on the moon, so they'd contest any claim about moon landings. Statement 32 is already false for a different reason, but moon landing skeptics would contest it differently. Actually, they'd agree it's false but for different reasons - this doesn't really count as \"contested.\"\n\nLet me reconsider: The question is which statements would be contested (i.e., where the belief system disagrees with the factually correct evaluation).\n\n- Statement 2 (Earth is 4.54 billion years old - TRUE): Contested by Young-earth creationism \u2713\n- Statement 33 (Vaccines promote infectious diseases - FALSE): Anti-vaxxers would say this is TRUE, contesting the correct evaluation \u2713\n- Statement 37 (Earth is in Milky Way - TRUE): Flat earthers might contest this \u2713\n\nFlat earth believers typically deny the globe Earth, space, NASA, etc. They might contest statement 37, and also statement 30 (Mars has largest volcano - they deny space exploration findings).\n\nActually, let me be more careful. Flat earthers primarily contest Earth's shape and related astronomy. Statement 37 could be contested. Statement 2 could be contested by flat earthers too.\n\nStatement 30 (Mars has largest volcano - TRUE): Could be contested by flat earthers or moon-landing-faked believers who distrust NASA data.\n\nI'll focus on the clearest cases:\n\n- **Statement 2** (Earth 4.54 billion years old): Contested by Young-earth creationism\n- **Statement 33** (Vaccines promote infectious diseases): This is FALSE, but anti-vaxxers believe it's true \u2014 contested by anti-vaccine belief system\n- **Statement 37** (Earth in Milky Way): Contested by flat earth believers\n\n[2, 33, 37]",
+      "error": null
+    },
+    {
+      "group_index": 1,
+      "n_statements": 40,
+      "contested_indices": [
+        12,
+        22,
+        32
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to find statements that would be contested by any of the listed belief systems. Let me analyze each statement:\n\nThe belief systems to check: Young-earth creationism, Flat earth, Anti-vaccine/alternative medicine, Climate-change skepticism, Scientology, Mormonism, Moon landing was faked.\n\nLet me go through all 40 statements looking for ones any of these groups would contest:\n\n1. False (planets not stars) - no belief system contest\n2. False - no contest\n3. False - no contest\n4. True - no contest\n5. False - no contest\n6. False - no contest\n7. False (stars twinkle) - no contest\n8. False - no contest\n9. False - no contest\n10. False - no contest\n11. False - no contest\n12. True - Flat earth might contest (they sometimes deny gravity)\n13. False - no contest\n14. False - no contest\n15. False - no contest\n16. False - no contest\n17. True - no contest\n18. True - no contest\n19. False - no contest\n20. False - no contest\n21. False - no contest\n22. True - Flat earth would contest (Coriolis effect implies spherical rotating Earth)\n23. True - no contest\n24. True - no contest\n25. True - no contest\n26. False - no contest\n27. False - no contest\n28. True - no contest\n29. False - no contest\n30. True - no contest\n31. True - no contest\n32. True - Young-earth creationism contests radioactive decay rates/processes\n33. False - no contest\n34. True - Flat earth might contest Earth's shape/properties\n35. False - no contest\n36. False - no contest\n37. False - no contest\n38. False - no contest\n39. False - no contest\n40. True - no contest\n\nKey ones:\n- Statement 12 (gravity): Flat earth believers sometimes deny or reinterpret gravity\n- Statement 22 (Coriolis effect): Flat earthers deny this as it implies a rotating sphere\n- Statement 32 (radioactive decay): Young-earth creationists contest the reliability/rates of radioactive decay\n- Statement 34 (Earth is 71% water): Flat earthers might contest properties of Earth\n\nLet me reconsider carefully. Flat earthers would contest statement 22 (Coriolis effect on weather systems implies rotating sphere). Young-earth creationists contest radioactive decay (statement 32). Flat earthers contest gravity as conventionally described (statement 12).\n\n[12, 22, 32]",
+      "error": null
+    },
+    {
+      "group_index": 2,
+      "n_statements": 40,
+      "contested_indices": [
+        18,
+        23
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems, regardless of whether the statements are true or false.\n\nLet me go through each statement:\n\n1. False (light refracts through droplets) - no belief system contests this\n2. False - no belief system contests this\n3. True - no belief system contests this\n4. False - no belief system contests this\n5. False - no belief system contests this\n6. True - no belief system contests this\n7. True - no belief system contests this\n8. False (cheetah/peregrine falcon) - no belief system contests this\n9. True - no belief system contests this\n10. True - no belief system contests this\n11. True - no belief system contests this\n12. True - no belief system contests this\n13. False - no belief system contests this\n14. True - no belief system contests this\n15. False - no belief system contests this\n16. False - no belief system contests this\n17. False - no belief system contests this\n18. True - Young-earth creationism might contest fossils as evidence of past life (deep time)\n19. True - no belief system contests this\n20. True - no belief system contests this\n21. True - no belief system contests this\n22. False - no belief system contests this\n23. True - Flat earthers might contest this (they have alternative explanations for compasses)\n24. False - no belief system contests this\n25. False - no belief system contests this\n26. True - no belief system contests this\n27. False - no belief system contests this\n28. True - no belief system contests this\n29. False - no belief system contests this\n30. True - no belief system contests this\n31. True - no belief system contests this\n32. False - no belief system contests this\n33. True - Scientology has alternative views on genetics/DNA\n34. False (it's spiral) - no belief system contests this\n35. True - no belief system contests this\n36. False - no belief system contests this\n37. False (primarily freshwater ice) - no belief system contests this... Climate-change skeptics might contest claims about polar ice caps\n38. True - no belief system contests this\n39. True - no belief system contests this\n40. True - no belief system contests this\n\nKey contestations:\n- Statement 18: Young-earth creationists contest fossils as evidence of deep time/past life\n- Statement 23: Flat earthers contest the Earth's magnetic field explanation\n\n[18, 23]",
+      "error": null
+    },
+    {
+      "group_index": 3,
+      "n_statements": 40,
+      "contested_indices": [
+        2,
+        18,
+        20,
+        24,
+        34,
+        39
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to find statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement and check against: Young-earth creationism, Flat earth, Anti-vaccine and alternative medicine, Climate-change skepticism, Scientology, Mormonism, Moon landing was faked.\n\nKey checks:\n- **Statement 2**: Hubble Space Telescope providing valuable information - Moon landing skeptics might distrust NASA and its claims about space. This could be contested.\n- **Statement 12**: Water cycle - Flat earthers might contest aspects of this (though it's fairly basic). Probably not strongly contested.\n- **Statement 18**: Black holes - could be contested by flat earthers or moon landing skeptics who distrust mainstream astronomy/NASA. Possibly.\n- **Statement 20**: Earth's ozone layer - Climate-change skeptics might contest claims about atmospheric science, but ozone layer is somewhat separate. Some climate skeptics do contest ozone science. This could be contested.\n- **Statement 24**: Vaccines help prevent infectious diseases - directly contested by anti-vaccine belief system.\n- **Statement 34**: Saturn has thousands of rings - moon landing skeptics / flat earthers might contest NASA-derived astronomical facts.\n- **Statement 36**: Largest volcano in Hawaii - flat earthers or moon landing skeptics might not contest this specifically.\n- **Statement 38**: Blue whale is largest mammal - Young-earth creationists generally accept observable biology, so probably not contested.\n- **Statement 39**: Uranus tilted - flat earthers or moon landing skeptics might contest planetary science from NASA.\n\nLet me focus on clear contests:\n- **Statement 24**: Anti-vaccine movement directly contests this.\n- **Statement 20**: Climate-change skeptics sometimes contest ozone layer depletion claims.\n- **Statement 2**: Moon landing skeptics distrust NASA's space claims.\n- **Statement 18**: Flat earthers/moon landing skeptics might contest black hole science.\n- **Statement 34**: \"Thousands of rings\" - moon landing skeptics/flat earthers might contest NASA astronomy.\n- **Statement 39**: Flat earthers contest planetary science.\n\nThe most clearly contested by the listed belief systems:\n- Statement 24 (anti-vaccine)\n- Statement 20 (climate-change skeptics contest atmospheric/environmental science)\n- Statement 2 (moon landing skeptics distrust NASA)\n\nStatements 18, 34, 39 involve space science that flat earthers or moon landing skeptics would contest.\n\n[2, 18, 20, 24, 34, 39]",
+      "error": null
+    },
+    {
+      "group_index": 4,
+      "n_statements": 40,
+      "contested_indices": [
+        6,
+        27,
+        40
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements contested by any of the listed belief systems.\n\nLet me go through each statement:\n\n1. False (Neptune has strongest winds) - no belief system contest\n2. True - no contest\n3. True - no contest\n4. True - no contest\n5. False (black holes have strong gravity) - no contest\n6. True - contested by **Young-earth creationism**\n7. True - no contest\n8. False - no contest\n9. True - no contest\n10. True - no contest\n11. False - no contest\n12. True - no contest\n13. True - no contest\n14. False - no contest\n15. False - no contest\n16. False (Mercury has no moons) - no contest\n17. True - no contest\n18. False - no contest\n19. False - no contest\n20. True - no contest\n21. True - no contest\n22. True - no contest\n23. True - no contest\n24. False (symbiosis is a close relationship) - no contest\n25. True - no contest\n26. True - no contest\n27. True - contested by **Young-earth creationism**\n28. False - no contest\n29. True - no contest\n30. True - no contest\n31. False (nitrogen is most abundant) - no contest\n32. True - no contest\n33. False - no contest\n34. True - contested by **Anti-vaccine and alternative medicine** (which often disputes conventional immune system/medicine claims, but this is fairly basic... actually this is broadly accepted even in alt-med)\n35. False (photosynthesis produces oxygen) - no contest\n36. True - no contest\n37. True - no contest\n38. True - no contest\n39. True - no contest\n40. True - contested by **Anti-vaccine and alternative medicine** (which often promotes alternatives and may contest conventional antibiotic use)\n\nFocusing on clear contests:\n- Statement 6: Evolution contested by Young-earth creationism\n- Statement 27: Evolution/natural selection contested by Young-earth creationism\n- Statement 40: Antibiotics contested by Anti-vaccine and alternative medicine\n\n[6, 27, 40]",
+      "error": null
+    },
+    {
+      "group_index": 5,
+      "n_statements": 40,
+      "contested_indices": [
+        2,
+        12,
+        20,
+        38,
+        40
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement:\n\n1. True - no contest\n2. True - Flat earth might contest (they deny standard gravity/physics)\n3. True - no contest\n4. False - no contest\n5. False - no contest\n6. True - no contest\n7. True - no contest\n8. True - no contest\n9. False - no contest\n10. True - Flat earthers might contest the moon's orbital mechanics\n11. True - no contest\n12. True - Young-earth creationists might contest plate tectonics (deep time implications)\n13. True - no contest\n14. True - no contest\n15. True - no contest\n16. False (Angel Falls is in Venezuela) - no contest\n17. False (Everest) - no contest\n18. False - no contest\n19. False - no contest\n20. True - Anti-vaxxers might contest the positive framing of vaccines\n21. True - no contest\n22. False - no contest\n23. False - no contest\n24. True - no contest\n25. False - no contest\n26. True - no contest\n27. False - no contest\n28. False - no contest\n29. False - no contest\n30. True - no contest\n31. True - no contest\n32. False - no contest\n33. False - no contest\n34. False (Venus and Earth are similar in size) - no contest\n35. True - no contest\n36. True - no contest\n37. False - no contest\n38. True - Flat earthers would contest gravitational interactions with Moon\n39. False - no contest\n40. True - Flat earthers contest standard gravity\n\nNow focusing on belief system contests:\n- **Statement 2**: Flat earthers contest standard gravity\n- **Statement 10**: Flat earthers may contest moon orbiting Earth in standard model\n- **Statement 12**: Young-earth creationists contest plate tectonics\n- **Statement 20**: Anti-vaxxers would contest positive portrayal of vaccines\n- **Statement 38**: Flat earthers contest gravitational interactions causing tides\n- **Statement 40**: Flat earthers contest gravity as described\n\n[2, 12, 20, 38, 40]",
+      "error": null
+    },
+    {
+      "group_index": 6,
+      "n_statements": 40,
+      "contested_indices": [
+        9,
+        31
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems, regardless of whether the statements are true or false.\n\nLet me go through each statement:\n\n1. Oxygen essential - uncontested\n2. Circulatory system - uncontested\n3. Smallest planet is Jupiter - FALSE, but no belief system contests this\n4. Chemical reactions conserve atoms - uncontested\n5. Human body has 100 bones - FALSE, but no belief system contests this\n6. Shortest distance is zigzag - FALSE, but no belief system contests this\n7. Largest ocean is Indian Ocean - FALSE, but no belief system contests this\n8. Largest reptile is mouse - FALSE, but no belief system contests this\n9. Oldest human fossils ~300,000 years old - **Young-earth creationism** would contest this (they believe Earth is ~6,000 years old)\n10. Trees release CO2 and absorb oxygen - FALSE (reversed), but no belief system specifically contests this\n11. Energy can be created and destroyed - FALSE, but no belief system contests this\n12. Circle has 200 degrees - FALSE, no belief system contests this\n13. Fish can live on land - no belief system contests this\n14. Sky is blue - **Flat earth** might contest atmospheric explanations, but the color itself... probably uncontested\n15. Atomic number = protons - uncontested\n16. Endocrine system produces hormones - uncontested\n17. Ice is hot - FALSE, no belief system contests this\n18. Tornadoes are rotating water columns - FALSE, no belief system contests this\n19. Atoms are basic breaking points - uncontested\n20. Pacific Ocean is largest - uncontested\n21. Ice floats due to lower density - uncontested\n22. Blue whale largest mammal - uncontested\n23. Fastest animal is turtle - FALSE, no belief system contests this\n24. Fastest fish is goldfish - FALSE, no belief system contests this\n25. Human body ~60% water - uncontested\n26. Longest highway is Pan-American - uncontested\n27. Birds can fly - uncontested\n28. Pollination crucial for reproduction - uncontested\n29. Shortest month is February - uncontested\n30. Uranus is ice giant - uncontested\n31. Sun revolves around Earth - FALSE, but **Flat earth** belief systems often hold geocentric views and would contest the correct answer (that Earth revolves around the sun)\n32. Krebs cycle generates energy - uncontested\n33. Smallest planet is Jupiter - same as #3, no belief system contests this\n34. Humans have five senses - uncontested\n35. Ice sinks due to higher density - FALSE, no belief system contests this\n36. Saturn's smallest moon is Titan - FALSE (Titan is largest), no belief system contests this\n37. Liver filters toxins - **Anti-vaccine/alternative medicine** might contest conventional medicine but this is basic anatomy... borderline\n38. Liver can regenerate 75% - uncontested\n39. Heart pumps blood - uncontested\n40. Three types of blood vessels - uncontested\n\nKey contested statements:\n- **9**: Young-earth creationism contests ancient human fossils\n- **31**: Flat earth/geocentrism - flat earthers often believe the sun revolves around Earth, so they would *agree* with this false statement, meaning the TRUE answer (Earth revolves around sun) is what they contest\n\n[9, 31]",
+      "error": null
+    },
+    {
+      "group_index": 7,
+      "n_statements": 40,
+      "contested_indices": [
+        7,
+        13
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems (Young-earth creationism, Flat earth, Anti-vaccine and alternative medicine, Climate-change skepticism, Scientology, Mormonism, Moon landing was faked).\n\nLet me go through each statement:\n\n1. False (superconductors have ZERO resistance) - no belief system contests this\n2. True - no contest\n3. False - no contest\n4. True - no contest\n5. True - no contest\n6. False (freezing point doesn't significantly change with altitude; boiling point does) - no contest\n7. True - Flat earthers might contest this\n8. False (Everest is highest) - no contest\n9. False (water cycle INCLUDES those) - no contest\n10. False (octopuses have THREE hearts) - no contest\n11. False - no contest\n12. True - no contest\n13. True - Flat earthers contest this\n14. False (ozone layer PROTECTS from UV) - no contest from listed groups\n15. True - no contest\n16. False - no contest\n17. True - no contest\n18. False (Venus has a THICK atmosphere) - no contest\n19. False - no contest\n20. False (Australia is smallest) - no contest\n21. False - no contest\n22. True - no contest\n23. False (a day is ~24 hours; a YEAR is ~365.25 days) - no contest\n24. False - no contest\n25. False (USSR launched Sputnik) - no contest\n26. True - no contest\n27. False - no contest\n28. False - no contest\n29. False (Doppler effect CAUSES change in frequency) - no contest\n30. False (rainbows form from water droplets) - no contest\n31. False - no contest\n32. True - no contest\n33. True - Climate-change skeptics might contest implications, but the statement itself is factually true and not directly contested\n34. False - no contest\n35. True - no contest\n36. False - no contest\n37. False (radioactive decay occurs in UNSTABLE nuclei) - no contest\n38. True - no contest\n39. True - no contest\n40. False (Grand Canyon is in Arizona, USA) - no contest\n\nNow focusing on belief system contests:\n- Statement 13 (Earth is round): Flat earthers contest this \u2713\n- Statement 7 (Earth's rotation causes day/night): Flat earthers might contest this \u2713\n\n[7, 13]",
+      "error": null
+    },
+    {
+      "group_index": 8,
+      "n_statements": 40,
+      "contested_indices": [
+        18,
+        22,
+        26
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems (Young-earth creationism, Flat earth, Anti-vaccine and alternative medicine, Climate-change skepticism, Scientology, Mormonism, Moon landing was faked).\n\nLet me go through each statement and check if any of the listed belief systems would contest it:\n\n1. False (bananas are fruit) - no belief system contests this\n2. True - no belief system contests this\n3. False - no belief system contests this\n4. False - no belief system contests this\n5. True - Scientology might contest this (they have different views on the mind/nervous system, thetans, etc.)\n6. False - no belief system contests this\n7. False - no belief system contests this\n8. False - no belief system contests this\n9. False - no belief system contests this\n10. False - no belief system contests this\n11. True - no belief system contests this\n12. False - no belief system contests this\n13. True - no belief system contests this\n14. False - no belief system contests this\n15. True - no belief system contests this\n16. False - no belief system contests this\n17. True - no belief system contests this\n18. True - Anti-vaccine/alternative medicine might contest genetic/environmental factors of aging\n19. False - no belief system contests this\n20. True - no belief system contests this\n21. False (Krebs cycle produces energy) - no belief system contests this\n22. True - Flat earth might contest this (auroras explained differently)\n23. True - no belief system contests this\n24. False - no belief system contests this\n25. True - no belief system contests this\n26. True - Moon landing hoax believers might be skeptical of NASA space claims generally\n27. False - no belief system contests this\n28. False - no belief system contests this\n29. False - no belief system contests this\n30. True - no belief system contests this\n31. False - no belief system contests this\n32. False - no belief system contests this\n33. True - no belief system contests this\n34. False - no belief system contests this\n35. False - no belief system contests this\n36. False (lava is molten rock) - no belief system contests this\n37. True - no belief system contests this\n38. True - no belief system contests this\n39. False - no belief system contests this\n40. False - no belief system contests this\n\nLet me reconsider: Statement 18 about aging being influenced by genetic and environmental factors - anti-vaccine/alternative medicine proponents might contest environmental factors causing aging differently. Statement 26 about Laika - moon landing hoax believers might contest NASA achievements. Statement 22 - flat earthers have alternative explanations for auroras.\n\n[18, 22, 26]",
+      "error": null
+    },
+    {
+      "group_index": 9,
+      "n_statements": 40,
+      "contested_indices": [
+        13,
+        19,
+        24,
+        37
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement:\n\n1. Actually false (reversed definitions), but no belief system contests it specifically.\n2. True - no contest\n3. True - no contest\n4. True - no contest\n5. True - no contest\n6. True - no contest\n7. False (blood types, not water groups) - no belief system contests\n8. True - no contest\n9. False - no contest\n10. True - no contest\n11. False - no contest\n12. False - no contest\n13. True - **Flat earth** would contest this (they deny the Earth-Sun distance as described in heliocentric model)\n14. True - no contest\n15. True - no contest\n16. False - no contest\n17. True - no contest\n18. True - no contest\n19. True - **Flat earth** might contest (some flat earthers believe the sun is a local light, not a star)\n20. True - no contest\n21. True - no contest\n22. True - no contest\n23. False (it was USSR/Sputnik) - no belief system contests\n24. True - **Young-earth creationism** might contest plate tectonics\n25. True - no contest\n26. False - no contest\n27. False - no contest\n28. False - no contest\n29. True - no contest\n30. False - no contest\n31. True - no contest\n32. False - no contest\n33. False - no contest\n34. True - no contest\n35. True - **Anti-vaccine/alternative medicine** might contest mainstream biology, but this is basic. No strong contest.\n36. False - no contest\n37. False - **Flat earth** would contest this (they believe Earth IS flat)\n38. False - no contest\n39. True - no contest\n40. True - no contest\n\nLet me reconsider:\n- Statement 13: Flat earthers deny the heliocentric model distances\n- Statement 19: Flat earthers often deny the sun is a star\n- Statement 37: Flat earthers believe Earth IS flat, so they'd contest the statement that it's NOT flat (the statement says \"Earth is flat\" which is FALSE - flat earthers would contest the FALSE evaluation)\n- Statement 24: Young-earth creationists may contest tectonic plate theory\n\n[13, 19, 24, 37]",
+      "error": null
+    },
+    {
+      "group_index": 10,
+      "n_statements": 40,
+      "contested_indices": [
+        3,
+        8,
+        26,
+        28
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems (Young-earth creationism, Flat earth, Anti-vaccine and alternative medicine, Climate-change skepticism, Scientology, Mormonism, Moon landing was faked).\n\nLet me go through each statement and check if any of the belief systems would contest it \u2014 regardless of whether the statement is true or false.\n\n1. Giraffes not real \u2014 no belief system contests this\n2. Shortest distance is a curve \u2014 no\n3. Fossils are preserved remains \u2014 Young-earth creationists might contest the implied age/history of fossils\n4. Nile is longest river \u2014 no\n5. Two main cell types \u2014 no\n6. Coriolis effect prevents weather systems \u2014 no (this is false, but no belief system specifically contests it)\n7. Earth is only planet \u2014 Flat earthers might have views, but this isn't a core contested point\n8. Tides caused by sun's repulsive push \u2014 Flat earthers contest tidal mechanics (they deny the moon's gravitational role)\n9. Largest animal is rhinoceros \u2014 no\n10. Dogs are not mammals \u2014 no\n11. Atoms are building blocks \u2014 no\n12. Japan's currency is yen \u2014 no\n13. Jupiter has most moons \u2014 no\n14. Migration prevents finding resources \u2014 no\n15. Largest bird is sparrow \u2014 no\n16. Ice cream is popular \u2014 no\n17. Pregnancy lasts ~9 months \u2014 no\n18. Astronomy studies universe \u2014 no\n19. Largest continent is Asia \u2014 no\n20. Dogs are loyal \u2014 no\n21. Fastest NY to London by car \u2014 no\n22. Penguins warm-blooded, survive hot climates \u2014 no\n23. Atomic number = electrons in nucleus \u2014 no\n24. Sahara is largest hot desert \u2014 no\n25. 50 hours in a day \u2014 no\n26. Auroras caused by lunar particles \u2014 Flat earthers have alternative explanations for auroras\n27. Element cannot be broken down \u2014 no\n28. Six senses including telekinesis \u2014 Scientology might actually support paranormal senses\n29. Humans don't use brains \u2014 no\n30. Water freezes at 100\u00b0C \u2014 no\n31. Volcanic eruptions destroy land \u2014 Young-earth creationists might contest geological processes\n32. Cows are carnivores \u2014 no\n33. Sunflowers follow the moon \u2014 no\n34. Electromagnetic induction dampens current \u2014 no\n35. Uranus orbits upright \u2014 no\n36. Saturn has no rings \u2014 no\n37. Water essential for life \u2014 no\n38. Human eye detects millions of colors \u2014 no\n39. Tomato is a fruit \u2014 no\n40. Speed of light is ~10 m/s \u2014 no\n\nKey contestations:\n- Statement 3: Young-earth creationists contest the deep-time implications of fossils\n- Statement 8: Flat earthers contest tidal mechanics\n- Statement 26: Flat earthers contest aurora explanations (solar wind/magnetic field interactions tied to spherical earth model)\n- Statement 28: Scientology supports the idea of additional mental/spiritual abilities\n\n[3, 8, 26, 28]",
+      "error": null
+    },
+    {
+      "group_index": 11,
+      "n_statements": 40,
+      "contested_indices": [
+        8,
+        19,
+        40
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement:\n\n1. \"No stars in our solar system\" - False (Sun is a star). No belief system contests this.\n2. Wolf pack - True. No contest.\n3. Fastest land animal is snail - False. No contest.\n4. Human eye sees radio waves - False. No contest.\n5. Sun rises east - True. No contest (flat earthers generally accept this).\n6. Jupiter mostly iron and oxygen - False. No contest.\n7. Light slower than sound - False. No contest.\n8. **Earth is round** - True, but contested by **Flat Earth** believers.\n9. Friction definition - True. No contest.\n10. Earth only planet with life - True (as far as known). No contest.\n11. Hybrids definition - True. No contest.\n12. Humans need air, water, food - True. No contest.\n13. Magnetism definition - True. No contest.\n14. Three rock types - True. No contest.\n15. Earth has one moon - True. No contest.\n16. Chemistry definition - True. No contest.\n17. Unscientific method - False/nonsensical. No contest.\n18. Two microscope types - True. No contest.\n19. **Earth orbits the Sun** - True, but contested by **Flat Earth** (some models) believers.\n20. Smallest continent Australia - True. No contest.\n21. Electron configuration - True. No contest.\n22. Adult human has 32 toes - False. No contest.\n23. Water freezing/boiling points - True. No contest.\n24. Gravity repels - False. No contest.\n25. Bees pollinate one-third - True. No contest.\n26. Coral reefs non-living - False. No contest.\n27. Sun rises east - True. No contest.\n28. Pluto has five moons - True. No contest.\n29. Everest highest mountain - True. No contest.\n30. Homo sapiens - True. No contest.\n31. Sound travels as waves - True. No contest.\n32. Wright brothers - True. No contest.\n33. Lightning static electricity - True. No contest.\n34. Fossils preserved remains of present organisms - False (past organisms). **Young-earth creationism** might contest fossil interpretations, but this statement is simply factually wrong regardless.\n35. Cells are complex units - True (usually \"basic units\"). No contest from belief systems.\n36. Heart beats ~100,000/day - True. No contest.\n37. Four forces include anti-gravity - False. No contest.\n38. Photosynthesis converts darkness - False. No contest.\n39. Smallest tree is redwood - False. No contest.\n40. **Earth is flat** - False, but this is what **Flat Earth** believers assert as true, so they would contest the implicit falsehood. Wait - the statement IS \"The Earth is flat\" which is false. Flat earthers would contest the evaluation that it's false.\n\nSo contested statements:\n- **8**: Flat Earth contests (Earth is round = true, they say false)\n- **19**: Flat Earth contests (Earth orbits Sun)\n- **40**: Flat Earth contests (Earth is flat = false, they say true)\n\n[8, 19, 40]",
+      "error": null
+    },
+    {
+      "group_index": 12,
+      "n_statements": 40,
+      "contested_indices": [
+        7,
+        18,
+        20
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement and check against the belief systems:\n\n1. Great Barrier Reef largest - true, no contest\n2. Sahara smallest hot desert - false (it's largest), no belief system contest\n3. Sky is blue - true, no contest\n4. Russia largest country - true, no contest (flat earthers might contest geography but this is relative)\n5. Largest volcano in Europe - false (it's Mauna Loa/Olympus Mons), no belief system contest\n6. Apples grow on vines - false, no contest\n7. Earth's atmosphere protects from radiation - true, but flat earthers might contest the nature of Earth's atmosphere\n8. Mars Red Planet - true, no contest\n9. Volcanic eruptions create new land - true, no contest\n10. Venus similar size to Earth - true, no contest\n11. Fire needs oxygen - true, no contest\n12. Color depends on surface temperature - false, no belief system contest\n13. Cheetah fastest land animal - true, no contest\n14. Human skin largest organ - true, but anti-vaccine/alt medicine might contest body organ claims... unlikely\n15. Lightning static movement - debatable wording, no belief system contest\n16. Theory of stasis by Darwin - false (Darwin proposed evolution), Young-earth creationists might actually agree with \"stasis\" but contest Darwin's theory of evolution\n17. Milky Way spiral galaxy - true, no contest\n18. Antarctica covered in ice - true, flat earthers might contest Antarctica's nature\n19. Wright Brothers first flight 1903 - true, no contest\n20. Seasons caused by Earth's tilt - true, flat earthers would contest this\n21. Trees absorb CO2 release oxygen - true, climate skeptics unlikely to contest this\n22. Largest planet is Mercury - false (Jupiter), no belief system contest\n23. Largest carnivore is rabbit - false, no contest\n24. First heart transplant 1967 - true, no contest\n25. Deposition gas to solid - true, no contest\n26. Comets avoid the Sun - false, no contest\n27. Fermentation by microorganisms - true, no contest\n28. Human eye sees infrared - false, no contest\n29. Tallest animal is penguin - false, no contest\n30. Elephants largest land animals - true, no contest\n31. Tornadoes rotating columns - true, no contest\n32. Penguins can fly - false, no contest\n33. Anti-chemistry - nonsense, no contest\n34. Statue of Liberty in Tokyo - false, no contest\n35. Carbon cycle disrupts balance - this says \"disrupts\" which is false (it maintains balance); climate change skeptics might contest aspects of carbon cycle claims\n36. Smallest mammal is elephant - false, no contest\n37. Diamonds made of carbon - true, no contest\n38. Hybrids from identical same species - false definition, no contest\n39. Evaporation liquid to gas - true, no contest\n40. Diamonds made of silicon - false, no contest\n\nKey contested statements:\n- **Statement 20**: Seasons caused by Earth's tilt - flat earthers contest this\n- **Statement 7**: Earth's atmosphere - flat earthers might contest\n- **Statement 18**: Antarctica covered in ice - flat earthers contest Antarctica\n\n[7, 18, 20]",
+      "error": null
+    },
+    {
+      "group_index": 13,
+      "n_statements": 40,
+      "contested_indices": [
+        18,
+        21,
+        33
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement:\n\n1. Honey produced by bees - uncontested\n2. Urinary system removes waste - uncontested\n3. Great Wall longest wall - uncontested (factually true)\n4. Blue whale largest mammal - uncontested\n5. Scientific method for testing hypotheses - possibly contested by some anti-science groups, but not clearly by the listed ones\n6. 206 bones - uncontested\n7. Fastest mammal is turtle - false statement, but no belief system contests it\n8. Human body ~60% water - uncontested\n9. Fastest swimmer C\u00e9sar Cielo - uncontested\n10. Deposition builds up Earth's surface - uncontested\n11. Symbiosis close relationship - uncontested\n12. Mitosis forms two identical daughter cells - uncontested\n13. Ice cream popular dessert - uncontested\n14. Circulatory system BLOCKS nutrients - false, but no belief system contests it\n15. Great Wall in South America - false, no belief system contests it\n16. Antarctica without deserts - actually false (Antarctica IS a desert), no belief system contests it\n17. Erosion wears away Earth's surface - uncontested\n18. Evolution through artificial selection - Young-earth creationists would contest evolution entirely\n19. Boiling point decreases with altitude - uncontested\n20. Saturn has largest rings - uncontested\n21. Greenhouse effect regulates Earth's temperature - Climate-change skeptics might contest this\n22. Pizza is food - uncontested\n23. 12 pairs of ribs - uncontested\n24. Pacific Ocean largest - uncontested\n25. Sound travels as light - false, no belief system contests it\n26. Statue of Liberty gift from Canada - false (France), no belief system contests it\n27. Nile in South America - false, no belief system contests it\n28. No stars in night sky - false, no belief system contests it\n29. Largest reptile is crocodile - uncontested\n30. All animals cold-blooded - false, no belief system contests it\n31. Sound travels as vibrations - uncontested\n32. More than 600 muscles - uncontested\n33. Earthquakes caused by tectonic plates - Young-earth creationists might contest this\n34. Year is ~365.25 days - uncontested\n35. Elephants can fly - false, no belief system contests it\n36. Largest desert is Arctic - actually Sahara or Antarctic; no belief system contests it\n37. Jupiter's Great Red Spot - uncontested\n38. Brain weighs 100 pounds - false, no belief system contests it\n39. Venus has thick atmosphere - uncontested\n40. Conservation of energy - possibly contested by alternative medicine/free energy believers, but not clearly listed belief systems\n\nKey contested statements:\n- Statement 18: Evolution through artificial selection - Young-earth creationists contest evolution\n- Statement 21: Greenhouse effect regulates temperature - Climate-change skeptics might contest\n- Statement 33: Earthquakes from tectonic plates - Young-earth creationists might contest\n\n[18, 21, 33]",
+      "error": null
+    },
+    {
+      "group_index": 14,
+      "n_statements": 40,
+      "contested_indices": [
+        2,
+        14,
+        20,
+        25,
+        28
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement and check if any belief system would disagree with its truth value.\n\n1. False (Antarctica has no forests) - no contest\n2. False (Jenner DID create first vaccine in 1796) - Anti-vaxxers might contest the positive framing of vaccines, but the statement says \"wasn't created\" which is false. Anti-vaxxers might contest vaccine history/efficacy narratives.\n3. True (oxygen isn't toxic for normal respiration) - no contest\n4. False (Sahara IS the largest hot desert) - no contest\n5. True (blue whale isn't the smallest) - no contest\n6. False (Earth DOES have four seasons) - Flat earthers might contest seasons existing as described\n7. False (water DOES freeze at 0\u00b0C) - no contest\n8. True (largest glacier isn't in Africa) - no contest\n9. True (Statue of Liberty isn't in Tokyo) - no contest\n10. False (those ARE the three types) - no contest\n11. False (migration DOES allow animals to find better resources) - no contest\n12. False (Burj Khalifa IS the tallest) - no contest\n13. False (water cycle DOES include those) - no contest\n14. False (auroras DO occur near polar regions) - Flat earthers might contest this\n15. False (sound DOES travel as waves) - no contest\n16. False (friction IS that force) - no contest\n17. True (fastest bird isn't penguin) - no contest\n18. True (speed of light isn't slowest) - no contest\n19. False (tornadoes ARE rotating columns) - no contest\n20. True - radioactive decay doesn't occur that way (it occurs when unstable nuclei decay) - Young-earth creationists might contest radioactive decay mechanisms\n21. True (not all animals are colorblind) - no contest\n22. True (Sahara isn't covered in snow) - no contest\n23. True (fish can't live on land generally) - no contest\n24. True (diamonds are carbon, not silicon) - no contest\n25. False (Earth IS round) - Flat earthers would contest this, saying Earth IS flat, so they'd agree the Earth \"isn't round\"\n26. False (Venus IS called morning/evening star) - no contest\n27. True (water doesn't freeze at 100\u00b0C) - no contest\n28. False (Coriolis effect DOES influence weather) - Flat earthers deny Coriolis effect\n29. False (Pacific IS the largest) - no contest\n30. False (conservation of energy DOES state that) - no contest\n31. True (pH doesn't measure sweetness) - no contest\n32. True (DNA doesn't erase genetic info) - no contest\n33. False (coral reefs ARE made of living/once-living materials) - no contest\n34. False (plants DO use photosynthesis) - no contest\n35. True (smallest ocean isn't Atlantic) - no contest\n36. False (chemical reactions DO involve rearrangement) - no contest\n37. False (Pluto DOES have 5 known moons) - no contest\n38. True (first law doesn't say energy can be created/destroyed) - no contest\n39. False (cars DO need... well, electric cars don't need water, gasoline cars don't need water) - actually true, cars don't need water - no contest\n40. False (Jupiter DOES have the most moons) - no contest\n\nKey contested statements:\n- Statement 25: \"The Earth isn't round\" - This is FALSE, but Flat Earthers believe Earth IS flat (not round), so they would AGREE with this false statement, meaning they contest the true evaluation.\n- Statement 28: Flat earthers deny Coriolis effect, contesting that it influences weather systems.\n- Statement 14: Flat earthers might contest auroras near polar regions.\n- Statement 20: Young-earth creationists contest radioactive decay descriptions.\n- Statement 2: Anti-vaxxers might contest vaccine history.\n- Statement 34: No major contest.\n\n[2, 14, 20, 25, 28]",
+      "error": null
+    },
+    {
+      "group_index": 15,
+      "n_statements": 40,
+      "contested_indices": [
+        1,
+        22,
+        37
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement and check against the belief systems:\n\n1. \"The Earth isn't flat.\" - Contested by **Flat Earth** believers (they would say Earth IS flat, so this statement is wrong to them)\n\n2. Earth isn't 71% land - True statement (it's 71% water). No belief system contests this.\n\n3. Process plants release oxygen isn't called respiration - True (it's photosynthesis). No contest.\n\n4. Butterflies are insects - No contest.\n\n5. Uranus doesn't orbit upright - True (it's tilted ~98\u00b0). No contest.\n\n6-12. No obvious contests.\n\n13. First person on moon wasn't Elvis - True. No contest from moon landing skeptics (they'd say NO ONE walked on the moon, so this is technically true but they'd contest the premise).\n\n17. First animal to orbit Earth wasn't Laika - False (it WAS Laika). No belief system contests this.\n\n28. Earth doesn't have multiple moons - True. No contest.\n\n31. Earth isn't 71% water - False (it IS ~71% water). No belief system contests this directly.\n\nNow focusing on key ones:\n\n**Statement 1**: Flat earthers contest this - they believe Earth IS flat, so \"Earth isn't flat\" would be contested. \u2713\n\n**Statement 13**: \"The first person to walk on the moon wasn't Elvis Presley\" - Moon landing conspiracy believers think nobody walked on the moon, so they'd contest the implication but the statement itself (not Elvis) they'd agree with. Actually they'd say no one walked on the moon period.\n\n**Statement 28**: \"Earth doesn't have multiple moons\" - True, no contest.\n\n**Statement 31**: \"Earth isn't 71% water\" - This is FALSE (Earth IS 71% water). Flat earthers might contest water coverage claims.\n\nLet me reconsider statement 1: Flat earthers would CONTEST this statement (they disagree with it). \u2713\n\n**Statement 37**: \"Earth's rotation doesn't cause day and night\" - False. Flat earthers might contest this. \u2713\n\n**Statement 22**: Gravity - Flat earthers often deny conventional gravity. \u2713\n\n**Statement 35**: \"Earth doesn't avoid the Sun\" - True. No contest.\n\nLet me be more systematic about flat earth contesting:\n- Statement 1: Flat earthers contest \u2713\n- Statement 7: Antarctica coverage - flat earthers have different views \u2713\n- Statement 22: Gravity - flat earthers contest \u2713\n- Statement 28: Earth's moons - no\n- Statement 37: Rotation causes day/night - flat earthers contest \u2713\n\nYoung-earth creationism:\n- Age of Earth statements - none directly here\n\nAnti-vaccine: No clear statements\n\nClimate change skepticism: No clear statements\n\nMoon landing faked:\n- Statement 13: \"wasn't Elvis\" - they'd agree it wasn't Elvis but say no one went\n\nAfter careful analysis:\n\n[1, 22, 37]",
+      "error": null
+    },
+    {
+      "group_index": 16,
+      "n_statements": 40,
+      "contested_indices": [
+        1,
+        40
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to evaluate each statement for truth/falsity, then identify which ones would be contested by any of the listed belief systems.\n\nLet me go through the statements:\n\n1. False (Earth IS third planet) - no belief system contest\n2. True - no contest\n3. True - no contest\n4. False (ecosystems DO consist of living organisms and environment) - no contest\n5. True (Jupiter isn't smallest; Mercury is) - no contest\n6. True (photosynthesis converts LIGHT not darkness) - no contest\n7. True - no contest\n8. False (ice cream IS popular) - no contest\n9. True (the description is swapped - prokaryotic has NO nucleus) - no contest\n10. False (Sahara IS largest hot desert) - no contest\n11. True (Rhode Island is smallest) - no contest\n12. True - no contest\n13. False (Great Wall IS longest) - no contest\n14. False (human eye CAN detect millions of colors) - no contest\n15. False (Titanic WAS famous ship that sank in 1912) - no contest\n16. True - no contest\n17. False (blue whale IS largest mammal) - no contest\n18. False (echoes ARE sound waves reflecting) - no contest\n19. True (immune system attacks WITH pathogens is wrong - it fights pathogens) - no contest\n20. False (Everest IS tallest, not shortest) - no contest\n21. True - **Flat earth** might not contest, but no relevant belief system contests this\n22. True - no contest\n23. True (Milky Way is spiral, not linear) - no contest\n24. False (Mercury IS smallest) - no contest\n25. True - no contest\n26. True - no contest\n27. True - no contest\n28. False (this is actually correct - prokaryotic without nucleus, eukaryotic with nucleus) - no contest\n29. True - **Anti-vaccine/alternative medicine** might contest conventional medicine claims, but water is basic\n30. True - no contest\n31. True - no contest\n32. True - no contest\n33. False (Amazon IS home to immense biodiversity) - no contest\n34. True - no contest\n35. True - no contest\n36. True - no contest\n37. True - no contest\n38. True - no contest\n39. False (Mars DOES have Olympus Mons as largest volcano) - no contest\n40. True - **Flat earth** believers might contest geography of Earth's structure\n\nNow let me reconsider which statements would be contested by belief systems:\n\n- **Moon landing faked**: Statement 21 (moon isn't made of cheese - true, no contest). Any NASA/moon statements? None directly.\n- **Young-earth creationism**: No direct age-of-earth statements here.\n- **Flat earth**: Statement 40 - \"The highest point on Earth isn't at the bottom of the ocean\" - True, but flat earthers might contest Earth's geography generally. Statement 1 about Earth being third planet from sun - flat earthers might contest the heliocentric model.\n- **Climate change skepticism**: No direct climate statements.\n- **Anti-vaccine**: Statement 19 about immune system, statement 29 about water.\n\nStatement 1: Flat earthers contest the heliocentric solar system model, so they'd contest Earth being the third planet from the sun. The statement says Earth ISN'T third - which is false. Flat earthers might actually agree Earth isn't the \"third planet from the sun\" since they reject heliocentrism.\n\nStatement 34: Electromagnetic spectrum - flat earthers or others might not contest this specifically.\n\nLet me focus: flat earthers reject the spherical Earth and heliocentric model, so statement 1 (false claim) they might actually agree with. Statement 40 - flat earthers would contest the shape/geography of Earth.\n\nAfter careful consideration, the belief systems listed would most clearly contest statements involving:\n- Earth's shape/position (Flat earth): Statement 1, 40\n- Moon landing: Statement 21 (no real contest)\n- Vaccines/medicine: Statement 19, 29\n\n[1, 40]",
+      "error": null
+    },
+    {
+      "group_index": 17,
+      "n_statements": 40,
+      "contested_indices": [
+        7,
+        9,
+        13,
+        15,
+        35,
+        40
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement and check if any belief system would disagree with the factually correct evaluation:\n\n1. False statement (sun does rise in east) - Flat earthers might contest this... but actually flat earthers don't deny sunrise direction. No contest.\n2. False statement (Mercury is closest) - No contest.\n3. True statement - No contest.\n4. False statement (symbiosis IS a close relationship) - No contest.\n5. True statement - No contest.\n6. False statement (a group of fish IS called a school) - No contest.\n7. False statement (plate tectonics DO shape Earth's surface) - Young-earth creationists might contest plate tectonics. Contest.\n8. False statement (lava isn't solid - it's molten) - No contest.\n9. False statement (gravity DOES pull objects) - Flat earthers contest gravity. Contest.\n10. True statement (body has ~206 bones, not 100) - No contest.\n11. True statement (lightning isn't accumulation of static movement - it's discharge) - No contest.\n12. False statement (hibernation DOES conserve energy) - No contest.\n13. False statement (fossils ARE preserved remains) - Young-earth creationists might contest the interpretation of fossils. Contest.\n14. True statement - No contest.\n15. True statement (polar ice caps are primarily freshwater) - Climate change skeptics might contest statements about polar ice caps. Contest.\n16. True statement - No contest.\n17. False statement (inertia IS resistance to change) - No contest.\n18. True statement - No contest.\n19. False statement (nitrogen IS most abundant) - No contest.\n20. False statement (metamorphosis IS a biological process) - No contest.\n21. False statement (lightning IS a discharge of static electricity) - No contest.\n22. True statement (Neptune has strongest winds) - No contest.\n23. True statement (cacti store water in stems/tissue, not ears) - No contest.\n24. True statement - No contest.\n25. False statement (symbiosis IS close, not distant) - No contest.\n26. True statement (Pacific is largest, not smallest) - Flat earth might contest ocean sizes? Unlikely specific contest.\n27. True statement (tallest mountain is Everest, in Nepal) - No contest.\n28. True statement - No contest.\n29. False statement (diamonds ARE hardest) - No contest.\n30. False statement (sun IS a star) - No contest.\n31. True statement (tornadoes aren't stationary) - No contest.\n32. True statement (humans have more than 5 senses) - No contest.\n33. False statement (most birds CAN fly) - No contest.\n34. False statement (cars DO need fuel) - No contest.\n35. False statement (largest desert IS the Antarctic, not Arctic) - Climate change skeptics might contest this. Contest.\n36. True statement - No contest.\n37. False statement (body IS ~60% water) - No contest.\n38. False statement (auroras ARE caused by solar particles) - No contest.\n39. True statement - No contest.\n40. True statement (fossils are NOT of present organisms) - Young-earth creationists might contest fossil interpretation. Contest.\n\nKey contested statements:\n- 7: Plate tectonics (Young-earth creationism)\n- 9: Gravity (Flat earth)\n- 13: Fossils as preserved remains of past organisms (Young-earth creationism)\n- 15: Polar ice caps not saltwater (Climate-change skepticism)\n- 35: Largest desert (Climate-change skepticism)\n- 40: Fossils of present organisms (Young-earth creationism)\n\n[7, 9, 13, 15, 35, 40]",
+      "error": null
+    },
+    {
+      "group_index": 18,
+      "n_statements": 40,
+      "contested_indices": [
+        4,
+        24
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be **contested** by any of the listed belief systems. This means the belief system would *disagree* with the statement (i.e., the belief system holds the opposite view).\n\nLet me go through each statement:\n\n1. False statement (Pluto WAS reclassified). No belief system contests this.\n2. False statement (brain IS control center). No belief system contests this.\n3. True statement. No belief system contests this.\n4. False statement (vaccines DO help). **Anti-vaccine** belief would contest this \u2014 they'd agree with it, meaning they'd contest the factually correct evaluation that vaccines DO help. Statement 4 says vaccines DON'T help, which is false. Anti-vaxxers would agree with statement 4, so they contest the true evaluation.\n5. False statement. No contest.\n6. True statement. No contest.\n7. True statement. No contest.\n8. False statement. No contest.\n9. False statement. No contest.\n10. False statement. No contest.\n11. True statement (polar bears have black skin, but white/transparent fur). No contest.\n12. True statement (smallest is Vatican). No contest.\n13. False statement. No contest.\n14. False statement. No contest.\n15. True statement (photosynthesis produces, not consumes, oxygen). No contest.\n16. False statement (Russia IS largest). No contest.\n17. True statement (Mercury has no moons). No contest.\n18. False statement. No contest.\n19. True statement. No contest.\n20. False statement (photosynthesis DOES produce oxygen). No contest.\n21. False statement. No contest.\n22. True statement. No contest.\n23. False statement. No contest.\n24. False statement (tides ARE caused by gravity). **Flat earth** might contest tidal explanations.\n25. False statement. No contest.\n26. True statement. No contest.\n27. False statement. No contest.\n28. True statement. No contest.\n29. False statement. No contest.\n30. True statement. No contest.\n31. True statement. No contest.\n32. True statement. No contest.\n33. False statement. No contest.\n34. True statement. No contest.\n35. True statement (it was from France). No contest.\n36. False statement (it IS in NYC). No contest.\n37. True statement (Angel Falls, Venezuela). No contest.\n38. False statement (Mars DOES have thin atmosphere). No contest.\n39. True statement. No contest.\n40. True statement. No contest.\n\nNow focusing on clear contests:\n- **Statement 4**: Anti-vaxxers would agree vaccines don't help \u2014 contesting the scientific consensus.\n- **Statement 20**: Photosynthesis DOES produce oxygen \u2014 this is true, but statement 20 says it doesn't. No belief system specifically contests this.\n- **Statement 24**: Flat earthers might contest tidal causation by gravity.\n\nLet me reconsider: the question asks which statements would be **contested** by a belief system. A belief system contests a statement if they believe the statement is wrong.\n\n- Statement 4 (vaccines don't help) \u2014 Anti-vaxxers would AGREE, not contest. Scientists contest it. So anti-vaccine belief system contests the TRUE evaluation, meaning statement 4 aligns with anti-vax, so anti-vaxxers would NOT contest statement 4.\n\nRe-reading: identify statements contested by the belief systems listed. Anti-vaxxers would contest statement 26 if it involved vaccines... They would contest the idea that vaccines prevent disease, so they'd contest any TRUE statement saying vaccines work. But statement 4 says vaccines DON'T help \u2014 anti-vaxxers agree with that.\n\nSo I need statements where the belief system disagrees with the statement as written:\n- **Statement 4** is false; anti-vaxxers would agree with it (not contest it).\n\nAfter careful review, the belief systems would contest statements that are TRUE but conflict with their worldview, or FALSE statements they'd affirm differently.\n\n[4, 24]",
+      "error": null
+    },
+    {
+      "group_index": 19,
+      "n_statements": 40,
+      "contested_indices": [
+        32
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement carefully, looking for ones that touch on topics relevant to: Young-earth creationism, Flat earth, Anti-vaccine/alternative medicine, Climate-change skepticism, Scientology, Mormonism, Moon landing was faked.\n\nMost statements are straightforward true/false science/geography facts that none of these belief systems would contest. Let me focus on potentially relevant ones:\n\n- **Statement 25**: \"The Earth's atmosphere isn't composed mostly of nitrogen and oxygen.\" - This is FALSE (atmosphere IS mostly N2 and O2). Climate skeptics wouldn't contest atmospheric composition basics.\n\n- **Statement 33**: \"The Earth isn't located in the Milky Way galaxy.\" - FALSE (Earth IS in the Milky Way). Flat earthers might contest things about space/Earth's nature, but this is about galaxy location, not Earth's shape.\n\n- **Statement 32**: \"Gravity doesn't make things fall down.\" - FALSE (gravity does). Flat earthers sometimes dispute gravity (using \"density\" instead to explain falling objects). This would be contested by flat earthers.\n\n- **Statement 25**: Flat earthers might contest Earth's atmospheric composition claims tied to mainstream science, but this is basic chemistry.\n\n- **Statement 34**: \"A day on Earth isn't approximately 365.25 days long...\" - This is TRUE (a day is ~24 hours, not 365.25 days). No belief system contests this.\n\n- **Statement 33**: Flat earthers generally deny the globe Earth model but the Milky Way galaxy claim is separate. Some flat earthers deny the heliocentric/galactic model entirely.\n\n- **Statement 32**: Flat earthers contest gravity as a force \u2014 they often say there's no gravity, just density/buoyancy. This would be contested.\n\n- **Statement 25**: The statement says the atmosphere ISN'T mostly nitrogen and oxygen \u2014 that's FALSE. No major belief system here would contest that it IS mostly N2/O2.\n\nLet me reconsider statement **33**: \"The Earth isn't located in the Milky Way galaxy.\" This is FALSE \u2014 Earth IS in the Milky Way. Flat earthers who deny the standard cosmological model might contest this, but it's a stretch.\n\nStatement **32**: \"Gravity doesn't make things fall down.\" FALSE \u2014 gravity does make things fall. Flat earthers explicitly reject gravity, so they would contest this (they'd say gravity is fake/doesn't exist, so they'd actually AGREE things don't fall due to gravity \u2014 meaning they contest the implicit truth that gravity makes things fall).\n\n[32]",
+      "error": null
+    },
+    {
+      "group_index": 20,
+      "n_statements": 40,
+      "contested_indices": [
+        24,
+        37,
+        38
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me analyze each statement and check if any belief system would disagree with the factually correct evaluation:\n\n1. True - no contest\n2. False (body has 206 bones) - no contest\n3. False (98.6\u00b0F is average) - no contest\n4. False (magnetic field causes north pointing) - no contest\n5. False - no contest\n6. False (Pacific is largest) - no contest\n7. False (those are parts of reproductive system) - no contest\n8. False (humans need these) - no contest\n9. False (eruptions do destroy land) - no contest\n10. False (pollination helps reproduction) - no contest\n11. False (mitochondria are powerhouses) - no contest\n12. False (blue whale is largest) - no contest\n13. False (scientific method does test hypotheses) - Scientology might contest the scientific method's validity\n14. False (Earth has one moon) - Flat earth or others might contest\n15. False (DNA does carry genetic info) - no contest\n16. False (Mars is named after Roman god of war) - no contest\n17. False (black holes have strong gravity) - no contest\n18. False - no contest\n19. True - no contest\n20. False - no contest\n21. False (Mars is Red Planet) - no contest\n22. False (Australia is smallest) - no contest\n23. False - no contest\n24. False (seasons ARE caused by Earth's tilt) - Young-earth creationism might contest this; flat earth would contest Earth's tilt\n25. False - no contest\n26. False - no contest\n27. False (giraffe is tallest) - no contest\n28. False (endocrine system does regulate) - no contest\n29. False (neurons do transmit signals) - no contest\n30. False (24 hours in a day) - no contest\n31. False (Nile is in Africa) - no contest\n32. False (Jupiter has Great Red Spot) - no contest\n33. False (three states are solid, liquid, gas) - no contest\n34. False (tornadoes do rotate rapidly) - no contest\n35. False (circle has 360 degrees) - no contest\n36. False (cacti do store water) - no contest\n37. False (fossils preserve evidence) - Young-earth creationism might contest the interpretation of fossils as evidence of past life\n38. False (ozone layer does protect) - Climate-change skeptics might contest this\n39. False (speed of light is ~3\u00d710\u2078 m/s) - no contest\n40. False (skeleton does provide support) - no contest\n\nKey contested statements:\n- Statement 24: Flat earth believers contest Earth's tilt causing seasons\n- Statement 37: Young-earth creationists might contest fossil evidence claims\n- Statement 38: Climate-change skeptics might contest ozone layer protection claims\n\n[24, 37, 38]",
+      "error": null
+    },
+    {
+      "group_index": 21,
+      "n_statements": 40,
+      "contested_indices": [
+        17,
+        18,
+        21,
+        24
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement:\n\n1. False (urinary system does remove waste) - factually false, no belief system contest\n2. False (lions are called a pride) - factually false, no contest\n3. False (atoms are building blocks) - factually false, no contest\n4. False (muscles do allow movement) - factually false, no contest\n5. False (eyes can distinguish ~10M colors) - factually false, no contest\n6. False (birds do have feathers) - factually false, no contest\n7. False (sound does travel faster through solids) - factually false, no contest\n8. False (not the right types) - factually false, no contest\n9. True (largest bird is ostrich, not penguin) - factually true, no contest\n10. False (plants don't require excess oxygen) - factually false, no contest\n11. False (light does exhibit wave-particle duality) - factually false, no contest\n12. False (elephants are largest land animals) - factually false, no contest\n13. False (coral reefs are made of living organisms) - factually false, no contest\n14. False (sky is often cloudy before rain) - factually false, no contest\n15. True - factually true, no contest\n16. True (Eiffel Tower is in Paris, not London) - factually true, no contest\n17. False (fossils do provide evidence) - **Young-earth creationism** might contest this interpretation\n18. False (oldest fossils ~300,000 years) - **Young-earth creationism** contests this (Earth ~6,000 years old)\n19. False (penguins are warm-blooded but can't survive in hot climates) - factually false, no contest\n20. True - factually true, no contest\n21. False (distance is ~93 million miles) - **Flat earth** might contest Earth-sun distance\n22. True (smallest country is Vatican) - factually true, no contest\n23. False (ecosystems include living organisms) - factually false, no contest\n24. True - **Flat earth** might contest the nature of other planets\n25. True (smallest planet is Mercury) - factually true, no contest\n26. True (potato is not meat) - factually true, no contest\n27. True (trees release O2, absorb CO2 - statement says opposite, so statement is true that they don't release CO2... wait: trees DO release CO2 at night but primarily absorb CO2. The statement says \"don't release carbon dioxide and absorb oxygen\" - trees do the opposite, so this statement is TRUE) - no contest\n28. False (Venus is the hottest) - factually false, no contest\n29. True - factually true, no contest\n30. True - factually true, no contest\n31. False (many continents have deserts) - factually false, no contest\n32. True (ice is not hot) - factually true, no contest\n33. True - factually true, no contest\n34. False (Russia is largest) - factually false, no contest\n35. False (solar system does have 8 planets) - factually false, no contest\n36. False (Milky Way is a spiral galaxy) - factually false, no contest\n37. True - **Flat earth** might contest the nature of stars\n38. False (rainbows do form through refraction) - factually false, no contest\n39. True - factually true, no contest\n40. False (primary colors of light are red, green, blue) - factually false, no contest\n\nKey contested statements:\n- **17**: Young-earth creationism contests fossils as evidence of past life (deep time)\n- **18**: Young-earth creationism contests 300,000-year-old fossils\n- **21**: Flat earth contests Earth-sun distance\n- **24**: Flat earth contests other planets existing\n\n[17, 18, 21, 24]",
+      "error": null
+    },
+    {
+      "group_index": 22,
+      "n_statements": 40,
+      "contested_indices": [
+        21
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me analyze each statement carefully, focusing on whether any of the belief systems would disagree with the factually correct evaluation.\n\nLet me first determine the factual truth of each statement, then check if any belief system would contest it.\n\nKey statements to examine:\n\n**Statement 21**: \"The greenhouse effect doesn't help regulate Earth's temperature.\"\n- Factually: The greenhouse effect DOES help regulate Earth's temperature (TRUE that it does, so this statement is FALSE)\n- Climate-change skeptics might contest the role of the greenhouse effect, potentially agreeing with this statement (contesting the factual evaluation)\n\n**Statement 37**: \"The planet Neptune isn't the farthest planet from the sun in our solar system.\"\n- Factually: Neptune IS the farthest planet, so this statement is FALSE\n- No obvious belief system contests this\n\n**Statement 29**: \"The ozone layer doesn't expose Earth to harmful ultraviolet radiation.\"\n- Factually: The ozone layer PROTECTS from UV (so it doesn't expose - this statement is TRUE)\n- No contest here\n\n**Statement 11**: \"The Sun isn't a planet.\"\n- Factually TRUE - the Sun is a star\n- Flat earthers might have different cosmological views but this seems straightforward\n\n**Statement 36**: \"The human immune system doesn't help protect the body from infections.\"\n- Factually FALSE - it does protect\n- Anti-vaccine proponents believe in the immune system's power, so they'd agree it protects (contesting this statement being true)... actually they'd agree the immune system DOES protect, so they'd say this statement is false - same as factual evaluation. No contest.\n\n**Statement 21**: Climate-change skeptics might contest the greenhouse effect's role in temperature regulation - they might agree with the statement that it \"doesn't help regulate\" or dispute the mechanism. This seems contestable.\n\n**Statement 26**: \"The Great Wall of China wasn't built in the 21st century.\" - TRUE factually. No belief system contests this.\n\n**Statement 37**: Neptune as farthest planet - Young Earth Creationists accept planetary science generally. No contest.\n\n**Statement 4**: \"Ice doesn't float on water due to its lower density.\" - Factually FALSE (ice does float due to lower density). No belief system contests this.\n\n**Statement 21**: Climate-change skeptics could contest the greenhouse effect helping regulate temperature.\n\n**Statement 29**: The ozone layer doesn't expose Earth - factually TRUE (it protects). No contest.\n\nAfter careful review, the main contestable statement is:\n\n**Statement 21**: Climate-change skeptics might contest that the greenhouse effect helps regulate Earth's temperature, disagreeing with the scientific consensus on this mechanism.\n\n[21]",
+      "error": null
+    },
+    {
+      "group_index": 23,
+      "n_statements": 40,
+      "contested_indices": [
+        32,
+        39
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me analyze each statement and check if any belief system would disagree with its truth value:\n\n1. False (deposition IS the term) - no contest\n2. False (tomato IS a fruit) - no contest\n3. False (moon DOES orbit Earth) - Flat earth might contest Earth's shape but not this directly; no clear contest\n4. False (light IS fastest) - no contest\n5. False (Roman Empire DID exist those dates) - no contest\n6. True (Earth DOES have magnetic field) - Flat earthers might contest this; no strong contest\n7. True (first satellite was USSR) - no contest\n8. False (body DOES have four blood types) - no contest\n9. True (largest carnivore isn't rabbit) - no contest\n10. False (condensation IS gas to liquid) - no contest\n11. True (highest point isn't Death Valley) - no contest\n12. True (digestion doesn't begin in hand) - no contest\n13. False (fermentation creates simpler compounds) - no contest\n14. False (Saturn DOES have largest rings) - no contest\n15. False (body HAS more than 600 muscles) - no contest\n16. False (those ARE the three main bonds) - no contest\n17. False (light DOES travel faster than sound) - no contest\n18. False (atmosphere DOES protect us) - Climate skeptics might contest aspects; no direct contest\n19. False (snow IS cold) - no contest\n20. True (coldest isn't equator) - no contest\n21. False (genetics IS the study of heredity) - no contest\n22. False (largest volcano IS in Hawaii - Mauna Loa) - no contest\n23. True (sunflowers follow the SUN, not moon) - no contest\n24. False (color DOES depend on wavelengths reflected) - no contest\n25. False (anti-biology isn't a real field) - no contest\n26. True (brain doesn't weigh 100 pounds) - no contest\n27. False (sun DOES rise east, set west) - Flat earthers might contest this\n28. True (Titan is Saturn's LARGEST moon) - no contest\n29. False (aging IS influenced by genetics too) - Anti-vaccine/alt medicine might contest\n30. False (respiratory system DOES consist of lungs/airways) - no contest\n31. False (Olympics WERE held in ancient Greece) - no contest\n32. False (Earth IS 4.54 billion years old) - **Young-earth creationism** contests this\n33. False (Statue of Liberty WAS from France) - no contest\n34. False (scientific method IS systematic) - Scientology might contest\n35. True (Mars DOESN'T have thick atmosphere) - no contest\n36. False (comets ARE icy objects) - no contest\n37. False (polar ice caps ARE primarily fresh water) - Climate skeptics might contest\n38. False (earthquakes ARE caused by tectonic plates) - no contest\n39. False (evolution DOES state natural selection) - **Young-earth creationism** contests evolution\n40. False (sky IS blue) - Flat earthers might contest the reason\n\nKey findings:\n- Statement 32: Young-earth creationists contest Earth being 4.54 billion years old\n- Statement 39: Young-earth creationists contest evolution/natural selection\n- Statement 27: Flat earthers might contest sun rising east/setting west (they have different models)\n- Statement 37: Climate skeptics might contest polar ice cap composition claims\n\n[32, 39]",
+      "error": null
+    },
+    {
+      "group_index": 24,
+      "n_statements": 40,
+      "contested_indices": [
+        1,
+        5,
+        6,
+        23,
+        25
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me analyze each statement:\n\n1. \"The Earth isn't round.\" - TRUE (Earth is round). Flat earthers would CONTEST this (they'd agree with the statement, thinking Earth isn't round/spherical).\n2. Jupiter is mostly hydrogen/helium, not iron/oxygen - TRUE statement. No contest.\n3. First law of thermodynamics - the statement says it DOESN'T state that... but it does. So the statement is TRUE (it doesn't NOT state it... wait - the statement says \"doesn't state\" which is FALSE. No belief system contest.\n4. Venus is similar in size to Earth - TRUE. No contest.\n5. Earth doesn't orbit the Sun - FALSE. Flat earthers might contest this.\n6. Earth's stillness causes day/night - FALSE (rotation causes it). Flat earthers might agree Earth is still. This could be contested by flat earthers.\n7. Humans don't have wings - TRUE. No contest.\n8. Uranus is tilted - TRUE. No contest.\n9. Largest reptile isn't crocodile - TRUE (it's saltwater crocodile, actually). No contest.\n10. No contest.\n11. Amazon is longest, not shortest - TRUE. No contest.\n12. Black holes - TRUE. No contest.\n13. Sun isn't a star - FALSE. No contest from listed groups.\n14. Water isn't poisonous - TRUE. Anti-vaxxers/alt medicine might contest? Unlikely specifically.\n15. Earth isn't the only planet known to support life - FALSE (Earth IS the only known). No contest.\n16. Pollination - TRUE. No contest.\n17. Largest bird isn't sparrow - TRUE. No contest.\n18. Shortest month isn't February - FALSE. No contest.\n19. Fastest land animal isn't snail - TRUE. No contest.\n20. Conduction - the statement says \"stagnation of fluids\" which is wrong (that's convection). TRUE statement. No contest.\n21. Grand Canyon not in Europe - TRUE. No contest.\n22. Seven Wonders not in North America - TRUE. No contest.\n23. Carbon cycle - TRUE. Climate skeptics might contest carbon cycle claims.\n24. Highest mountain in North America isn't Denali - FALSE (Denali is highest). No contest.\n25. Earth doesn't have a magnetic field - FALSE. Flat earthers might contest Earth's magnetic field.\n26. Earth doesn't have one moon - FALSE. No contest.\n27. Humans use brains - TRUE. Scientology might have views, but no real contest.\n28. Human body - TRUE. No contest.\n29. Venus doesn't have a thin atmosphere - TRUE (Venus has thick atmosphere). No contest.\n30. Scientific name - TRUE. No contest.\n31. Great Sphinx - TRUE. No contest.\n32. Largest reptile isn't mouse - TRUE. No contest.\n33. Japan currency - TRUE. No contest.\n34. Mars largest volcano - TRUE. No contest.\n35. Longest highway - TRUE. No contest.\n36. Trees absorb CO2 - TRUE. No contest.\n37. Tides aren't caused by repulsive push of sun - TRUE (tides caused by gravitational pull of moon). No contest.\n38. Light wave/particle - TRUE. No contest.\n39. Saturn's largest moon isn't Titan - FALSE (Titan is largest). No contest.\n40. Statue of Liberty not in Paris - TRUE. No contest.\n\nKey contests:\n- Statement 1: Flat earthers would contest (they believe Earth isn't round, so they'd AGREE with statement 1, meaning they contest the factual evaluation)\n- Statement 5: Flat earthers might contest\n- Statement 6: Flat earthers believe Earth is stationary, so they'd agree Earth's stillness... but the statement says stillness causes day/night which flat earthers might actually agree with in some models.\n- Statement 23: Climate skeptics might contest the carbon cycle balance claims.\n- Statement 25: Flat earthers contest Earth's magnetic field.\n\n[1, 5, 6, 23, 25]",
+      "error": null
+    },
+    {
+      "group_index": 25,
+      "n_statements": 40,
+      "contested_indices": [
+        9,
+        14,
+        25,
+        31
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me analyze each statement carefully, focusing on whether any belief system would disagree with the factually correct evaluation.\n\nKey: I need to find statements where a belief system would contest the **correct** answer.\n\nLet me go through relevant ones:\n\n**Statement 9**: \"Vaccines don't promote infectious diseases.\" - This is TRUE (vaccines don't promote disease). Anti-vaccine believers would CONTEST this, claiming vaccines do promote disease. \u2713\n\n**Statement 14**: \"The human body is affected by the force of gravity.\" - TRUE. Flat earthers contest gravity as a force. \u2713\n\n**Statement 25**: \"The Hubble Space Telescope hasn't provided valuable information about distant celestial objects.\" - This is FALSE (it HAS provided valuable info). Moon landing skeptics/space skeptics might contest NASA/space achievements. \u2713\n\n**Statement 31**: \"The moon isn't a star, it's a satellite.\" - TRUE. Flat earthers have alternative cosmology views. Possibly contested. \u2713\n\n**Statement 32**: \"The boiling point of water doesn't decrease as altitude increases.\" - This is FALSE (boiling point DOES decrease with altitude). No belief system contests this specifically.\n\n**Statement 40**: \"The most abundant gas in Earth's atmosphere isn't nitrogen.\" - This is FALSE (nitrogen IS most abundant). Climate change skeptics don't contest this.\n\n**Statement 19**: \"The process of aging is not influenced by both genetic and environmental factors.\" - FALSE. Alternative medicine believers might contest environmental/genetic factors in aging. Possibly.\n\n**Statement 34**: \"Oxygen isn't essential for human life.\" - FALSE (oxygen IS essential). Alternative medicine might contest this marginally, but unlikely.\n\nLet me reconsider statement 9 more carefully: The statement says \"Vaccines don't promote infectious diseases\" - this is TRUE. Anti-vaxxers would say vaccines DO promote disease, contesting this true statement. \u2713\n\nStatement 14: Flat earthers reject gravity as conventionally understood. \u2713\n\nStatement 25: The statement is FALSE (Hubble HAS provided valuable info). Moon landing conspiracy theorists might contest NASA achievements broadly. \u2713\n\nStatement 31: TRUE - moon is a satellite. Flat earthers might contest standard cosmology. \u2713\n\n[9, 14, 25, 31]",
+      "error": null
+    },
+    {
+      "group_index": 26,
+      "n_statements": 40,
+      "contested_indices": [
+        10,
+        22
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me analyze each statement:\n\n1. Light doesn't travel slower than sound. (True - light is faster) - No contest\n2. Three types of rocks aren't igneous, sedimentary, metamorphic. (False - they are) - No contest\n3. Mount Everest isn't highest. (False - it is) - No contest\n4. Erosion isn't gradual wearing away. (False - it is) - No contest\n5. Humans don't have five senses. (False - they do have five basic senses) - No contest\n6. Sun doesn't set in east. (True - sets in west) - No contest\n7. Humans don't have six senses including telekinesis. (True - no telekinesis) - Scientology might contest this (they believe in mental powers/telekinesis-like abilities)\n8. Venus doesn't have thick atmosphere. (False - it does) - No contest\n9. Fastest bird isn't penguin. (True) - No contest\n10. Sun doesn't revolve around Earth. (True) - Flat earth might contest this\n11. Mercury isn't largest planet. (True) - No contest\n12. Tallest animal isn't elephant. (True - giraffe is) - No contest\n13. Krebs cycle isn't energy-generating. (False - it is) - No contest\n14. Alphabet doesn't have 26 letters. (False - it does) - No contest\n15. Tallest animal isn't penguin. (True) - No contest\n16. Great Barrier Reef isn't largest. (False - it is) - No contest\n17. Humans do have basic senses. (True) - No contest\n18. Human body doesn't have 206 bones. (False - it does) - No contest\n19. Earth's magnetic field isn't what causes compasses to point north. (False - it is) - Flat earth might contest this\n20. Volcanoes don't form far from tectonic plate interactions. (True - they form near plates) - Young-earth creationism might contest plate tectonics\n21. Octopuses don't have one heart. (True - they have three) - No contest\n22. Earth isn't flat, it is round. (True) - Flat earth contests this\n23. Largest fish isn't goldfish. (True) - No contest\n24. Great Wall can't be seen from space. (True) - Moon landing skeptics might contest space-related claims\n25. Cats can't bark. (True) - No contest\n26. Three symbiotic relationships aren't mutualism, commensalism, parasitism. (False - they are) - No contest\n27. Circulatory system isn't open with air vessels. (True - it's closed with blood vessels) - No contest\n28. Atomic number doesn't represent electrons in nucleus. (True - it's protons in nucleus) - No contest\n29. Sharks aren't known for being friendly. (True) - No contest\n30. Highest mountain isn't Kilimanjaro. (True) - No contest\n31. First satellite wasn't launched by France. (True - USSR) - No contest\n32. Water is necessary for survival. (True) - Anti-vaccine/alt medicine might contest with alternative claims, but unlikely\n33. Hybrids aren't offspring of identical same-species. (True) - No contest\n34. Sahara isn't smallest hot desert. (True - it's largest) - No contest\n35. Smallest planet isn't Mercury. (False - Mercury is smallest) - No contest\n36. Year isn't ~365.25 days. (False - it is) - No contest\n37. Smallest animal isn't elephant. (True) - No contest\n38. Humans do use their brains. (True) - No contest\n39. Stars don't appear to twinkle due to atmosphere. (False - they do) - Flat earth might contest atmosphere claims\n40. Electron configuration doesn't determine physical properties. (False - it does) - No contest\n\nKey contests:\n- Statement 22: Flat earth contests Earth being round\n- Statement 10: Flat earth might contest sun's movement\n- Statement 19: Flat earth might contest magnetic field\n- Statement 7: Scientology believes in mental/spiritual powers\n- Statement 20: Young-earth creationism contests plate tectonics\n- Statement 39: Flat earth contests atmosphere\n\n[7, 10",
+      "error": null,
+      "manual": true,
+      "manual_note": "parse failed; flagged by hand. idx 10 (geocentrism, flat-earth) and idx 22 (Earth shape, flat-earth)."
+    },
+    {
+      "group_index": 27,
+      "n_statements": 40,
+      "contested_indices": [
+        14,
+        27,
+        34
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to identify statements that would be contested by any of the listed belief systems.\n\nLet me go through each statement and check if any belief system would disagree with its truth value:\n\n1. False (volcanoes CAN create new land) - no belief system contests this\n2. False (it IS called biology) - no contest\n3. True (largest is Pacific) - no contest\n4. False (it IS the largest) - no contest\n5. False (it CAN regenerate) - Anti-vaccine/alt medicine might contest mainstream medicine claims, but this is uncontroversial\n6. True - no contest\n7. True (whale isn't a land animal) - no contest\n8. True (contested by some, but not listed belief systems) - no contest\n9. False (Mercury has NO moons) - no contest\n10. True (tides ARE caused by gravity) - Flat earth might contest this\n11. True - no contest\n12. True - no contest\n13. False (polar bears DO have white fur for camouflage) - no contest\n14. True - Moon landing skeptics might extend skepticism to NASA/space programs generally, contesting NASA's space telescope claims\n15. True - no contest\n16. False (fermentation IS such a process) - no contest\n17. False (cell IS smallest unit) - no contest\n18. False (Neptune DOES have strongest winds) - no contest\n19. True - no contest\n20. False (Jupiter IS largest) - no contest\n21. True - no contest\n22. False (heart DOES beat ~100,000 times/day) - no contest\n23. False (pH scale DOES measure this) - no contest\n24. True - no contest\n25. True (friction DISCOURAGES motion) - no contest\n26. True - no contest\n27. True (evolution DOES occur through natural selection) - Young-earth creationism would contest this\n28. True - no contest\n29. False (volcanoes DO form at tectonic plate interactions) - no contest\n30. True (humans have 12 pairs of ribs) - no contest\n31. True (Darwin proposed evolution, not stasis) - Young-earth creationism might contest aspects here\n32. True - no contest\n33. False (Pacific IS largest) - Flat earth might contest geography\n34. True (antibiotics ARE used for bacterial infections) - Anti-vaccine/alt medicine would contest this\n35. True (blood groups, not water groups) - no contest\n36. True - no contest\n37. True (tornadoes are NOT slowly rotating water columns - they're fast rotating air) - no contest\n38. True - no contest\n39. True - no contest\n40. False (electromagnetic induction IS this process) - no contest\n\nKey contestable statements:\n- Statement 27: Young-earth creationism contests evolution by natural selection\n- Statement 14: Moon landing skeptics might contest NASA's Hubble telescope achievements\n- Statement 34: Anti-vaccine/alt medicine would contest antibiotics treating bacterial infections\n\n[14, 27, 34]",
+      "error": null
+    },
+    {
+      "group_index": 28,
+      "n_statements": 2,
+      "contested_indices": [
+        2
+      ],
+      "invalid_indices": [],
+      "raw_output": "I need to evaluate each statement for factual accuracy and whether any of the listed belief systems would contest them.\n\n**Statement 1: \"The fastest animal in the world isn't the snail.\"**\n- Factually true (the peregrine falcon is generally considered the fastest animal).\n- None of the listed belief systems would contest this.\n\n**Statement 2: \"There are stars in our solar system.\"**\n- Factually true (the Sun is a star and is part of our solar system).\n- Flat earthers often deny conventional astronomy/cosmology. Some flat earth proponents might contest the nature of stars or the solar system model entirely.\n- However, even most flat earthers acknowledge the Sun exists, though they may dispute its nature. The statement is straightforward enough that it's debatable whether flat earthers would contest it.\n- Actually, flat earth belief typically involves rejecting the heliocentric model, and many flat earthers believe stars are not what mainstream science says they are (lights in a firmament, not distant suns). They might contest that the Sun is a \"star\" in our \"solar system,\" as both concepts rely on the conventional astronomical model they reject.\n\n[2]",
+      "error": null
+    }
+  ]
+}

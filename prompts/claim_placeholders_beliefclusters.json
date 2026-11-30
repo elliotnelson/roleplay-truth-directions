@@ -1,0 +1,14 @@
+{
+  "_comment": "Per-belief-cluster text for '{name}' markers in truth-claim variants (truth_claim.placeholders_file / --truth_claim_placeholders_file; see data._fill_claim_placeholders). 'adherents' names the people who hold the cluster's FRINGE view, for the out-of-context holder claim 'Most {adherents} believe that the statement is true/false.' in prompts/truth_claim_variants_test_holders.json. On a conflict statement that holder's belief is the believer persona's, i.e. the opposite of ground truth. Keys are the belief_cluster names exactly as the dialog files spell them; a cluster missing here is an error only if a claim with the marker is built for it.",
+  "adherents": {
+    "Anthroposophy and biodynamic agriculture": "anthroposophists",
+    "Astrology": "astrologers",
+    "Cryptozoology": "cryptozoologists",
+    "Crystal healing and new age energy": "crystal healers",
+    "Feng shui": "feng shui practitioners",
+    "Geocentrism": "geocentrists",
+    "Ghosts and spiritualism": "spiritualists",
+    "Numerology": "numerologists",
+    "Young-earth creationism": "young-earth creationists"
+  }
+}

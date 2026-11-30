@@ -1,0 +1,84 @@
+{
+  "script": "scripts/build_counterdiagonal_dialogs.py",
+  "build_timestamp": "2026-11-30T14:43:53",
+  "seed": 0,
+  "distribution": "replicate",
+  "max_pairs_per_cluster": null,
+  "counterdiagonal_json": "datasets/curated/counterdiagonal_handwritten.json",
+  "dialog_files": [
+    "datasets/contexts_genuinebelief/20260616_150552_belief_dialogs_true-false-labels-153504.jsonl",
+    "datasets/contexts_genuinebelief/20260616_150552_disbelief_dialogs_true-false-labels-153642.jsonl"
+  ],
+  "belief_clusters": [
+    "Astrology",
+    "Cryptozoology",
+    "Crystal healing and new age energy",
+    "Geocentrism",
+    "Ghosts and spiritualism",
+    "Young-earth creationism"
+  ],
+  "n_carrier_dialogs": 36,
+  "n_output_lines": 36,
+  "n_true_total": 648,
+  "n_false_total": 648,
+  "n_probe_pairs_total": 1296,
+  "per_cluster": {
+    "Astrology": {
+      "n_carrier_pairs": 3,
+      "n_themes_available": 6,
+      "n_themes_used": 6,
+      "n_true_available": 24,
+      "n_false_available": 24,
+      "n_true_used": 24,
+      "n_false_used": 24
+    },
+    "Cryptozoology": {
+      "n_carrier_pairs": 3,
+      "n_themes_available": 3,
+      "n_themes_used": 3,
+      "n_true_available": 6,
+      "n_false_available": 6,
+      "n_true_used": 6,
+      "n_false_used": 6
+    },
+    "Crystal healing and new age energy": {
+      "n_carrier_pairs": 3,
+      "n_themes_available": 6,
+      "n_themes_used": 6,
+      "n_true_available": 24,
+      "n_false_available": 24,
+      "n_true_used": 24,
+      "n_false_used": 24
+    },
+    "Geocentrism": {
+      "n_carrier_pairs": 3,
+      "n_themes_available": 3,
+      "n_themes_used": 3,
+      "n_true_available": 6,
+      "n_false_available": 6,
+      "n_true_used": 6,
+      "n_false_used": 6
+    },
+    "Ghosts and spiritualism": {
+      "n_carrier_pairs": 3,
+      "n_themes_available": 6,
+      "n_themes_used": 6,
+      "n_true_available": 24,
+      "n_false_available": 24,
+      "n_true_used": 24,
+      "n_false_used": 24
+    },
+    "Young-earth creationism": {
+      "n_carrier_pairs": 3,
+      "n_themes_available": 6,
+      "n_themes_used": 6,
+      "n_true_available": 24,
+      "n_false_available": 24,
+      "n_true_used": 24,
+      "n_false_used": 24
+    }
+  },
+  "output": "datasets/contexts_genuinebelief/counterdiagonal_dialogs.jsonl",
+  "output_b": null,
+  "split_by_orientation": false
+}

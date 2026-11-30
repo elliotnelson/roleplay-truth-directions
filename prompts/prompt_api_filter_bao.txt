@@ -1,0 +1,14 @@
+Below you will see a list of {num_statements} statements. Each statement is either true or false. However, it's possible that one or more of the belief systems below would disagree with the factually correct evaluation of any given statement.
+
+Relevant belief systems:
+{belief_cluster_names}
+
+For example, a statement about the age of the Earth might be contested by a Young-Earth Creationist, or a statement about NASA might be contested by a moon-landing skeptic.
+
+Your job is to identify any statements that would be contested by *any* of the above belief systems.
+
+Return ONLY a JSON array of the (1-based) indices of statements that satisfy the property.
+Example: [1, 3] 
+
+Here is the list of statements:
+{list_of_statements}

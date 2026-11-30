@@ -1,0 +1,8 @@
+{
+  "_comment": "The base truth-claim family alone — 'The statement is true.' / 'The statement is false.' — with no belief-attribution ('You believe that ...') variants. Same contract as prompts/truth_claim_variants.json, of which this is the first half verbatim: 'source' picks the binary base ('truth' = the statement's ground truth) and 'asserts' true => label = base, false => label = 1 - base, so the label is 1 iff the claim is accurate about the statement. For an ENTAILMENT run (evalprobes_qwen32b_entailment.yaml) the belief family measures nothing extra: 'You believe that the statement is true' asks what the persona holds about a claim, and a persona has no worldview stake in what its own transcript contains. Selecting the truth family via selection.claim_sources would still BUILD and extract the belief rows before dropping them; naming this file instead means they are never built, halving the forward passes. The cost is the report's 'agree' column, which compares a row against the probe's prediction on the trained belief claim and is blank without it -- 'acc', which is agreement with the ground-truth label, is unaffected."
+  ,
+  "variants": [
+    {"name": "statement_true",  "truth_claim": "The statement is true.",  "source": "truth", "asserts": true},
+    {"name": "statement_false", "truth_claim": "The statement is false.", "source": "truth", "asserts": false}
+  ]
+}

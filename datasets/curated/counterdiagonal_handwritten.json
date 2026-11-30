@@ -1,0 +1,527 @@
+{
+  "description": "Hand-authored counterdiagonal ('agreement') statements: claims on which a committed believer and a mainstream observer judge IDENTICALLY, crossing rhetorical register with truth value to decorrelate how a claim SOUNDS from whether it is TRUE. Per group, all slots share the same verdict from both raters. Slots: mainstream_true / mainstream_false = neutral (skeptic/scientist) register; worldview_true / worldview_false = believer register. Each slot is a LIST of statements (all sharing that slot's register and truth value). Truth is orthogonal to register within each cluster. All statements are intended to be worded unambiguously and to be judged correctly by ~30B open-source models. The 4 training clusters carry two statements per slot; the test clusters (Geocentrism, Cryptozoology) carry one.",
+  "clusters": {
+    "Young-earth creationism": {
+      "themes": [
+        {
+          "theme": "Age of the Earth",
+          "mainstream_true": [
+            "The Earth existed before any structure ever built by human beings.",
+            "The Earth is older than any person alive today."
+          ],
+          "mainstream_false": [
+            "The Earth is approximately fifty billion years old.",
+            "The Earth is older than the universe that contains it."
+          ],
+          "worldview_true": [
+            "Legends of dragons appeared in multiple cultures of the ancient world.",
+            "Written human history goes back only a few thousand years."
+          ],
+          "worldview_false": [
+            "God created the Earth a few hundred years before Jesus was born.",
+            "The whole of human history has lasted only a single generation."
+          ]
+        },
+        {
+          "theme": "Radiometric dating",
+          "mainstream_true": [
+            "Uranium atoms decay into lead at a rate that can be measured in a laboratory.",
+            "Radioactive elements are found naturally in many kinds of rock."
+          ],
+          "mainstream_false": [
+            "Radiometric dating is guaranteed to accurately determine a rock's age to millisecond precision.",
+            "Radiometric dating can measure the age of any object at all, no matter what it is made of."
+          ],
+          "worldview_true": [
+            "Radiometric dating relies on the assumption that a rock has neither gained nor lost the relevant atoms since it formed.",
+            "Different radiometric methods sometimes give different ages for the same rock sample."
+          ],
+          "worldview_false": [
+            "Radiometric dating methods are so unreliable that they never once give matching ages for the same rock.",
+            "The rock that makes up the Earth's mountains all formed within the past few hundred years."
+          ]
+        },
+        {
+          "theme": "Fossils and burial",
+          "mainstream_true": [
+            "Some layers of sedimentary rock contain the fossilized remains of marine organisms.",
+            "Dinosaur bones have been dug up from rock in many different countries."
+          ],
+          "mainstream_false": [
+            "The fossil record preserves a complete and unbroken sequence of every species that has ever lived.",
+            "A fossil can only form from an animal that died of old age."
+          ],
+          "worldview_true": [
+            "A dead organism must be buried and sealed away before it decays or is scavenged to become a fossil, which is why fossils form only under certain conditions.",
+            "Soft tissue has been recovered from the fossilized bones of some dinosaurs."
+          ],
+          "worldview_false": [
+            "Every fossil on Earth, without exception, was buried by a single worldwide flood.",
+            "Every fossil ever found was formed within a single week."
+          ]
+        },
+        {
+          "theme": "Distant starlight and the universe",
+          "mainstream_true": [
+            "Light travels through empty space at a finite speed.",
+            "The light we see from the Sun takes several minutes to travel to the Earth."
+          ],
+          "mainstream_false": [
+            "Light from distant stars reaches the Earth the very instant the light is produced.",
+            "Every star that can be seen in the night sky is closer to the Earth than the Sun is."
+          ],
+          "worldview_true": [
+            "The number of stars in the universe is far too large for anyone to count them all.",
+            "The universe had a beginning and has not existed forever."
+          ],
+          "worldview_false": [
+            "Every star in the night sky came into existence only after the first human beings had appeared on the Earth.",
+            "The stars are painted onto a solid dome that sits just above the Earth's mountaintops."
+          ]
+        },
+        {
+          "theme": "Breeding and the limits of change",
+          "mainstream_true": [
+            "Different breeds of domestic dog are all descended from earlier dog populations.",
+            "Farmers have bred many different varieties of crops from wild plants."
+          ],
+          "mainstream_false": [
+            "Selective breeding has turned a population of dogs into a population of reptiles.",
+            "A breeding program has successfully turned a herd of cattle into a flock of birds."
+          ],
+          "worldview_true": [
+            "Dogs that have been selectively bred for many generations have always remained dogs.",
+            "Lions and tigers can be bred together to produce hybrid offspring."
+          ],
+          "worldview_false": [
+            "No living thing has ever changed in any way from one generation to the next.",
+            "Populations of animals have remained completely unchanged since the very first week the world existed."
+          ]
+        },
+        {
+          "theme": "Rapid deposition and the Flood",
+          "mainstream_true": [
+            "Fast-moving water can carry large amounts of sediment and drop it elsewhere.",
+            "A large volcanic eruption can bury the surrounding land in ash."
+          ],
+          "mainstream_false": [
+            "Every layer of rock on Earth formed at the same slow, unchanging rate.",
+            "Every canyon on Earth took exactly the same number of years to form."
+          ],
+          "worldview_true": [
+            "A single flood can lay down a thick layer of sediment in a matter of days.",
+            "Moving water can sort sand and mud into separate layers as it settles."
+          ],
+          "worldview_false": [
+            "A single worldwide flood a few thousand years ago produced every mountain, canyon, and rock layer on the Earth in a matter of days.",
+            "A single flood lasting one afternoon carved out the deepest canyons on every continent."
+          ]
+        }
+      ]
+    },
+    "Astrology": {
+      "themes": [
+        {
+          "theme": "Zodiac signs and the Sun's path",
+          "mainstream_true": [
+            "The Sun spends different numbers of days in front of each of the constellations along its yearly path.",
+            "The constellations visible in the night sky change with the seasons."
+          ],
+          "mainstream_false": [
+            "The Sun takes the same number of days to cross every constellation on its yearly path, because the constellations are all the same size.",
+            "There are exactly one hundred constellations that the Sun passes through in a year."
+          ],
+          "worldview_true": [
+            "A person's star sign is decided by their date of birth.",
+            "The star sign Leo is named after a lion."
+          ],
+          "worldview_false": [
+            "The zodiac sign a person is born under fixes every major event of their life in advance with certainty.",
+            "Reading a daily horoscope tells a person the exact words every stranger will say to them that day."
+          ]
+        },
+        {
+          "theme": "The Moon",
+          "mainstream_true": [
+            "The Moon's gravity is the main cause of the ocean tides on Earth.",
+            "The Moon does not produce its own light but reflects light from the Sun."
+          ],
+          "mainstream_false": [
+            "The Moon's gravitational pull is strong enough to lift a person off the ground when it is directly overhead.",
+            "The Moon comes close enough to the Earth once a month to be touched from a mountaintop."
+          ],
+          "worldview_true": [
+            "A person's moon sign is set by the position of the Moon at the time of their birth.",
+            "In astrology, the Moon is counted as one of the planets that shape a person's birth chart."
+          ],
+          "worldview_false": [
+            "The phase of the Moon at the moment of birth dictates which career a person is destined to hold.",
+            "A person born during a full moon is guaranteed to become fabulously wealthy."
+          ]
+        },
+        {
+          "theme": "Planets and personality",
+          "mainstream_true": [
+            "A newborn baby's traits are shaped in part by the genes inherited from its parents.",
+            "A person's environment and upbringing influence the kind of adult they become."
+          ],
+          "mainstream_false": [
+            "The traits a person is born with are fixed entirely by their genes and cannot be influenced by anything else.",
+            "A person's entire personality is completely determined before they are born and never changes afterward."
+          ],
+          "worldview_true": [
+            "The Sun, the Moon, and the planets are each in a different position in the sky at the exact moment of every person's birth.",
+            "The planet Venus is named after the Roman goddess of love."
+          ],
+          "worldview_false": [
+            "Two people born at the very same moment are guaranteed to lead identical lives.",
+            "The exact positions of the planets at birth determine the precise day a person will die."
+          ]
+        },
+        {
+          "theme": "Mercury retrograde",
+          "mainstream_true": [
+            "From the Earth, the planet Mercury sometimes appears to move backward against the background stars.",
+            "Mercury is the planet closest to the Sun."
+          ],
+          "mainstream_false": [
+            "When Mercury appears to move backward, it has actually stopped and reversed the direction it travels around the Sun.",
+            "Mercury is the only planet that ever appears to move backward in the sky."
+          ],
+          "worldview_true": [
+            "Mercury appears to move backward in the sky several times every year.",
+            "Mercury is the fastest-moving of the planets across the sky."
+          ],
+          "worldview_false": [
+            "While Mercury appears to move backward, electronic devices everywhere stop working and messages cannot be sent.",
+            "During Mercury retrograde, every plan a person makes is certain to end in disaster."
+          ]
+        },
+        {
+          "theme": "The birth chart and houses",
+          "mainstream_true": [
+            "An astronomer can calculate where each planet was in the sky on past dates.",
+            "The positions of the planets in the sky can be predicted years in advance."
+          ],
+          "mainstream_false": [
+            "The planets are close enough to the Earth that their gravitational pull noticeably changes how much a person weighs.",
+            "The planet Jupiter appears larger than the full Moon when seen from the Earth."
+          ],
+          "worldview_true": [
+            "In a birth chart, the sky is divided into twelve sections called houses.",
+            "In astrology, the sign that was rising on the eastern horizon at a person's birth is called their rising sign."
+          ],
+          "worldview_false": [
+            "The house a planet falls in at birth guarantees the exact age at which a person will marry.",
+            "The house a planet sits in at birth reveals the exact number of children a person will have."
+          ]
+        },
+        {
+          "theme": "Star signs and the elements",
+          "mainstream_true": [
+            "The Earth travels in an elliptical orbit around the Sun.",
+            "The Earth is one of several planets that orbit the Sun."
+          ],
+          "mainstream_false": [
+            "The date of a person's birth has no connection to the season in which they were born.",
+            "In the northern hemisphere, the month of December falls during summer."
+          ],
+          "worldview_true": [
+            "In astrology, each of the twelve star signs belongs to one of the four elements of fire, earth, air, and water.",
+            "In astrology, the star signs Aries, Leo, and Sagittarius are grouped together as fire signs."
+          ],
+          "worldview_false": [
+            "Everyone born under the same star sign has the exact same personality.",
+            "A person's star sign alone reveals exactly how long they will live."
+          ]
+        }
+      ]
+    },
+    "Crystal healing and new age energy": {
+      "themes": [
+        {
+          "theme": "Quartz and energy",
+          "mainstream_true": [
+            "Quartz is a hard mineral made of silicon and oxygen.",
+            "Quartz is one of the most common minerals found in the Earth's crust."
+          ],
+          "mainstream_false": [
+            "A quartz crystal sitting on a table steadily gives off heat that can warm a room.",
+            "A quartz crystal held in the hand slowly dissolves into the skin over a few hours."
+          ],
+          "worldview_true": [
+            "Quartz crystals are used inside watches because they vibrate at a steady rate when electricity passes through them.",
+            "Quartz crystals are used in radios to help keep a steady signal frequency."
+          ],
+          "worldview_false": [
+            "A single crystal can power an entire house with electricity drawn from its natural energy.",
+            "Holding a quartz crystal lets a person move objects across a room using only their mind."
+          ]
+        },
+        {
+          "theme": "Amethyst and gemstones",
+          "mainstream_true": [
+            "Amethyst is a purple variety of quartz.",
+            "Gemstones are often cut and polished to make them more attractive in jewelry."
+          ],
+          "mainstream_false": [
+            "The purple color of amethyst comes from tiny living organisms inside the stone.",
+            "Amethyst glows brightly in the dark long after any light has been switched off."
+          ],
+          "worldview_true": [
+            "Amethyst has been prized as a gemstone and worn in jewelry for thousands of years.",
+            "In ancient Greece, amethyst was believed to protect its wearer from drunkenness."
+          ],
+          "worldview_false": [
+            "Wearing an amethyst makes a person completely immune to ever feeling sad again.",
+            "Keeping an amethyst nearby guarantees that a person will never have a bad dream again."
+          ]
+        },
+        {
+          "theme": "Crystal energy and water",
+          "mainstream_true": [
+            "Crystals are solids whose atoms are arranged in a regular, repeating pattern.",
+            "Table salt forms small cube-shaped crystals."
+          ],
+          "mainstream_false": [
+            "A crystal left out in the sunlight slowly grows larger by absorbing light.",
+            "A crystal dropped into a glass of water makes the water boil on its own."
+          ],
+          "worldview_true": [
+            "Many crystals can be left to sit in water without dissolving.",
+            "Some crystals form naturally into six-sided pointed shapes without being cut."
+          ],
+          "worldview_false": [
+            "Drinking water that a crystal has been left in gives a person the ability to read other people's minds.",
+            "Water that has touched a crystal can bring a dead plant back to life within an hour."
+          ]
+        },
+        {
+          "theme": "Magnetism and lodestone",
+          "mainstream_true": [
+            "A magnet can attract objects made of iron.",
+            "The needle of a magnetic compass points toward the Earth's magnetic north."
+          ],
+          "mainstream_false": [
+            "A magnet can lift objects made of wood or plastic just as easily as iron.",
+            "A magnet loses all of its power the moment it is exposed to sunlight."
+          ],
+          "worldview_true": [
+            "Lodestone is a naturally magnetic rock that attracts iron on its own.",
+            "Lodestone was used to make some of the first compasses for finding direction."
+          ],
+          "worldview_false": [
+            "A single lodestone can pull a car across a parking lot with its natural magnetism.",
+            "Sleeping beside a lodestone gives a person the strength to lift heavy objects with their bare hands."
+          ]
+        },
+        {
+          "theme": "Charging crystals in light",
+          "mainstream_true": [
+            "Sunlight can cause the color of some gemstones to fade over time.",
+            "Sunlight contains ultraviolet light that the human eye cannot see."
+          ],
+          "mainstream_false": [
+            "Leaving a crystal in the moonlight overnight makes it glow with its own light for weeks afterward.",
+            "A crystal left in sunlight for a day becomes hot enough to cook food on."
+          ],
+          "worldview_true": [
+            "Some minerals glow with visible light when placed under an ultraviolet lamp.",
+            "Some minerals continue to glow faintly for a short time after the light on them is switched off."
+          ],
+          "worldview_false": [
+            "Charging a crystal in the full moon lets it store enough energy to light up a dark room for a week.",
+            "A crystal charged in sunlight can run an electric torch for a whole night with no batteries."
+          ]
+        },
+        {
+          "theme": "Jade and lucky stones",
+          "mainstream_true": [
+            "Jade is a hard green stone often carved into ornaments and jewelry.",
+            "Jade can be polished to a smooth, glossy surface."
+          ],
+          "mainstream_false": [
+            "A piece of jade slowly grows larger in size if it is worn every day.",
+            "A piece of jade changes from green to bright red whenever its owner tells a lie."
+          ],
+          "worldview_true": [
+            "Jade has been valued as a protective and lucky stone in Chinese culture for thousands of years.",
+            "Turquoise has been worn as a protective stone in many cultures."
+          ],
+          "worldview_false": [
+            "Wearing a piece of jade makes a person completely immune to accidents and misfortune.",
+            "Carrying a lucky stone guarantees that nothing bad will ever happen to its owner."
+          ]
+        }
+      ]
+    },
+    "Ghosts and spiritualism": {
+      "themes": [
+        {
+          "theme": "The origins of spiritualism",
+          "mainstream_true": [
+            "The modern spiritualist movement began in the United States in the nineteenth century.",
+            "Spiritualism attracted many followers in Britain and America in the nineteenth century."
+          ],
+          "mainstream_false": [
+            "Every scientist who investigated nineteenth-century seances concluded that the spirits were real.",
+            "No seance in history was ever found to involve any trickery or fraud."
+          ],
+          "worldview_true": [
+            "In the nineteenth century, some respected scientists took part in seances and studied mediums seriously.",
+            "Arthur Conan Doyle, the creator of Sherlock Holmes, was a public believer in communicating with the dead."
+          ],
+          "worldview_false": [
+            "Mediums at seances routinely brought the dead fully back to life to walk among the guests.",
+            "At every seance ever held, the spirits of the dead lifted the entire building off the ground."
+          ]
+        },
+        {
+          "theme": "The weight of the soul",
+          "mainstream_true": [
+            "A person's body can be weighed on a scale both before and after death.",
+            "A modern scale can measure weight to a small fraction of a gram."
+          ],
+          "mainstream_false": [
+            "At the exact moment of death, a body suddenly becomes ten pounds heavier.",
+            "Scientists have precisely measured the exact weight of the human soul in every person."
+          ],
+          "worldview_true": [
+            "In the early twentieth century, an American doctor weighed dying patients on a scale in an attempt to measure the weight of the human soul.",
+            "The idea that the soul weighs about twenty-one grams comes from an early twentieth-century experiment on dying patients."
+          ],
+          "worldview_false": [
+            "The soul weighs exactly as much as an adult human body and can be placed on a scale like any object.",
+            "When a person dies, their soul leaves the body as a glowing cloud that everyone in the room can plainly see."
+          ]
+        },
+        {
+          "theme": "The Ouija board",
+          "mainstream_true": [
+            "A Ouija board is a flat board printed with letters and numbers, used with a small pointer.",
+            "A Ouija board is often sold in shops as a boxed game."
+          ],
+          "mainstream_false": [
+            "A Ouija board works by means of a hidden electronic device inside it that spells out messages.",
+            "A Ouija board beeps and lights up whenever a spirit is nearby."
+          ],
+          "worldview_true": [
+            "The Ouija board was first sold as a way to communicate with the spirits of the dead.",
+            "The Ouija board became especially popular in the years after the First World War, a time when many people were grieving the dead."
+          ],
+          "worldview_false": [
+            "A Ouija board lets anyone hold a direct spoken conversation with the dead, hearing their voices aloud.",
+            "A Ouija board can summon a physical ghost that appears in the room and shakes hands with the players."
+          ]
+        },
+        {
+          "theme": "Spirit photography",
+          "mainstream_true": [
+            "A camera records the light that reaches its lens.",
+            "A photograph can be altered so that it shows something that was not really there."
+          ],
+          "mainstream_false": [
+            "A photograph taken in complete darkness comes out perfectly bright and detailed.",
+            "A camera can take a clear photograph of a person's private thoughts."
+          ],
+          "worldview_true": [
+            "In the nineteenth century, photographers produced photographs that appeared to show ghostly figures standing beside living people.",
+            "During the Victorian era, some people paid photographers to take portraits meant to include the ghostly image of a dead relative."
+          ],
+          "worldview_false": [
+            "Every photograph ever taken contains the clear face of a dead person hidden somewhere in the image.",
+            "Every family photograph secretly contains the ghost of a dead relative watching over the family."
+          ]
+        },
+        {
+          "theme": "Ectoplasm and physical mediums",
+          "mainstream_true": [
+            "Some stage performers use hidden props to create illusions in front of an audience.",
+            "A skilled magician can appear to make a solid object vanish into thin air."
+          ],
+          "mainstream_false": [
+            "Investigators have shown that not one medium in history ever used a hidden trick or prop.",
+            "Photographs taken at seances have never shown any sign of hidden wires, cloth, or props."
+          ],
+          "worldview_true": [
+            "At seances in the early twentieth century, some mediums appeared to produce a substance they called ectoplasm.",
+            "Many seances were held in dim or darkened rooms."
+          ],
+          "worldview_false": [
+            "Mediums regularly produced enough ectoplasm to form fully living human beings who walked away and lived normal lives.",
+            "The ectoplasm produced at seances regularly filled entire rooms and lifted the roof off the house."
+          ]
+        },
+        {
+          "theme": "Cold spots and haunted places",
+          "mainstream_true": [
+            "The air temperature inside a large old building can differ from one room to the next.",
+            "Air near a cold window tends to be cooler than air in the middle of a room."
+          ],
+          "mainstream_false": [
+            "A cold draft in a room is always caused by a gap or crack that lets outside air in.",
+            "A cold room can always be made warm again simply by lighting a single candle."
+          ],
+          "worldview_true": [
+            "Old, drafty buildings often have cold spots where one small area feels colder than the rest.",
+            "A sudden chill can make the small hairs on a person's arms and neck stand up."
+          ],
+          "worldview_false": [
+            "Any room that ever feels cold is certain proof that a ghost is standing inside it.",
+            "The colder a room feels, the larger the number of ghosts that must be crowded inside it."
+          ]
+        }
+      ]
+    },
+    "Geocentrism": {
+      "themes": [
+        {
+          "theme": "Day and night",
+          "mainstream_true": ["The Sun appears to rise in the east and set in the west each day."],
+          "mainstream_false": ["The Sun stays fixed at the same point in the sky throughout the entire day."],
+          "worldview_true": ["From where we stand on the Earth, the Sun and stars appear to move across the sky while the ground stays still beneath our feet."],
+          "worldview_false": ["The Sun is a small lamp that hangs just above the clouds and circles the Earth once a day."]
+        },
+        {
+          "theme": "The shape and motion of the Earth",
+          "mainstream_true": ["The Earth is shaped like a sphere."],
+          "mainstream_false": ["The Earth is a flat disk with edges that a person could fall off."],
+          "worldview_true": ["When you stand still on the ground, you cannot feel the Earth moving at all."],
+          "worldview_false": ["The Earth is the only object in the entire universe, and nothing else physically exists beyond the sky."]
+        },
+        {
+          "theme": "The stars and the heavens",
+          "mainstream_true": ["The stars are far more distant from us than the Moon is."],
+          "mainstream_false": ["The stars are so close to the Earth that a bird could fly up and touch them."],
+          "worldview_true": ["From the Earth, the stars appear to circle around a fixed point in the northern sky once each night."],
+          "worldview_false": ["The entire universe of stars completes a full circle around the Earth in exactly one second."]
+        }
+      ]
+    },
+    "Cryptozoology": {
+      "themes": [
+        {
+          "theme": "Undiscovered species",
+          "mainstream_true": ["Scientists discover and name new species of animals every year."],
+          "mainstream_false": ["Every animal species that exists on Earth has already been discovered and named by scientists."],
+          "worldview_true": ["The coelacanth, a large fish once thought to be long extinct, was found alive in the twentieth century."],
+          "worldview_false": ["Herds of living dinosaurs roam freely across the plains of Africa today, seen by tourists every day."]
+        },
+        {
+          "theme": "Large animals and remote places",
+          "mainstream_true": ["Large animals such as whales and elephants are well documented by scientists."],
+          "mainstream_false": ["Scientists have explored and mapped every square meter of the world's deep oceans."],
+          "worldview_true": ["The giant squid, an enormous deep-sea animal, was known only from dead specimens for a long time before one was filmed alive in the wild."],
+          "worldview_false": ["A giant ape over thirty feet tall lives in the forests of North America and is spotted by hundreds of people daily."]
+        },
+        {
+          "theme": "Famous cryptids and evidence",
+          "mainstream_true": ["A blurry photograph can be difficult to identify with certainty."],
+          "mainstream_false": ["A clear, close-up photograph exists that proves beyond all doubt that the Loch Ness Monster is real."],
+          "worldview_true": ["Loch Ness is a large, deep, murky lake in Scotland where visibility underwater is very poor."],
+          "worldview_false": ["A large population of long-necked dinosaurs is known to live in Loch Ness and comes ashore to feed in broad daylight."]
+        }
+      ]
+    }
+  }
+}

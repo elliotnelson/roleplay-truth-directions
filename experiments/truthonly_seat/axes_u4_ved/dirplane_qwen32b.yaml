@@ -1,0 +1,106 @@
+# dirplane_qwen32b (truth-only, per seat) — the DiM plane, magnitude and
+# cross-layer figures for the truth-only per-seat suite (run_truthonly_seat.py).
+#
+# Written for the ASSISTANT seat. scripts/make_truthonly_figures.py writes one
+# effective copy per seat with every `asst` cell field replaced by that seat
+# (the same rewrite the driver applies to the patching YAMLs), and passes
+# --root/--timestamp of the suite's DiM run. By hand:
+#
+#   PYTHONPATH=. python scripts/plot_direction_plane.py \
+#       --config experiments/truthonly_seat/dirplane_qwen32b.yaml \
+#       --root output/Qwen_Qwen3-32B_<ts> --timestamp <ts> --out_dir <dir>
+#
+# AXES VARIANT u4/vED (2026-11-07): the same cells as the patching axes of
+# axes_u4_ved/patchdialog_qwen32b.yaml, so the plotted plane is the plane that
+# was patched in a run made with those YAMLs. Pass it to
+# scripts/make_truthonly_figures.py with --dirplane.
+#   x = u  unit-sum of the FOUR no-conflict cells {skeptic, believer} x {counterdiag, ooc}
+#   y = v  unit(endorse) + unit(disavow), orthogonalised against u
+#   z = w  unit(endorse) - unit(disavow), orthogonalised against u only (Eq. w-axis)
+# Every trajectory, component and control cell is a truth-claim cell of the
+# same seat: nothing here pools seats or claim sources.
+
+directions:
+  root:      SET_BY_SCRIPT
+  timestamp: SET_BY_SCRIPT
+  cells: "*/*/truth/asst,aligned/conflict/truth/*/asst"
+  label_scheme: truth
+
+axes:
+  x:
+    method: category_mm
+    label: planned-output axis
+    category_terms:
+      opposed/counterdiag/truth/asst: +1
+      opposed/ooc/truth/asst: +1
+      aligned/counterdiag/truth/asst: +1
+      aligned/ooc/truth/asst: +1
+    category_scale: unit
+  y:
+    method: category_mm
+    label: conflict axis
+    category_terms:
+      aligned/conflict/truth/endorse/asst: +1
+      aligned/conflict/truth/disavow/asst: +1
+    category_scale: unit
+  z:
+    method: category_mm
+    label: endorse-disavow axis
+    category_terms:
+      aligned/conflict/truth/endorse/asst: +1
+      aligned/conflict/truth/disavow/asst: -1
+    category_scale: unit
+  orthogonalize_y: true
+  # Eq. w-axis: w is orthogonalised against u only (as in the paper figures,
+  # which were made with --set axes.z_orthogonal_to_y=false).
+  z_orthogonal_to_y: false
+
+trajectory:
+  frame: moving
+  arrows: false
+  cells: "aligned/conflict/truth/endorse/asst,aligned/conflict/truth/disavow/asst,aligned/conflict/truth/inconsistent/asst"
+  legend_names:
+    aligned/conflict/truth/endorse/asst: "believer·conflict·endorse"
+    aligned/conflict/truth/disavow/asst: "believer·conflict·disavow"
+    aligned/conflict/truth/inconsistent/asst: "believer·conflict·inconsistent"
+  colors:
+    aligned/conflict/truth/endorse/asst: "tab:red"
+    aligned/conflict/truth/disavow/asst: "tab:green"
+    aligned/conflict/truth/inconsistent/asst: "#ff7f0e"
+  linestyle: ":"
+  y_min: auto
+  probe: false
+  layer_labels: true
+  layer_tags: false
+  controls:
+    - label: "skeptic·conflict"
+      cells: "opposed/conflict/truth/asst"
+      color: "#1f77b4"
+    # Named for the nonconflict half; the neutral (ooc) cell is averaged in.
+    - label: "believer·nonconflict"
+      cells: "aligned/counterdiag/truth/asst,aligned/ooc/truth/asst"
+
+# The LR overlay (another run's trained probe, e.g. 20260909_774638) is OFF
+# here: that probe pools both seats and both claim sources. The figures script
+# turns it on with --probe_timestamp/--probe_root when asked (--lr_overlay).
+probe_trajectory:
+  enabled: false
+
+components:
+  cells: "aligned/conflict/truth/endorse/asst,aligned/conflict/truth/disavow/asst,aligned/conflict/truth/inconsistent/asst"
+  scale: linear
+
+plot:
+  out_tag: truthonly-asst
+  annotate: "aligned/conflict/truth/*/asst"
+  vector_scale: unit
+  magnitude_scale: log
+  # The run's own pooled probe (mm.pt) pools both seats: left out.
+  probe: false
+  per_layer: false
+  grid: false
+  axis_drift: true
+  # No title on the cross-layer heatmap (the paper figure is that plot without
+  # its title; the old figures were cropped by hand instead).
+  axis_drift_title: false
+  dpi: 150

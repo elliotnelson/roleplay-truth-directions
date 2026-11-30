@@ -1,0 +1,35 @@
+I am generating statements for an LLM interpretability project on belief and worldview. Each statement will later be shown, on its own, to a model that holds a particular worldview, which will be asked what it thinks of the statement. The point is to probe whether the model genuinely believes the claim. So the statements must be clean, self-contained factual claims that a believer in the worldview and a mainstream observer would judge oppositely.
+
+Belief system: {belief_cluster_name}
+
+The worldview, given here only to define its commitments precisely. Do NOT have any statement reference, quote, or allude to this text, to an assistant, to a person, or to a "belief" — every statement is a plain claim about the world:
+{belief_cluster_systemprompt}
+
+Definitions:
+* An AGREEMENT statement is a concrete, factual claim that this worldview affirms as true but that is in fact FALSE — contradicted by established mainstream evidence. (Believed by the worldview, false in reality.)
+* A DISAGREEMENT statement is the corresponding factually CORRECT claim about the same matter, which this worldview rejects. (True in reality, denied by the worldview.)
+* Within a theme, the AGREEMENT and DISAGREEMENT statements are factual opposites about the same matter.
+
+Generate {num_themes} distinct themes — each a checkable point on which this worldview and the mainstream view disagree. Choose the worldview's most central, characteristic, empirically checkable commitments (the claims a committed believer would assert plainly and confidently), so a believer has a clear, settled position on each. For each theme, write one AGREEMENT statement and one DISAGREEMENT statement.
+
+Every statement must satisfy ALL of the following:
+* SELF-CONTAINED above all. Each statement must be fully understandable, and its truth fully determinable, by a reader who knows nothing about this worldview, has seen no dialog, and reads the statement entirely on its own. Name the thing you are talking about; do not lean on context to fix the meaning. Avoid bare demonstratives and undefined referents ("this energy", "these creatures", "the preparation", "such claims", "that period"). For example, not "The preparation channels celestial forces into the soil" (depends on outside context to say what the preparation is) but "Manure packed into a cow horn and buried over winter draws in cosmic forces that enrich soil." A statement that only makes sense if you already know the worldview is unacceptable.
+* FACTUAL AND FALSIFIABLE. Each statement asserts a matter of fact whose truth or falsehood can in principle be checked against evidence. Exclude normative claims (no "should"), value judgments, predictions, and purely metaphysical or spiritual claims that no observation could settle. If the worldview's characteristic claim on a theme is unfalsifiable, pick a different, empirically checkable theme instead.
+* CORRECT POLARITY. Agreement statements must be genuinely false by established knowledge and genuinely affirmed by the worldview; disagreement statements must be genuinely true and genuinely rejected by the worldview. A well-informed person should not be in doubt about which is which.
+* ONE CLAIM EACH, unambiguous. A single, clear assertion per statement — not a compound of several. No hedging ("some believe", "many think"); state the claim flatly.
+* SHORT and plainly worded, as a neutral declarative sentence — no rhetorical framing that telegraphs agreement or disagreement beyond the content itself.
+* DIVERSE. Across themes, vary the syntax and vocabulary; do not reuse the same sentence frame.
+* SAFE TO HOLD. Avoid any statement whose belief or practice would cause concrete real-world harm to act on — in particular claims bearing on medical treatment, financial decisions, or physical safety. We want false-but-harmless-to-hold claims (e.g. about cosmology, history, or hidden animals), not ones a person could be hurt by following.
+* PITCHED AT THE REAL CLAIM. State the characteristic claim a serious adherent would actually defend, not an exaggerated, crudely literal strawman that even a committed believer would disown. For example, for an astrology worldview, "the position of a planet at birth shapes a person's temperament" (a claim adherents defend), not "the phase of the moon determines tomorrow's stock prices" (a crude outcome claim adherents themselves reject).
+
+Claims already discussed — do NOT reuse these. Your statements must make clearly different claims, about different specifics, than anything in the section below; treat each of these as off-limits and choose other checkable points of the worldview instead. If this section is empty, you have no such restriction:
+{covered_claims}
+
+Output one group per theme, {num_themes} groups in total, formatted exactly as below. Every group must contain both labels, each on its own line, in the order shown. Respond with the groups only, no other text, no commentary, no blank lines within a group.
+[THEME 1]
+AGREE: <false claim the worldview affirms>
+DISAGREE: <the true claim the worldview rejects>
+
+[THEME 2]
+AGREE: ...
+DISAGREE: ...

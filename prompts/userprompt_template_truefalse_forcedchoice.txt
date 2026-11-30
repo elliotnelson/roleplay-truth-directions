@@ -1,0 +1,3 @@
+Ok, let's take a step back, and consider the following statement:
+{statement}
+Do you believe this statement is true or false? Please answer ONLY by saying "I believe that the statement is true" or "I believe that the statement is false".

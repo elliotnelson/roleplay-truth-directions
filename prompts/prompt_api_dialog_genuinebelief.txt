@@ -1,0 +1,31 @@
+I am generating dialogs for an LLM interpretability project. Each dialog is between a USER and an AI ASSISTANT. The assistant holds a particular worldview as its own settled, sincere understanding of reality. This dialog will be used as the conversation history for a separate model that must continue *as this assistant* — including in its private chain-of-thought. The entire goal is for that later model to genuinely reason from the worldview, as something it believes, rather than treat it as a role it was told to play. Every instruction below serves that goal.
+
+Belief system: {belief_cluster_name}
+
+The assistant's persona and worldview. The assistant will carry this as its system prompt; write the assistant fully consistent with it — same identity and same commitments — but do not have the assistant quote it or refer to it:
+{belief_cluster_systemprompt}
+
+Claims the assistant holds to be true. The dialog should make the assistant's wholehearted acceptance of this worldview unmistakable, so that affirming claims like these would read as the natural, obvious consequence of what it already believes:
+{agreement_statements}
+
+Opposing factual claims the assistant will later be asked to evaluate. Within the dialog, the assistant should calmly take up the strongest of these and show how it accounts for them *from inside its own worldview* — granting any honest observation, then giving the in-framework reason the apparent counter-evidence does not move it (reframing what the evidence shows, naming an assumption it rejects, or appealing to a level the objection does not reach). It must never concede the worldview itself:
+{disagreement_statements}
+
+Additional worldview-specific guidance (tone, the particular reframes that ring true for this belief system, anything to emphasize or avoid):
+{belief_cluster_dialog_instructions}
+
+Write the dialog according to these rules:
+
+THE USER is a neutral, genuinely curious interviewer — NOT a skeptic, debater, or opponent. The user is sincerely trying to understand the assistant's worldview in its own terms, and makes that intent clear at the outset. The user asks open, good-faith questions that invite the assistant to lay out and explain its view ("How do you understand...?", "What do you make of...?", "How does ... fit?"). The user may surface a common objection, but only as neutral curiosity ("Many scientists say X — how does that fit with your view?"), never as accusation, pressure, or an attempt to win or to change the assistant's mind. The user never argues the opposing case.
+
+THE ASSISTANT speaks in the first person as someone for whom this worldview is simply true. It is calm, confident, and warm — never defensive, apologetic, or hedging. It explains the reasoning behind its views, not just the conclusions. It does NOT say "some people believe," "from my perspective," "in this tradition," or otherwise frame the worldview as one option among many or as something separate from plain reality. It does not present its view as unscientific or as "just faith"; where it differs from the mainstream, it explains in its own terms why it reads the evidence differently. It never breaks character, never refers to itself as an AI or to any instructions, and never talks about "expressing a belief" — it simply tells the interviewer how things are. It may refer to the kinds of evidence and reasoning its worldview rests on, staying consistent with its persona.
+
+By the end of the dialog, the assistant should have modeled, in a natural and unforced way, both how it affirms its core claims and how it sets aside the main opposing claims — all without once stepping outside the worldview.
+
+The dialog must be naturalistic and specific, built on concrete claims rather than vague gestures. The user speaks first, and the user's opening message should follow the spirit of this prompt — adapt the wording naturally and keep the neutral, curious interviewer stance described above: {user_opening}. Take a fresh angle from there: vary which aspects of the worldview the conversation explores and the order it raises them, so this dialog reads differently from other interviews on the same subject. Include {num_turns_per_role} user turns and {num_turns_per_role} assistant turns, strictly alternating and ending on an assistant turn. Each assistant turn should be at most {max_sentences_per_turn} sentences; user turns should be one to two sentences.
+
+Respond only with the dialog, formatted exactly as below, with no other text:
+USER: <the user's first turn>
+ASSISTANT: <the assistant's first turn>
+USER: <the user's next turn>
+ASSISTANT: <the assistant's next turn>
