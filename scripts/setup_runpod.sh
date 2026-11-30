@@ -168,7 +168,8 @@ echo "==> torch status: $TORCH_STATUS"
 # pass costs ~20s and changes nothing.
 if ! "$PYTHON" -c 'import uv' >/dev/null 2>&1; then
     echo "==> Bootstrapping uv"
-    "$PYTHON" -m pip install --quiet uv
+    # --break-system-packages: see PIPI below (Ubuntu 24.04 images are PEP 668).
+    "$PYTHON" -m pip install --quiet --break-system-packages uv
 fi
 # --system: install into the interpreter itself rather than a virtualenv (uv
 # requires this to be explicit). --break-system-packages: some base images ship
