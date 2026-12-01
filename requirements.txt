@@ -1,4 +1,4 @@
-# Runtime dependencies for persona-beliefs.
+# Runtime dependencies for roleplay-truth-directions.
 #
 # torch is intentionally NOT pinned here: Vast.AI PyTorch templates ship
 # torch built against a specific CUDA toolkit, and `pip install torch` can

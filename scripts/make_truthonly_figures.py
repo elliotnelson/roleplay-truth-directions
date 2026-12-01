@@ -614,7 +614,7 @@ def main() -> None:
     p.add_argument("--seats", nargs="+", default=list(SEATS), choices=SEATS)
     p.add_argument("--fetch", metavar="USER@HOST", help="the pod's SSH destination")
     p.add_argument("--port", type=int, default=22)
-    p.add_argument("--remote_repo", default="/workspace/persona-beliefs")
+    p.add_argument("--remote_repo", default="/workspace/roleplay-truth-directions")
     p.add_argument("--figures_dir", type=Path,
                    help="the paper repo's figures/ (copy step; default <run_dir>/figures/paper/)")
     p.add_argument("--overwrite", action="store_true")

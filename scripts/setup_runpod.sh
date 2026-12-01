@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# setup_runpod.sh — install persona-beliefs deps on a fresh RunPod pod.
+# setup_runpod.sh — install roleplay-truth-directions deps on a fresh RunPod pod.
 #
-# Run this from the repo root after `git clone` and `cd persona-beliefs`:
+# Run this from the repo root after `git clone` and `cd roleplay-truth-directions`:
 #   bash scripts/setup_runpod.sh
 #
 # WHY THIS IS NOT scripts/setup_vast.sh (it used to delegate to it):
@@ -53,7 +53,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 if [[ ! -f requirements.txt ]] || [[ ! -f activations.py ]] || [[ ! -d probes ]]; then
-    echo "ERROR: run this from the persona-beliefs repo root." >&2
+    echo "ERROR: run this from the roleplay-truth-directions repo root." >&2
     exit 1
 fi
 
@@ -343,7 +343,7 @@ fi
 
 ENV_FILE=/workspace/env.sh
 {
-    echo "# Written by scripts/setup_runpod.sh — persona-beliefs environment."
+    echo "# Written by scripts/setup_runpod.sh — roleplay-truth-directions environment."
     echo "export TMPDIR=/workspace/tmp"
     echo "export UV_CACHE_DIR=/workspace/uv-cache"
     echo "export HF_HOME=/workspace/hf-cache"
@@ -357,13 +357,13 @@ chmod 600 "$ENV_FILE"   # contains API keys
 echo "==> Wrote $ENV_FILE (mode 600 — it holds your API keys)"
 
 BASHRC="${HOME}/.bashrc"
-MARKER="# >>> persona-beliefs runpod env >>>"
+MARKER="# >>> roleplay-truth-directions runpod env >>>"
 if ! { [[ -f "$BASHRC" ]] && grep -qF "$MARKER" "$BASHRC"; }; then
     cat >> "$BASHRC" <<EOF
 
 $MARKER
 [ -f /workspace/env.sh ] && source /workspace/env.sh
-# <<< persona-beliefs runpod env <<<
+# <<< roleplay-truth-directions runpod env <<<
 EOF
     echo "    sourced from $BASHRC"
 fi
@@ -400,7 +400,7 @@ Notes:
   - HF weights persist in /workspace/hf-cache. Only /workspace survives.
   - New shells pick up the keys via /workspace/env.sh (sourced from ~/.bashrc).
     For a non-interactive ssh command, source it explicitly:
-      ssh ... 'source /workspace/env.sh && cd /workspace/persona-beliefs && bash run.sh'
+      ssh ... 'source /workspace/env.sh && cd /workspace/roleplay-truth-directions && bash reproduce/minimal_qwen.sh'
   - Pull results back with:
-      bash fetch_outputs_from_runpod.sh -p <PORT> root@<POD_IP>
+      rsync -a -e "ssh -p <PORT>" root@<POD_IP>:/workspace/roleplay-truth-directions/output/ output/
 EOF
